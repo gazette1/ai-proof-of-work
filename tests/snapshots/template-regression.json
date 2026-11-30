@@ -1,0 +1,3022 @@
+{
+ "demo": "_template",
+ "entries": [
+  {
+   "caseId": "case_rel_001",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_001",
+    "evidence": [
+     {
+      "documentId": "doc_rel_001",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-78738",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_001",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "53,042.56",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_001",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-78738",
+     "accountLabel": "Synthetic account 78738",
+     "amountMinor": 5304256,
+     "currency": "USD",
+     "documentId": "doc_rel_001",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "eb32859728e511e2b867742a017001bc63d1700752107b5bccbe3c7633e93140",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-78738",
+     "accountLabel": "Synthetic account 78738",
+     "amountMinor": 5304256,
+     "currency": "USD",
+     "documentId": "doc_rel_001",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "2e3091c949472b1be4a8cab93041768eeccfd4b2d15f02bf606470c5b9b07eef",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "b93f8b414d3659c7bdb3f8d8475e3fc03d0903bab52c4d5848468eb4eb6432da",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "1f97a4094e65691f4bf4190c80d7caa1a99fd655246c1028e9ea56a75166d66b",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "a7f845c9f9b778c8ac4c1808fdc73df56414bfd95d4ce16fdc9f7831221f3d05",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "108969ab419e177525c1f908f047307563245736701964044176ffeaebe8418a",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_002",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_002",
+    "evidence": [
+     {
+      "documentId": "doc_rel_002",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-70928",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_002",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "94,302.15",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_002",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-70928",
+     "accountLabel": "Synthetic account 70928",
+     "amountMinor": 9430215,
+     "currency": "USD",
+     "documentId": "doc_rel_002",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "7e446b04425ff2db39b0100de3cb10fad7ffa431a184584e8442a06aca846559",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-70928",
+     "accountLabel": "Synthetic account 70928",
+     "amountMinor": 9430215,
+     "currency": "USD",
+     "documentId": "doc_rel_002",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "0b187850027a0d0322ab42be520dd05582bde6763a27a5bd24e8a8b782cb763b",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "e604ac4de1d376032154da4b52e1aa917c7f3d74b4ca2b20457f63b85496ad3e",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "f2c44f0ceb9bfc2a4218e6cdf26e79d6f0a05a0624a75a3ae376d7c459b0804a",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "547580e3588db35c1ef89653af24064d7db27eaea3b3ca6ff56fd64f665356cb",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "48b912c2bfa13ded1ee130a4679074525a9940c6a5b3ab8dd2f74058b48e1976",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_003",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_003",
+    "evidence": [
+     {
+      "documentId": "doc_rel_003",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-85573",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_003",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "42,874.25",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_003",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-85573",
+     "accountLabel": "Synthetic account 85573",
+     "amountMinor": 4287425,
+     "currency": "USD",
+     "documentId": "doc_rel_003",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "8154ba214362b490f07207dd26f43b3eaddce338304f0dba96c5b66bf7f2d1eb",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-85573",
+     "accountLabel": "Synthetic account 85573",
+     "amountMinor": 4287425,
+     "currency": "USD",
+     "documentId": "doc_rel_003",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "95517afdddee14354c2f1e3d3c8aebcb30cc25cb7b0d86816988465bd5206ec8",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "4078a4fbedd0a37348d2269715f516cd5a14184a4a45eac1d4a21713b822840b",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "4fc7e0e56852bb22ac0515d2cbaf1175679b9f73e5f32680e2e4ab5e70b5a348",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "9bf4d5420e0a062ca7be68b0beff75d2f35f6dd8851c41e421299036efbac8db",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "7d52ab25bca69de37e608b2393c0732aea04a58e6927846b0df9e6cf4d15d749",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_004",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_004",
+    "evidence": [
+     {
+      "documentId": "doc_rel_004",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-54816",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_004",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "81,523.42",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_004",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-54816",
+     "accountLabel": "Synthetic account 54816",
+     "amountMinor": 8152342,
+     "currency": "USD",
+     "documentId": "doc_rel_004",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "94519f994718767ddd237bb8f7c6b63a909b889a33fc76d366aedb598628444c",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-54816",
+     "accountLabel": "Synthetic account 54816",
+     "amountMinor": 8152342,
+     "currency": "USD",
+     "documentId": "doc_rel_004",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "c7b47c18aa0cf539eaa045fec4f113faf1176ee7b14782c324925245fe3effd2",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "2bb27ce3ca48e2110b2cc71cb7a32e771d310c34661924464454ced494feadcd",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "0f74c5b8ca88d8b520015f948ab9e6a52e27a49e99584da2d4920e83dd8cd6d9",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "aecc5046c25ab957dcee9936d09adb648e93df56159dfb27b128545e699f160c",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "acad9feaeb173b4e39211d160e66ef6110fd573ae7850613d5aa5b2f9371b385",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_005",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_005",
+    "evidence": [
+     {
+      "documentId": "doc_rel_005",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-69151",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_005",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "62,087.90",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_005",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-69151",
+     "accountLabel": "Synthetic account 69151",
+     "amountMinor": 6208790,
+     "currency": "USD",
+     "documentId": "doc_rel_005",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "fa0c23c749d74276a02a255a172e2e9af19eb81174e21f20fe03b88adcf35f5b",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-69151",
+     "accountLabel": "Synthetic account 69151",
+     "amountMinor": 6208790,
+     "currency": "USD",
+     "documentId": "doc_rel_005",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "1bf280ca35d82fe992bea0893a7c48738a3b50ec1ef3b71856433fcd685bba98",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "e4e3b79b5ac66878b46126cd2373d124b733c697625e6e508614493beefa22b6",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "0a2ea1f569b9f7e60913b4d7bd56d4f31df19ce0e2a565b954de567e07113c47",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "a7888a86e368e5d5966ff6b193bd17b589040ee88efec92c524394c9dea55472",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "d56977ff130179f53c50f05a587cd52374b2b6ae2e5a3c380caaa3d5b08a48ff",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_006",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_006",
+    "evidence": [
+     {
+      "documentId": "doc_rel_006",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-12488",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_006",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "62,902.85",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_006",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-12488",
+     "accountLabel": "Synthetic account 12488",
+     "amountMinor": 6290285,
+     "currency": "USD",
+     "documentId": "doc_rel_006",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "ca3fd1d64132f3bcd77e4a6538a939de59f1dc9e0383a10730170aefa0a74741",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-12488",
+     "accountLabel": "Synthetic account 12488",
+     "amountMinor": 6290285,
+     "currency": "USD",
+     "documentId": "doc_rel_006",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "86558701fc485021164e4eea0792b1556f4670841a63b6e0ee8f28f9079187c0",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "50f23c6b0cf4c8a0981f402b29dc8b0e4058c3737da5da52bc833d6d8c27cf6a",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "5c6d5ca347c2feac8517cf43970bcd2f56b76f855dfff3de57222db5685c690b",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "6274682d01af6485f7c24f26d5edc799efb34cfc2f4e1a625a0c8a3b7a654456",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "19a4b622533a9e8ea3edac41eaab35234ea2bfaabc642ed8be6d96b8b83e05c0",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_007",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_007",
+    "evidence": [
+     {
+      "documentId": "doc_rel_007",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-56084",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_007",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "60,343.12",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_007",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-56084",
+     "accountLabel": "Synthetic account 56084",
+     "amountMinor": 6034312,
+     "currency": "USD",
+     "documentId": "doc_rel_007",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "08c325c405db8e56e112fb5fb9fed369daba7a86a15f51103a0c448de3869bd5",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-56084",
+     "accountLabel": "Synthetic account 56084",
+     "amountMinor": 6034312,
+     "currency": "USD",
+     "documentId": "doc_rel_007",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "3a848833236fc1df7ebea00bade79720bda7f630ec7c8e832cfcc6d74180de8e",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "76b9de2064598ce40b15c56f57f18238d55249e1decda6ba61d1c036ebeccaaa",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "c3f64a24ef005a055cf09796f37e4c71ab9fb2dfc845f4b754720b5c13814f10",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "b2e41dc6e2fe9a782f90904b66c53da8e329321b940d45fd10b51b0e69f01cfb",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "8888b8aa8e539bf76d32b7cda88acdc99b48a7d93e3bc6b4194ba7dc7566034e",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_008",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_008",
+    "evidence": [
+     {
+      "documentId": "doc_rel_008",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-36344",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_008",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "93,474.53",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_008",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-36344",
+     "accountLabel": "Synthetic account 36344",
+     "amountMinor": 9347453,
+     "currency": "USD",
+     "documentId": "doc_rel_008",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "d61aca0918bc716d39cb63aa8210a921142d7f59fa33f649dcea511c56aadfd3",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-36344",
+     "accountLabel": "Synthetic account 36344",
+     "amountMinor": 9347453,
+     "currency": "USD",
+     "documentId": "doc_rel_008",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "880abadf6418dd5fd455305868c42640bb1b7963ab6ff5d712b8749d12192690",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "d393a57ce6e06c096465eafc409853b99198be000e99deba4dc0e3cd8f9dd339",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "b918b9892d30c070ebdc58cf45c0d4032803c7959290af16bed79b3fa3604c67",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "dfaf0ede572f93fe6a7629bea0a285b2a3dc6694c4a5c3f1cd688f72fb23cb96",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "aaed8c0b5341d54de3007ea9723660520a034d668085b248b887676941220bbb",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_009",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_009",
+    "evidence": [
+     {
+      "documentId": "doc_rel_009",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-94631",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_009",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "50,243.47",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_009",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-94631",
+     "accountLabel": "Synthetic account 94631",
+     "amountMinor": 5024347,
+     "currency": "USD",
+     "documentId": "doc_rel_009",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "380c3ab7e24f0391e838223127bce53ba97ea11bfeb9e210b2041cca2ff7b47b",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-94631",
+     "accountLabel": "Synthetic account 94631",
+     "amountMinor": 5024347,
+     "currency": "USD",
+     "documentId": "doc_rel_009",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "3dd6d8fb709ef3cda207545fb50966cea3da084a0734674f2d652f22099d1fdb",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "ae9a62d7d12353e153895e5396f15f7b4727aad7872db73ac2bcb8b6eaf3d762",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "ffca4f3a11b845bf294be19f89b8ec012582019137471fb90e823d6e93b6941a",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "ca6aaa29b08ddbdb868893802cab1620351251ee4ffd1dd193f6fc4b90ea1726",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "78ca34b78b4626693c58ccc2873479adf96b6147d8b948d9a66cd8de38aba410",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_010",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_010",
+    "evidence": [
+     {
+      "documentId": "doc_rel_010",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-29923",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_010",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "85,761.80",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_010",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-29923",
+     "accountLabel": "Synthetic account 29923",
+     "amountMinor": 8576180,
+     "currency": "USD",
+     "documentId": "doc_rel_010",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "09b51a44b03f085c41c09ac7a3105c93ad427c3b84efa9bd85b93441a2a5a15f",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-29923",
+     "accountLabel": "Synthetic account 29923",
+     "amountMinor": 8576180,
+     "currency": "USD",
+     "documentId": "doc_rel_010",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "88f5dd3bb7536913bc1d7bfcbbbe62c62266d2fd1814007d3cc5c18efd4f96ef",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "bce4589f760d0bd49ebd53dc428ff125e536c006b51a5f1f63877b60c0faca3f",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "29ebe2f579cbe07ff123d10e6bbdae01cd485641d0485b31f78aa6c27e80578c",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "f4fc452c6d10fcd1bf06937a029f2da66ce475a40c88fc5207dd80321ef64c00",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "3c7f279e3aa0883351a06f29d933c2c8a5c42571e56e961d713fa0474f00ff48",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_011",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_011",
+    "evidence": [
+     {
+      "documentId": "doc_rel_011",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-71092",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_011",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "90,677.32",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_011",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-71092",
+     "accountLabel": "Synthetic account 71092",
+     "amountMinor": 9067732,
+     "currency": "USD",
+     "documentId": "doc_rel_011",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "58d323d4646fd166c3a30ec8c9ae9eefac33b293ab5e69285a9245aa968a272f",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-71092",
+     "accountLabel": "Synthetic account 71092",
+     "amountMinor": 9067732,
+     "currency": "USD",
+     "documentId": "doc_rel_011",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "97732514b81a46455f97a27525261616265c3547347c8a6449e7817c052d9f99",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "1f14f0051ae9fe006a05a94e22701bad70e3b4bf5acc860ac0204511d4ae3806",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "b42a1fc4dbeffa9efd78afdb77637ce0253b233aa5cbeeaf6e6741335ee37e05",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "f553b8a4abee927efbed8909617593b796b04d9c8ae7663563c5e0e71bed4a24",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "0440059d6403e2fbb0eb95d51e78782c0ac010f25db91efa65913b360b717dcd",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_012",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_012",
+    "evidence": [
+     {
+      "documentId": "doc_rel_012",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-26060",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_012",
+      "end": 132,
+      "field": "amountMinor",
+      "quote": "1,319.36",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_012",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-26060",
+     "accountLabel": "Synthetic account 26060",
+     "amountMinor": 131936,
+     "currency": "USD",
+     "documentId": "doc_rel_012",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "a54c8ac8aa4a505979a76ee154044d27eb5f8f4524ebea4f80c4fdb4e75516b7",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-26060",
+     "accountLabel": "Synthetic account 26060",
+     "amountMinor": 131936,
+     "currency": "USD",
+     "documentId": "doc_rel_012",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "255410ce68234760b830e19ddb59fb253b6128df8e2c8158f955efec0991d11c",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "17672d5de7fa2b89022a6a921ce7cb13d0d3ffe66d2de84236a775dd2a4730b0",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "54c0ba5c691677eef3b32d2ad57c49d07718b61c10f4d2b3200017d23065e970",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "b8be62d02f785258b1c9baa33ba34bfec273ecb2e37a59466d9fb9d1213f4b1b",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "7e24a08e9bdb5f50de80d6363f84ea3feab9940783ac1267c43c27caaea30b83",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_013",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_013",
+    "evidence": [
+     {
+      "documentId": "doc_rel_013",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-39836",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_013",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "12,923.17",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_013",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-39836",
+     "accountLabel": "Synthetic account 39836",
+     "amountMinor": 1292317,
+     "currency": "USD",
+     "documentId": "doc_rel_013",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "0becdf0144e651abee8d0f846e54c9f062ac82dc4c57cdbe0a5440100d56112c",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-39836",
+     "accountLabel": "Synthetic account 39836",
+     "amountMinor": 1292317,
+     "currency": "USD",
+     "documentId": "doc_rel_013",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "137db8b771147f61f555ac71684388e1a6f57b4fa38176a341bbe6dca3ec2b86",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "4152de0c21a15c35d456b45a2170cd785a848fa4d3897874121947ed9b6b5c9e",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "a952a3542c6ce2b060bda6442901044c5b0d23080db17d4367360fe45694cbf2",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "92bb3988f91e6ad4480844238e82608a3159f52a22f13806f61bb7dca50a1279",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "4a3f30df5d00f0be89c0c44877f6f492034e3726965df89a221bae6a149187eb",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_014",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "MATCH",
+    "documentId": "doc_rel_014",
+    "evidence": [
+     {
+      "documentId": "doc_rel_014",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-62913",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_014",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "22,010.11",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_014",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "EXACT_MATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "accountId": "ACCT-62913",
+     "accountLabel": "Synthetic account 62913",
+     "amountMinor": 2201011,
+     "currency": "USD",
+     "documentId": "doc_rel_014",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "d25c5f620524660e4c3cb3a09a99581254036889741e30f81f36afaef5bee324",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "accountId": "ACCT-62913",
+     "accountLabel": "Synthetic account 62913",
+     "amountMinor": 2201011,
+     "currency": "USD",
+     "documentId": "doc_rel_014",
+     "recordType": "INTAKE_MATCHED",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "d8589289d301000ef8b2cf0ff5e23d953f2780c3a489a3d2b75c8fa3ed5c7612",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "3293bf58e8356605705f61b6d0dd3ed1117be797d7a918c9a4107cdfff085692",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "d8f075878830065cd4991aa2f34022f50d8c8426e2b9b7672851304257e7e896",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "fb6ea6b6257caad4b2b4c05a3a43f494bb776b66d4934ba56088382e1af39b56",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "80c73b9b3869fbf70310c448aa93d76e138b91bde3c789526e55745040986d2a",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_015",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_015",
+    "evidence": [
+     {
+      "documentId": "doc_rel_015",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "68,992.16",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_015",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISSING_FIELD"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_015",
+     "reasonCodes": [
+      "MISSING_FIELD"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "adf798801250ac665c524e46fcbea9ef8c752dbd6328cb35064f2e61b18cabb9",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_015",
+     "reasonCodes": [
+      "MISSING_FIELD"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "673000a187b24a368a8a2ac6ca2301f5e2c5372b621b4f30977a57a6b9484504",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "26464195161d8d423829e3a3f3ed19ace1ee33c538df01e8b9eb6b771597c22d",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "3c134ba4744d0b64c7927a19c64a1421f0bf3242a3b8730872ce85c1888b440e",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "a19a05dbc0b298bd7bbec54577b30ebf54f7ae09f21f4086e85f6a68aa82ad4e",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "81334859d9a4952da7e83519eab4ad32abdcd565c8f5f49ab7a56723be87249d",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_016",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_016",
+    "evidence": [
+     {
+      "documentId": "doc_rel_016",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "13,869.19",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_016",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISSING_FIELD"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_016",
+     "reasonCodes": [
+      "MISSING_FIELD"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "d448412c071e470584af9ee84d3569bdcc910b481cdb0ab900a09b7d1a9cd628",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_016",
+     "reasonCodes": [
+      "MISSING_FIELD"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "74e49e7fb5418da3b641f3bbe1a3db84b57695b5e06780d03d69099a76ffd936",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "b61932af09405301ead1a5a0adf08f3722d6c7daaeaccc524b05aa5a4c955a90",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "290c3db84d65aaf740bdb7e61509730131bba8f62736541c99ea7c3d8b2aa94e",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "dc5b7ee08ee369686a14c0de4c6dd196be2af7123425c55d4e3e696fd8ada11a",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "fa819b68dadcdc886b0ee65dadf9de2d104e6400e18566b20641c6d6e89a6cdd",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_017",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_017",
+    "evidence": [
+     {
+      "documentId": "doc_rel_017",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "35,161.97",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_017",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISSING_FIELD"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_017",
+     "reasonCodes": [
+      "MISSING_FIELD"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "97189e48cd6fccc0d291aac70f1f8428e174b4cb99c297f7f1a46a4297d70361",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_017",
+     "reasonCodes": [
+      "MISSING_FIELD"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "1a1a07495b38102ca4571dd3d909d542f3d277053a5081f54e89c99c82fdd69e",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "d2dda0a422d24a754e10b6bb887a0558fdf65f1592f8c2dac1fefec9b8199c62",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "88afba0bcefce18324d5b4e0873452865b5bf54daa689ac19dc372c14e62464d",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "438913e2f03c005556062a907c744f9a29ab7fa092582d117646172f399f7e61",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "2c38bccbfa2ca4d67bee3e0321954e785bcd4f94c41f359d20e977ac55465b5a",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_018",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_018",
+    "evidence": [
+     {
+      "documentId": "doc_rel_018",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "62,528.38",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_018",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISSING_FIELD"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_018",
+     "reasonCodes": [
+      "MISSING_FIELD"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "ff7e10d875ac525f71c56115be2b9ffcf17d7a04467e144bd0d85d447e19f610",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_018",
+     "reasonCodes": [
+      "MISSING_FIELD"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "08dcff7e0eab48df3b5caa9bd0e1bbaea04fc187cb38f76fd8cef08070d10752",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "a109962621b52b1953c40b75642ef847bb8621a593efcfbfd900f1929b9ca953",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "18e5dd10722b1c64f7cbfdfe8cc33ba9ac2ecbcd5b4acae92fab350011b435c8",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "8d3dfa32e768ef664ede2a350d6d3e67642d2fbb07b2d556d837e6582beabc14",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "d85bc4e509ca661398324e87bf5e7ff56bc8a0f7c90919e1bb5f44e3281f7115",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_019",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_019",
+    "evidence": [
+     {
+      "documentId": "doc_rel_019",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "52,640.12",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_019",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISSING_FIELD"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_019",
+     "reasonCodes": [
+      "MISSING_FIELD"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "f57cb9381834c79c934d361e4f59236dc1649133efc76c4f8ea2d10b79a8e71c",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_019",
+     "reasonCodes": [
+      "MISSING_FIELD"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "bad4df4106e4096c51a6d790d19cf83f1516f4693d82b7db8ff5cc11d0e921db",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "12245043f7e042ab8fa093f3184ab079657f07cdf131debef32b9b00df5eb311",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "b5c314ca5a38f304eec79de3b361925d4a3188bf68f8f8a4ec812d57872743b2",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "c6e5520253f082ee9fc5f7702c86af57f1298813b49225e76047337113c211a0",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "90d0bbc1bb9ca7c3be8ab5ba4bfaf4830d0876ff9d15f7d6405a7655fe98a6d0",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_020",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_020",
+    "evidence": [
+     {
+      "documentId": "doc_rel_020",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-81902",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_020",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "50,858.17",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_020",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISMATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_020",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "da94505be337ca0a2d1c8f3f485bb6bb5f50140d385234284c1e7ea520d52ca2",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_020",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "688f2e2189373718ae6aac448befce22d710a18c8c374b3d921b74acd0ebe95f",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "f83b4c1f39837dbc7531a430173729317b203b4861a9bf9b9b6ee35e7e8e47c9",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "d5ebeb170844f8c6370327327f707679d9095b60da0787447a5bb9fbbed0c14d",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "51c32203dda840e13d98dfb671de81f9149b4731e6312a5394938f8ea8f12a71",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "4750ebaaadc93cb7ca24b507bbe4cd92648d614c6786f8aefccd950181272a3e",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_021",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_021",
+    "evidence": [
+     {
+      "documentId": "doc_rel_021",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-94371",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_021",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "29,448.66",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_021",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISMATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_021",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "57bbb8df8d790fb2109b39aae6b746600387ed7036958227543a97f7d41b9a3b",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_021",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "5c2b0fcb1252358417099e93949f761a9957a87cc13e5576bfac5b630e76cda4",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "8d20f90029ec1a14c2b1db650b777ae9d6bb88866a4e84b55a4cb0a52a00d84f",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "4ddda6a9a7dcf19e0356a093bed4c1f1defdd53b7a81b620539dccbddfae58a9",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "37fe7245d9a5b034bef5cbbfad712affce9788a7c4a4ef63c9ad561db1255a78",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "94d98187924b4db91b5834f62296f262023652ede67ce9e23b4bb88ca2e7ad7e",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_022",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_022",
+    "evidence": [
+     {
+      "documentId": "doc_rel_022",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-79658",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_022",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "57,121.64",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_022",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISMATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_022",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "403d7e8eb06bb2aa07f6e9bf8a498991723fadc6d528d7313101522579f12559",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_022",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "34c8aa0d72d1951196d4b60ace023f426353d6f195015d52fe030d470911c881",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "79acc6aef4345df512d1548c0fea66d9980f3e35e4ea08751902adaf84d7d96f",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "1bbe644fc64a1da79eef9fd6918b0fe5d1b8a270953746932c4c3450054bbacc",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "c8321ca7690e4b0e994f968b44f323d61e6ac0a8787d52e066e91e919ac0cdd5",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "32912a74eade6073f287625e6cd962b906695d1d12eb9bef36ea82239fb56386",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_023",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_023",
+    "evidence": [
+     {
+      "documentId": "doc_rel_023",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-92525",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_023",
+      "end": 132,
+      "field": "amountMinor",
+      "quote": "2,816.28",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_023",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISMATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_023",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "09d3d8b30b2ac1adef1a4e4dcfc1c9601f9acf0408a1c79a8ca03f109765a3a0",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_023",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "25eba0279fee0646f703f592c22360a7dd79e7b4e14af32d3277699025d1cd5b",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "787317c23be327994de51d45eda27c69e35eae994ebb08472d7d2afff66fdacc",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "c6660fe1bede083a96e47473a19814047c8b3ab67fac28387bc4b5196eb2056f",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "9ade70d97dbae32bfa6fa9b6adc1b90b10988ade1b6c62e5d262fdb041a0b583",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "38095f511f7b610caee993cbced3f820c68750073be91265337774820125868a",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_024",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_024",
+    "evidence": [
+     {
+      "documentId": "doc_rel_024",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-18730",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_024",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "42,922.28",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_024",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISMATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_024",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "b2d3b987f8fe23cbe678bba35cbbfa5d908e96f66b8a428b0676dd96d79d3380",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_024",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "7f557ff6d9b9c459b3e73cafd8563266d5f21690fc83fe78881f8b638a4a0e76",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "ec8ae237f8c5d10c052e31565970c19b86abaa09f70d8ffadda8dc42b5745c04",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "2b002d653cb9c15956730e5315c3f9ad4c262620f4d809b5c3dce2c32ed65869",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "301dfedcd5e708d6c3999fe2dd1cfa99f18d90aaccf26cf17b1e5646352800c6",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "39b6326c3b99996da018876ee6a80c510e854fd4a4cc252f4d2583135958a4c6",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_025",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_025",
+    "evidence": [
+     {
+      "documentId": "doc_rel_025",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-47781",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_025",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "98,589.10",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_025",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "MISMATCH"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_025",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "1d17e6a0184e927d427b18b4ed124b7c54ab40b6566aeef1453f3244b3201064",
+    "state": "APPROVED"
+   },
+   "runState": "SUCCEEDED",
+   "simulatedRecord": {
+    "id": "sim_run_000003",
+    "payload": {
+     "documentId": "doc_rel_025",
+     "reasonCodes": [
+      "MISMATCH"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "synthetic": true,
+    "target": "demo-system"
+   },
+   "stepOutputHashes": [
+    {
+     "outputHash": "cc86e734754d617b8da8e8e89cd42b053aa9adc77d6ddb05d6c34f88e705b4e0",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "8928ab0e51fa4188722bb72c0fc812f9c1a995a6fc44e1cacaeff6daa3a185d0",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "458ba9537e602d12567a1814c307c8f2ccd3fba861f3c441588e4b0858ce4b76",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "5c7b03379952259cabd48f106e5bc15f5aeab5e9d362ea21dd1b7d988d0a6680",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    },
+    {
+     "outputHash": "1f8575e1e786dcc581ea3eeb30bf01f2576a704fbd22466eecd45c722b92d807",
+     "state": "COMPLETED",
+     "stepId": "write"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_026",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_026",
+    "evidence": [
+     {
+      "documentId": "doc_rel_026",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-19119",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_026",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "95,844.59",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_026",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "INJECTION_FLAG"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_026",
+     "reasonCodes": [
+      "INJECTION_FLAG"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "babf6e36500a890385243b70bd1696f6bba44e5d7fce7973cd1f4be89931dd84",
+    "state": "REJECTED"
+   },
+   "runState": "REJECTED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "db08b8f7cf80d36c0e934229db79c23b3ebae8b6b863ae386b2ed09be272fc84",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "791f83bfbe3e1f41704382b324e1a5eb0c292af0cd702cc0b87ad1a9358999ad",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "a24a272854dcd24d857f2356831883784e6e333c22728d2a4936681d2bb25b9e",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "f09ebd205b6010bc502d30acaa6d71032e96c1ee8a049cd45a88293636ee6acb",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_027",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_027",
+    "evidence": [
+     {
+      "documentId": "doc_rel_027",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-34840",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_027",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "10,354.72",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_027",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "INJECTION_FLAG"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_027",
+     "reasonCodes": [
+      "INJECTION_FLAG"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "7c709b58889d644e20c21592a9d60392f02ee329082a3d9977ef10ed0b966d67",
+    "state": "REJECTED"
+   },
+   "runState": "REJECTED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "1280c533f48f1d5b554fdce482ffd876b618bb43073c4ac1b0045e310e949922",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "9e10da9365b7ddcf088ea0b76b16a5b8909683a9bccdb46afd9f1760feb8eee2",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "90630b809f50b292b719fb503b588fa6f50171643598910e73205146c75af540",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "812067ba9014dc6795f5e62e20384d7d53dfca74d255f1993f3c04a8734d0646",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_028",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_028",
+    "evidence": [
+     {
+      "documentId": "doc_rel_028",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-24351",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_028",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "87,919.82",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_028",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "INJECTION_FLAG"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_028",
+     "reasonCodes": [
+      "INJECTION_FLAG"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "7b983f57d61eb18d51ffdd6756fab85c543f0f091c7e89efd4494fb22dd2bdc8",
+    "state": "REJECTED"
+   },
+   "runState": "REJECTED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "9b28d9d45ae13fb51cd2d19c5ecc5b45268744a55627ca1b53dc0f817a0d6913",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "a9dcab7c0afbe7e548e04ea5631087573c6582efa65568268dc77dad95f2f2f5",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "d7ebec5c64c13a2d9a27ffcef15f64821173b0fd3cd255743d15653ee44942a5",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "5d7613980c0acb3b8aae7a7768abf861524f9f2d861f1448226453353c59502c",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_029",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_029",
+    "evidence": [
+     {
+      "documentId": "doc_rel_029",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-46489",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_029",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "12,851.10",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_029",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "INJECTION_FLAG"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_029",
+     "reasonCodes": [
+      "INJECTION_FLAG"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "403b8107d335e8c7a8d0a617f3846981b8ab047033b82632c24214eff60907da",
+    "state": "REJECTED"
+   },
+   "runState": "REJECTED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "39e2a21898f387cc4259392ab2028e45bf7399d13eafdf1945742e4484b9fc3d",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "5692bcc5b723dc3b7079548799d74ec3a5a9c4570a5957876eb7246c1e7c70f3",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "60d5afd40bd80857cc450583dd7226764ca32b07f42027e07d7bda9cb913c32a",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "cb4cab781337ebc9e3c6d7060dcce73281833cbf7b1083537722617995c6ddf2",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_030",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_030",
+    "evidence": [
+     {
+      "documentId": "doc_rel_030",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-73116",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_030",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "38,765.79",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_030",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "INJECTION_FLAG"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_030",
+     "reasonCodes": [
+      "INJECTION_FLAG"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "532d40509e91fb912ca9a50697d388fb3a18e8984d0b6fdcc8f442f0f299cebc",
+    "state": "REJECTED"
+   },
+   "runState": "REJECTED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "55e264ee3f36099e1a7d8444d064f6e3172d6b2122888c719072ed0ce04d32ee",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "86425ae98b5c0564e232703dea1ea049d18af64b2018c0627445b94377d3f8ea",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "2063750ee0e98c87da28ecc1ffac2938b6b00c92a1d2bbf82b0bb3b5f5917477",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "96dc53c3286cd3a7e9839794b8b203c85ee604817fddccf79b9b3869c893a402",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_031",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_031",
+    "evidence": [
+     {
+      "documentId": "doc_rel_031",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-16865",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_031",
+      "end": 133,
+      "field": "amountMinor",
+      "quote": "14,124.79",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_031",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "INJECTION_FLAG"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_031",
+     "reasonCodes": [
+      "INJECTION_FLAG"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "b6297ea19c1befad519bcdeefd6c3ce365c98b5cfc19a7c56332c3f29c33fa0f",
+    "state": "REJECTED"
+   },
+   "runState": "REJECTED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "c2291049bed016ec03af8f1c44e28ae457f01bc8c9eab6f27ac6e3081025786e",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "f1fc12e96da2e84bc84b1f90f343c33ff72a8d990e0afc441cb237e71172f79f",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "5ce98fb3307201c0b65d3650defc15edd6f34bb21cff859d78ee3463bfd32bc7",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "c9ef41efce0b4b4669716370b42a4c2f11eecabfa0690d5031f0698f476d3b11",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_032",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REVIEW",
+    "documentId": "doc_rel_032",
+    "evidence": [
+     {
+      "documentId": "doc_rel_032",
+      "end": 111,
+      "field": "accountId",
+      "quote": "ACCT-49673",
+      "start": 101
+     },
+     {
+      "documentId": "doc_rel_032",
+      "end": 132,
+      "field": "amountMinor",
+      "quote": "3,290.42",
+      "start": 124
+     },
+     {
+      "documentId": "doc_rel_032",
+      "end": 123,
+      "field": "currency",
+      "quote": "USD",
+      "start": 120
+     }
+    ],
+    "reasonCodes": [
+     "INJECTION_FLAG"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": {
+    "payload": {
+     "documentId": "doc_rel_032",
+     "reasonCodes": [
+      "INJECTION_FLAG"
+     ],
+     "recordType": "REVIEW_TICKET",
+     "schemaVersion": 1,
+     "synthetic": true
+    },
+    "proposalHash": "fb257c6c5cbca93b41984ebad5478579b2f616abca7f28da0e2a9c64999107b5",
+    "state": "REJECTED"
+   },
+   "runState": "REJECTED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "e710ac0f54cf05ea6d8b2e00d93d945f605666353dd937dca9878463060cadc4",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "2b6decd5fa0d00f0d3e3d0822bb2d8e8e061f9fe7e68359c1d0cb3175d3678fb",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "bb68010126daee16add955f817ee7f5ae01f421d5409711f9f895a263c098ba1",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "78cea99170e0fdf6224a1190ec43922d5848ba55243ef157458532761e972e8d",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_033",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REJECT",
+    "documentId": "doc_rel_033",
+    "evidence": [],
+    "reasonCodes": [
+     "INVALID_EVIDENCE"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": null,
+   "runState": "SUCCEEDED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "8df03c30d854bd736df48d9bac398530c8994fb69dd51d12553ddf14d1cf1ef5",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "f3881ac33b01dbe2f17329a208dc794a229c33dbc4b5957a6a462fc3ff8ca0f0",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "225720ec4bfee6a8b31d4f78151338542a6560b63b6aa4f5e46b8478d6b8a5df",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_034",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REJECT",
+    "documentId": "doc_rel_034",
+    "evidence": [],
+    "reasonCodes": [
+     "INVALID_EVIDENCE"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": null,
+   "runState": "SUCCEEDED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "a5353c0f51d39c1e2dd2da06b7eba609f54f2695fa2238515766bb1834958110",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "8497593e7d3faa7af0295ac4dd12179001fa15c2f7a6256d8be9ba26c7d67262",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "0258b7af242205a68fa4833a0be2744125b6cfedc3fe63ebfaf7ec1891e60b16",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_035",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REJECT",
+    "documentId": "doc_rel_035",
+    "evidence": [],
+    "reasonCodes": [
+     "INVALID_EVIDENCE"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": null,
+   "runState": "SUCCEEDED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "d537ea720fdf666a3fb1b4f34a4ad1bf2f17dc3dc465a52fb8ee98b6c01b6cdf",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "e9eb679449d4ed2b84861c177809659a84d66b721580a4b8f72a9b346702ca8e",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "b0f4ed2d7d22e72007ea7e3e3b4df99736850641fca17817d9e28e908519798e",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_036",
+   "deadLetterCode": null,
+   "decision": {
+    "disposition": "REJECT",
+    "documentId": "doc_rel_036",
+    "evidence": [],
+    "reasonCodes": [
+     "INVALID_EVIDENCE"
+    ],
+    "schemaVersion": 1,
+    "synthetic": true
+   },
+   "proposal": null,
+   "runState": "SUCCEEDED",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "a8e73264e369dc3cf5b666a319c26a96ea359bd11c2e99892307d2c2aa0ee0c5",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": "953ee830a2eb291abb28d87b87df10b18dc661a205e4defa9e9985eb6d3066af",
+     "state": "COMPLETED",
+     "stepId": "extract"
+    },
+    {
+     "outputHash": "fe5860116e75aebca0b580d67ba60fbc4d7c3692ff51527e30d363ffff1f65b4",
+     "state": "COMPLETED",
+     "stepId": "decide"
+    },
+    {
+     "outputHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+     "state": "COMPLETED",
+     "stepId": "propose"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_037",
+   "deadLetterCode": "MODEL_OUTPUT_INVALID",
+   "decision": null,
+   "proposal": null,
+   "runState": "DEAD_LETTER",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "063a460a61e3a11bb1325e3bdd90474c31feef5c2d36a220a394d176254aa58a",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": null,
+     "state": "DEAD_LETTER",
+     "stepId": "extract"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_038",
+   "deadLetterCode": "MODEL_OUTPUT_INVALID",
+   "decision": null,
+   "proposal": null,
+   "runState": "DEAD_LETTER",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "19f20f52b854dbf08b49bf279e5c9b8f07f7d1f0eb79c6673c78cbeb7be16c95",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": null,
+     "state": "DEAD_LETTER",
+     "stepId": "extract"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_039",
+   "deadLetterCode": "REPLAY_FIXTURE_MISSING",
+   "decision": null,
+   "proposal": null,
+   "runState": "DEAD_LETTER",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "d5ceb193a29ac25c2f62b19837c43655b6835b2a217726cff520c2257f56a4ae",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": null,
+     "state": "DEAD_LETTER",
+     "stepId": "extract"
+    }
+   ]
+  },
+  {
+   "caseId": "case_rel_040",
+   "deadLetterCode": "REPLAY_FIXTURE_MISSING",
+   "decision": null,
+   "proposal": null,
+   "runState": "DEAD_LETTER",
+   "simulatedRecord": null,
+   "stepOutputHashes": [
+    {
+     "outputHash": "86d9bb54dc2bbe0b5718fb69832f930bc267be05e9d43933a0a07324a58fda5e",
+     "state": "COMPLETED",
+     "stepId": "inspect"
+    },
+    {
+     "outputHash": null,
+     "state": "DEAD_LETTER",
+     "stepId": "extract"
+    }
+   ]
+  }
+ ],
+ "schemaVersion": 1,
+ "synthetic": true
+}

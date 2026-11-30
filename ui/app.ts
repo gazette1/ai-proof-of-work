@@ -1,5 +1,5 @@
 // API client and explicit UI state rendering. Every value from the server or
-// from a document is written with textContent; this file never uses innerHTML.
+// from a document is written with textContent; this file never parses HTML strings.
 
 import { withLoading } from "./loading.ts";
 
