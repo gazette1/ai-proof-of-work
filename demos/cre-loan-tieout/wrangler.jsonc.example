@@ -1,0 +1,22 @@
+// Copy to wrangler.jsonc at the repository root to deploy this demo. Contains no secrets.
+// Secrets are set with `wrangler pages secret put <NAME> --project-name ai-proof-of-work-cre-loan-tieout`:
+//   APPROVER_PASSCODE, OPERATOR_PASSCODE, IP_HASH_KEY
+// No provider keys: this demo runs in REPLAY only and LIVE stays disabled.
+{
+  "name": "ai-proof-of-work-cre-loan-tieout",
+  "compatibility_date": "2026-11-01",
+  "pages_build_output_dir": "./dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-proof-of-work-cre-loan-tieout",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "DEMO_ID": "cre-loan-tieout",
+    "BASE_PATH": "",
+    "LIVE_ENABLED": "false"
+  }
+}

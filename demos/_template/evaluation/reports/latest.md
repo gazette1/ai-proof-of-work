@@ -2,7 +2,7 @@ Evaluation report: template, mode REPLAY, measurement class test-clock
 
 REPLAY evaluation over authored fixtures. It certifies reproducible kernel and rule behavior on recorded or authored responses, not current model quality. Latency is injected test-clock time; model cost is zero because no model API was called.
 
-Generated 2026-11-30T03:34:22.206Z. Git revision 70160f04b6b9779f36e21842ef24675c207a9262, dirty tree: true.
+Generated 2026-11-30T04:20:07.168Z. Git revision e48547842d3b6aeb0f658bed33647c4d150a83fa, dirty tree: true.
 Cases: 60 total, 40 release, 20 calibration, 7 release injection cases, 0 skipped, 0 failed.
 Failed case IDs: none.
 

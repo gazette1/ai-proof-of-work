@@ -1,0 +1,385 @@
+/* Components for the CRE loan-file tie-out page. Colors come only from
+   tokens.css custom properties. Severity and results never rely on color
+   alone: each carries a text label and a distinct border style. */
+
+.mode-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-banner-bg);
+  color: var(--color-banner-text);
+  border-bottom: var(--border-width) solid var(--color-border);
+  padding: var(--space-2) var(--space-4);
+}
+
+.mode-line {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  font-size: var(--font-size-small);
+  line-height: 1.5;
+}
+
+.lead {
+  max-width: 48rem;
+}
+
+ol.how {
+  padding-left: var(--space-6);
+  margin: 0 0 var(--space-4);
+  max-width: 48rem;
+}
+
+fieldset.files {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  margin: 0;
+  min-width: 0;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 var(--space-2);
+}
+
+form {
+  max-width: none;
+}
+
+.file-list {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .file-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.file-option {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.file-option input {
+  width: var(--target-min);
+  min-width: var(--target-min);
+  height: var(--target-min);
+  min-height: var(--target-min);
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.file-option span {
+  display: block;
+}
+
+.file-option .file-meta {
+  font-weight: 400;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.facts dd.mono,
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+ol.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+ol.step-list li {
+  border: var(--border-width) solid var(--color-border);
+  border-left-width: 6px;
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+}
+
+ol.step-list li[data-state="COMPLETED"] {
+  border-left-style: solid;
+}
+
+ol.step-list li[data-state="RUNNING"],
+ol.step-list li[data-state="RETRY_WAIT"] {
+  border-left-style: dashed;
+}
+
+ol.step-list li[data-state="DEAD_LETTER"] {
+  border-left-style: double;
+  border-left-color: var(--color-error);
+}
+
+ol.step-list li[data-state="PENDING"] {
+  border-left-style: dotted;
+}
+
+.step-title {
+  font-weight: 600;
+  margin: 0;
+}
+
+.step-detail {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.callout {
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-4);
+}
+
+.callout-error {
+  border-color: var(--color-error);
+}
+
+.decision {
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  margin: 0 0 var(--space-4);
+}
+
+.decision-label {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.decision-action {
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  margin: 0 0 var(--space-2);
+}
+
+ul.counts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.approval {
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+.approval h3 {
+  margin-top: 0;
+}
+
+.badge {
+  display: inline-block;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  border: 2px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-bg);
+  white-space: nowrap;
+}
+
+.badge[data-kind="BLOCKING"],
+.badge[data-kind="DIFFERS"],
+.badge[data-kind="FAIL"],
+.badge[data-kind="INVALID"] {
+  border-color: var(--color-error);
+  border-style: solid;
+  border-width: 3px;
+  color: var(--color-error);
+}
+
+.badge[data-kind="REVIEW"],
+.badge[data-kind="HOLD"] {
+  border-style: dashed;
+  color: var(--color-text);
+}
+
+.badge[data-kind="INFORMATIONAL"],
+.badge[data-kind="AT_THRESHOLD"],
+.badge[data-kind="NOT_COMPUTED"],
+.badge[data-kind="NOT_PROVIDED"],
+.badge[data-kind="NOT_STATED"] {
+  border-style: dotted;
+  color: var(--color-text-muted);
+}
+
+.badge[data-kind="TIES"],
+.badge[data-kind="PASS"],
+.badge[data-kind="VALID"] {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+ul.exceptions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+ul.exceptions li {
+  border: var(--border-width) solid var(--color-border);
+  border-left-width: 6px;
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+ul.exceptions li[data-severity="BLOCKING"] {
+  border-left-color: var(--color-error);
+  border-left-style: solid;
+}
+
+ul.exceptions li[data-severity="REVIEW"] {
+  border-left-style: dashed;
+}
+
+ul.exceptions li[data-severity="INFORMATIONAL"] {
+  border-left-style: dotted;
+}
+
+.exception-title {
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
+}
+
+.cite-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+a.cite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  text-decoration: underline;
+}
+
+.source {
+  max-height: 32rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+.source-doc {
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.source-line {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 6rem;
+}
+
+.source-line.flagged {
+  border-left: 6px double var(--color-error);
+}
+
+.source-line.highlight,
+.source-line:target {
+  background: var(--color-banner-bg);
+  color: var(--color-banner-text);
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.flag-label {
+  font-family: var(--font-family);
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+td.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small screens: tables become stacked cards so the page never scrolls sideways. */
+@media (max-width: 760px) {
+  .stack table,
+  .stack thead,
+  .stack tbody,
+  .stack tr,
+  .stack td {
+    display: block;
+    width: 100%;
+  }
+
+  .stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .stack tr {
+    border-top: 2px solid var(--color-border);
+    padding: var(--space-2) 0;
+  }
+
+  .stack td {
+    border-top: none;
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .stack td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .table-wrap.stack {
+    overflow-x: hidden;
+  }
+}

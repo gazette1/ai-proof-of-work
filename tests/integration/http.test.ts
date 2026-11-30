@@ -159,8 +159,8 @@ for (const kind of STORE_KINDS) {
     assert.equal(codes[10], 429);
     assert.equal(countRuns(t2), 10);
 
-    // Active-run limit per session (3 by default).
-    const t3 = await makeTestApp({ store: kind });
+    // Active-run limit per session, pinned to 3 here (config/policy.json sets 16 so a visitor can open every demo file).
+    const t3 = await makeTestApp({ store: kind, policy: (p) => (p.maxActiveRuns = 3) });
     const d = new Client(t3, { ip: "198.51.100.4" });
     await d.start();
     const normal = firstExample(demo, "normal");
@@ -177,7 +177,7 @@ for (const kind of STORE_KINDS) {
     const locked = await e.login("operator");
     assert.equal(locked.status, 429);
 
-    // Advance/read limit: 60 per minute per session.
+    // Advance/read limit per session (120 per minute in config; pinned to 5 here).
     const t5 = await makeTestApp({ store: kind, policy: (p) => (p.rateLimits.advanceRead.limit = 5) });
     const f = new Client(t5, { ip: "198.51.100.6" });
     await f.start();

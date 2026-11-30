@@ -1,34 +1,245 @@
 {
   "schemaVersion": 1,
   "synthetic": true,
-  "note": "Template. Every input is null until sourced, measured, or explicitly assumed. Capacity value is not cash savings.",
+  "note": "Every input is a labeled placeholder assumption, not a measurement and not a sourced industry figure. Replace each value with your own time study, volume, and cost before reading any output. The output is a capacity value proxy (analyst hours freed, priced at the loaded hourly cost). It is not cash savings: cash savings need a sourced mechanism such as avoided hiring or avoided outside review spend. No figure here comes from a real lender.",
+  "period": "quarter",
   "inputs": [
-    { "name": "V", "label": "Eligible monthly volume", "unit": "cases per month", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
-    { "name": "Tb", "label": "Current handling minutes", "unit": "minutes per case", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
-    { "name": "Tr", "label": "Proposed review minutes", "unit": "minutes per case", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
-    { "name": "E", "label": "Exception rate", "unit": "fraction", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
-    { "name": "Te", "label": "Exception handling minutes", "unit": "minutes per exception", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
-    { "name": "W", "label": "Loaded hourly cost", "unit": "USD per hour", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
-    { "name": "A", "label": "Adoption fraction", "unit": "fraction", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
-    { "name": "Cm", "label": "Model cost per case", "unit": "USD per case", "value": null, "classification": "MEASURED", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
-    { "name": "Co", "label": "Monthly operating cost", "unit": "USD per month", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
-    { "name": "Ci", "label": "One-time implementation and adoption cost", "unit": "USD", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null }
+    {
+      "name": "Hc",
+      "label": "Current manual tie-out hours per loan file",
+      "unit": "hours per file",
+      "value": 3,
+      "classification": "ASSUMPTION",
+      "basis": "Placeholder chosen by the demo author for illustration. Replace with a time study of your own analysts tying out rent roll, T-12, and covenant figures by hand.",
+      "measurementDate": null,
+      "low": 1.5,
+      "base": 3,
+      "high": 5
+    },
+    {
+      "name": "Hr",
+      "label": "Proposed review hours per file (reading the tie-out and approving)",
+      "unit": "hours per file",
+      "value": 0.75,
+      "classification": "ASSUMPTION",
+      "basis": "Placeholder. Measure during the supervised pilot (weeks 6 to 8 of adoption.md).",
+      "measurementDate": null,
+      "low": 0.5,
+      "base": 0.75,
+      "high": 1.5
+    },
+    {
+      "name": "E",
+      "label": "Share of files with a review or blocking exception",
+      "unit": "fraction of files",
+      "value": 0.35,
+      "classification": "ASSUMPTION",
+      "basis": "Placeholder. The synthetic evaluation set is built to exercise exceptions and its exception mix says nothing about real files. Measure in shadow mode.",
+      "measurementDate": null,
+      "low": 0.2,
+      "base": 0.35,
+      "high": 0.6
+    },
+    {
+      "name": "He",
+      "label": "Analyst hours to resolve the exceptions on one returned file",
+      "unit": "hours per file with exceptions",
+      "value": 1,
+      "classification": "ASSUMPTION",
+      "basis": "Placeholder. Measure from returned packages during the pilot.",
+      "measurementDate": null,
+      "low": 0.5,
+      "base": 1,
+      "high": 2
+    },
+    {
+      "name": "F",
+      "label": "Loan files reviewed per quarter",
+      "unit": "files per quarter",
+      "value": 69,
+      "classification": "ASSUMPTION",
+      "basis": "Placeholder set to one surveillance review per loan per quarter for a 69-loan portfolio, the portfolio size the author reviews. Replace with your own count.",
+      "measurementDate": null,
+      "low": 30,
+      "base": 69,
+      "high": 250
+    },
+    {
+      "name": "W",
+      "label": "Loaded analyst cost per hour",
+      "unit": "USD per hour",
+      "value": 75,
+      "classification": "ASSUMPTION",
+      "basis": "Placeholder. Replace with your institution's loaded cost (salary, benefits, overhead) for the analyst role that does the tie-out.",
+      "measurementDate": null,
+      "low": 50,
+      "base": 75,
+      "high": 110
+    },
+    {
+      "name": "A",
+      "label": "Share of eligible files that go through the workflow",
+      "unit": "fraction of files",
+      "value": 0.8,
+      "classification": "ASSUMPTION",
+      "basis": "Placeholder. Some files will stay manual (non-standard formats, missing text layers). Measure during the pilot.",
+      "measurementDate": null,
+      "low": 0.5,
+      "base": 0.8,
+      "high": 1
+    },
+    {
+      "name": "Cm",
+      "label": "Model and processing cost per file",
+      "unit": "USD per file",
+      "value": 0.5,
+      "classification": "ASSUMPTION",
+      "basis": "Placeholder for a production deployment that calls a model. This demonstration measures $0.00 per file because REPLAY makes no model call; that figure is not a production estimate.",
+      "measurementDate": null,
+      "low": 0.1,
+      "base": 0.5,
+      "high": 2
+    },
+    {
+      "name": "Co",
+      "label": "Operating cost per quarter (hosting, monitoring, owner time)",
+      "unit": "USD per quarter",
+      "value": 1500,
+      "classification": "ASSUMPTION",
+      "basis": "Placeholder. Include the named owner's maintenance hours.",
+      "measurementDate": null,
+      "low": 500,
+      "base": 1500,
+      "high": 5000
+    },
+    {
+      "name": "Ci",
+      "label": "One-time implementation and adoption cost",
+      "unit": "USD",
+      "value": 40000,
+      "classification": "ASSUMPTION",
+      "basis": "Placeholder for integration with the LOS or servicing export, security review, and the 12-week adoption plan.",
+      "measurementDate": null,
+      "low": 20000,
+      "base": 40000,
+      "high": 90000
+    }
   ],
   "formulas": {
-    "proposedMinutesPerCase": "Tr + E * Te",
-    "monthlyCapacityHours": "V * A * (Tb - proposedMinutesPerCase) / 60",
-    "capacityValueProxy": "monthlyCapacityHours * W",
-    "monthlyRunningCost": "V * A * Cm + Co",
-    "netMonthlyValueProxy": "capacityValueProxy - monthlyRunningCost",
-    "breakEvenMonths": "Ci / netMonthlyValueProxy, only if netMonthlyValueProxy > 0"
+    "proposedHoursPerFile": "Hr + E * He",
+    "quarterlyCapacityHours": "F * A * (Hc - proposedHoursPerFile)",
+    "capacityValueProxy": "quarterlyCapacityHours * W",
+    "quarterlyRunningCost": "F * A * Cm + Co",
+    "netQuarterlyValueProxy": "capacityValueProxy - quarterlyRunningCost",
+    "breakEvenQuarters": "Ci / netQuarterlyValueProxy, only if netQuarterlyValueProxy > 0; otherwise null (not reached)"
   },
   "outputs": {
-    "proposedMinutesPerCase": "Not estimated, missing evidence.",
-    "monthlyCapacityHours": "Not estimated, missing evidence.",
-    "capacityValueProxy": "Not estimated, missing evidence.",
-    "monthlyRunningCost": "Not estimated, missing evidence.",
-    "netMonthlyValueProxy": "Not estimated, missing evidence.",
-    "breakEvenMonths": "Not estimated, missing evidence."
+    "proposedHoursPerFile": 1.1,
+    "quarterlyCapacityHours": 104.88,
+    "capacityValueProxy": 7866,
+    "quarterlyRunningCost": 1527.6,
+    "netQuarterlyValueProxy": 6338.4,
+    "breakEvenQuarters": 6.31
   },
-  "sensitivity": []
+  "sensitivity": [
+    {
+      "scenario": "current hours low, exception rate low",
+      "currentHoursPerFile": 1.5,
+      "exceptionRate": 0.2,
+      "filesPerQuarter": 69,
+      "quarterlyCapacityHours": 30.36,
+      "capacityValueProxy": 2277,
+      "netQuarterlyValueProxy": 749.4
+    },
+    {
+      "scenario": "current hours low, exception rate base",
+      "currentHoursPerFile": 1.5,
+      "exceptionRate": 0.35,
+      "filesPerQuarter": 69,
+      "quarterlyCapacityHours": 22.08,
+      "capacityValueProxy": 1656,
+      "netQuarterlyValueProxy": 128.4
+    },
+    {
+      "scenario": "current hours low, exception rate high",
+      "currentHoursPerFile": 1.5,
+      "exceptionRate": 0.6,
+      "filesPerQuarter": 69,
+      "quarterlyCapacityHours": 8.28,
+      "capacityValueProxy": 621,
+      "netQuarterlyValueProxy": -906.6
+    },
+    {
+      "scenario": "current hours base, exception rate low",
+      "currentHoursPerFile": 3,
+      "exceptionRate": 0.2,
+      "filesPerQuarter": 69,
+      "quarterlyCapacityHours": 113.16,
+      "capacityValueProxy": 8487,
+      "netQuarterlyValueProxy": 6959.4
+    },
+    {
+      "scenario": "current hours base, exception rate base",
+      "currentHoursPerFile": 3,
+      "exceptionRate": 0.35,
+      "filesPerQuarter": 69,
+      "quarterlyCapacityHours": 104.88,
+      "capacityValueProxy": 7866,
+      "netQuarterlyValueProxy": 6338.4
+    },
+    {
+      "scenario": "current hours base, exception rate high",
+      "currentHoursPerFile": 3,
+      "exceptionRate": 0.6,
+      "filesPerQuarter": 69,
+      "quarterlyCapacityHours": 91.08,
+      "capacityValueProxy": 6831,
+      "netQuarterlyValueProxy": 5303.4
+    },
+    {
+      "scenario": "current hours high, exception rate low",
+      "currentHoursPerFile": 5,
+      "exceptionRate": 0.2,
+      "filesPerQuarter": 69,
+      "quarterlyCapacityHours": 223.56,
+      "capacityValueProxy": 16767,
+      "netQuarterlyValueProxy": 15239.4
+    },
+    {
+      "scenario": "current hours high, exception rate base",
+      "currentHoursPerFile": 5,
+      "exceptionRate": 0.35,
+      "filesPerQuarter": 69,
+      "quarterlyCapacityHours": 215.28,
+      "capacityValueProxy": 16146,
+      "netQuarterlyValueProxy": 14618.4
+    },
+    {
+      "scenario": "current hours high, exception rate high",
+      "currentHoursPerFile": 5,
+      "exceptionRate": 0.6,
+      "filesPerQuarter": 69,
+      "quarterlyCapacityHours": 201.48,
+      "capacityValueProxy": 15111,
+      "netQuarterlyValueProxy": 13583.4
+    },
+    {
+      "scenario": "files per quarter low, other inputs base",
+      "currentHoursPerFile": 3,
+      "exceptionRate": 0.35,
+      "filesPerQuarter": 30,
+      "quarterlyCapacityHours": 45.6,
+      "capacityValueProxy": 3420,
+      "netQuarterlyValueProxy": 1908
+    },
+    {
+      "scenario": "files per quarter high, other inputs base",
+      "currentHoursPerFile": 3,
+      "exceptionRate": 0.35,
+      "filesPerQuarter": 250,
+      "quarterlyCapacityHours": 380,
+      "capacityValueProxy": 28500,
+      "netQuarterlyValueProxy": 26900
+    }
+  ]
 }

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="pow-base-path" content="" />
+    <meta name="pow-revision" content="source" />
+    <title>CRE loan-file tie-out and surveillance check (synthetic demonstration)</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="demo.css" />
+    <script type="module" src="app.js"></script>
+    <script type="module" src="a11y-check.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="mode-bar" role="note" aria-label="Demonstration mode">
+      <p id="mode-banner" class="mode-line"><strong>REPLAY:</strong> recorded or authored fixture; no model API calls</p>
+      <p class="mode-line"><strong>Authored fixture:</strong> the extraction step replays figures written by the demo author. It is not model output.</p>
+      <p class="mode-line"><strong>Synthetic data:</strong> every loan file, borrower, and property is generated.</p>
+    </div>
+    <header>
+      <h1 id="demo-title">CRE loan-file tie-out and surveillance check</h1>
+      <p id="disclaimer" class="muted">Synthetic demonstration. No model is called and no real system is written.</p>
+      <p class="lead">
+        Before a credit package goes to credit committee or into a quarterly surveillance report, every figure an extraction tool or analyst produced
+        should tie to its source row, and every covenant should be recomputed under the loan agreement's own definitions. This page runs that check on
+        synthetic loan files and stops for a credit officer's approval before anything is written.
+      </p>
+      <ol class="how">
+        <li>Choose a synthetic loan file.</li>
+        <li>Run the tie-out and watch each step with its trace.</li>
+        <li>Read the tie-out table, the exceptions, and the proposed action. Every figure links to the source row it came from.</li>
+        <li>Approval is the credit officer's step. It needs the approver passcode and writes only a simulated credit file record.</li>
+      </ol>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="pick-heading">
+        <h2 id="pick-heading">1. Choose a synthetic loan file</h2>
+        <form id="start-form" novalidate>
+          <fieldset class="files" aria-describedby="file-error">
+            <legend>Synthetic loan files (one per scenario)</legend>
+            <div id="file-list" class="file-list"></div>
+          </fieldset>
+          <p id="file-error" class="field-error"></p>
+          <div class="actions">
+            <button id="start-button" type="submit">Run tie-out</button>
+            <button id="again-button" type="button" class="secondary" hidden>Submit the same file again (same idempotency key)</button>
+            <button id="fresh-button" type="button" class="secondary" hidden>Start a fresh run of this file</button>
+          </div>
+          <p id="idempotency-note" class="muted" hidden></p>
+        </form>
+      </section>
+
+      <section id="progress-section" aria-labelledby="progress-heading" hidden>
+        <h2 id="progress-heading">2. Workflow progress</h2>
+        <dl class="facts">
+          <dt>Loan file</dt>
+          <dd id="run-file"></dd>
+          <dt>Run ID</dt>
+          <dd id="run-id"></dd>
+          <dt>Mode</dt>
+          <dd id="run-mode"></dd>
+          <dt>Run state</dt>
+          <dd id="run-state"></dd>
+          <dt>Extraction source</dt>
+          <dd id="run-origin">Authored fixture (written by the demo author; not model output)</dd>
+        </dl>
+        <ol id="step-list" class="step-list"></ol>
+        <div id="dead-letter" class="callout callout-error" hidden>
+          <p id="dead-letter-text"></p>
+          <div class="actions">
+            <button id="resume-button" type="button">Resume from the last checkpoint</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="advance-button" type="button" class="secondary" hidden>Continue run</button>
+        </div>
+      </section>
+
+      <section id="decision-section" aria-labelledby="decision-heading" hidden>
+        <h2 id="decision-heading">3. Proposed action</h2>
+        <div id="decision-card" class="decision">
+          <p class="decision-label">Proposed action</p>
+          <p id="decision-action" class="decision-action"></p>
+          <p id="decision-summary"></p>
+          <ul id="decision-counts" class="counts"></ul>
+        </div>
+        <div id="approval-panel" class="approval" hidden>
+          <h3>Credit officer approval</h3>
+          <p class="muted">
+            Approval is the consequential step. A credit officer reviews the tie-out and the exceptions, then approves or rejects the proposed action.
+            Approving writes one record to a simulated credit file system and nothing else. Rejecting writes nothing.
+          </p>
+          <dl class="facts">
+            <dt>Approval state</dt>
+            <dd id="approval-state"></dd>
+            <dt>Record that would be written</dt>
+            <dd id="approval-record"></dd>
+            <dt>Proposal hash</dt>
+            <dd id="approval-hash" class="mono"></dd>
+          </dl>
+          <div id="approver-signin">
+            <p class="muted">You are viewing as <strong id="role-display">visitor</strong>. Everything above is visible without a passcode. Only the approval needs one.</p>
+            <form id="signin-form" novalidate>
+              <div class="field">
+                <label for="passcode-input">Approver passcode</label>
+                <input id="passcode-input" name="passcode" type="password" autocomplete="current-password" aria-describedby="passcode-error" />
+                <p id="passcode-error" class="field-error"></p>
+              </div>
+              <div class="actions">
+                <button id="signin-button" type="submit">Sign in as approver</button>
+              </div>
+            </form>
+          </div>
+          <form id="decision-form" novalidate hidden>
+            <div class="field">
+              <label for="reason-input">Reason for the decision (required to reject)</label>
+              <textarea id="reason-input" name="reason" maxlength="500" aria-describedby="reason-error"></textarea>
+              <p id="reason-error" class="field-error"></p>
+            </div>
+            <div class="actions">
+              <button id="approve-button" type="button">Approve and write credit file record</button>
+              <button id="reject-button" type="button" class="secondary">Reject: write nothing</button>
+            </div>
+          </form>
+          <div class="actions">
+            <button id="signout-button" type="button" class="secondary" hidden>Sign out</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="exceptions-section" aria-labelledby="exceptions-heading" hidden>
+        <h2 id="exceptions-heading">4. Exceptions</h2>
+        <p class="muted">Severity is fixed by exception code. Blocking and review exceptions return the package to the analyst; a missing document holds the decision; informational notes do not block release.</p>
+        <ul id="exception-list" class="exceptions"></ul>
+      </section>
+
+      <section id="tieout-section" aria-labelledby="tieout-heading" hidden>
+        <h2 id="tieout-heading">5. Tie-out</h2>
+        <p class="muted">Stated figures are the extracted package figures. Recomputed figures come from the source rows under the loan agreement's definitions. Select a row reference to see the source line.</p>
+        <div class="table-wrap stack" tabindex="0" role="region" aria-labelledby="tieout-caption">
+          <table>
+            <caption id="tieout-caption">Tie-out checks: stated figure, recomputed figure, difference, tolerance, and result</caption>
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col">Stated</th>
+                <th scope="col">Recomputed</th>
+                <th scope="col">Difference</th>
+                <th scope="col">Tolerance</th>
+                <th scope="col">Result</th>
+                <th scope="col">Source rows</th>
+              </tr>
+            </thead>
+            <tbody id="tieout-body"></tbody>
+          </table>
+        </div>
+        <h3>Covenants under the agreement's definitions</h3>
+        <div class="table-wrap stack" tabindex="0" role="region" aria-labelledby="covenant-caption">
+          <table>
+            <caption id="covenant-caption">Each covenant as the package states it and as the agreement defines it</caption>
+            <thead>
+              <tr>
+                <th scope="col">Covenant</th>
+                <th scope="col">Minimum</th>
+                <th scope="col">Stated</th>
+                <th scope="col">Stated result</th>
+                <th scope="col">Under the agreement</th>
+                <th scope="col">Result under the agreement</th>
+                <th scope="col">Definition</th>
+              </tr>
+            </thead>
+            <tbody id="covenant-body"></tbody>
+          </table>
+        </div>
+        <h3>Extracted figures (authored fixture) and their citations</h3>
+        <div class="table-wrap stack" tabindex="0" role="region" aria-labelledby="figure-caption">
+          <table>
+            <caption id="figure-caption">Each extracted figure, the row it cites, and whether the citation supports it</caption>
+            <thead>
+              <tr>
+                <th scope="col">Figure</th>
+                <th scope="col">Value</th>
+                <th scope="col">Cited row</th>
+                <th scope="col">Quote</th>
+                <th scope="col">Citation check</th>
+              </tr>
+            </thead>
+            <tbody id="figure-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="source-section" aria-labelledby="source-heading" hidden>
+        <h2 id="source-heading">6. Source documents (untrusted input, shown as text)</h2>
+        <p class="muted">Each line carries the locator that figures and exceptions cite. Lines flagged as instruction-like text are marked and were ignored by every step.</p>
+        <div id="source-view" class="source" tabindex="0" role="region" aria-labelledby="source-heading"></div>
+      </section>
+
+      <section id="trace-section" aria-labelledby="trace-heading" hidden>
+        <h2 id="trace-heading">7. Execution trace</h2>
+        <p class="muted">
+          Every step, tool call, provider attempt, recovery, and approval is traced. Cost is $0.00 because REPLAY makes no model API call. Latency is wall
+          time on this server. Unknown values are shown as unknown, never as zero.
+        </p>
+        <div class="table-wrap stack" tabindex="0" role="region" aria-labelledby="trace-caption">
+          <table>
+            <caption id="trace-caption">Trace events in order, with latency in milliseconds and model cost in US dollars</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kind</th>
+                <th scope="col">Step</th>
+                <th scope="col">Attempt</th>
+                <th scope="col">Status</th>
+                <th scope="col">Latency ms</th>
+                <th scope="col">Provider and fixture</th>
+                <th scope="col">Tokens in and out</th>
+                <th scope="col">Model cost</th>
+                <th scope="col">Validation</th>
+              </tr>
+            </thead>
+            <tbody id="trace-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="downstream-section" aria-labelledby="downstream-heading" hidden>
+        <h2 id="downstream-heading">8. Simulated credit file record</h2>
+        <p class="muted">Written once, after approval, to a simulated table. No real system receives it.</p>
+        <dl id="downstream-facts" class="facts"></dl>
+        <pre id="downstream-record" class="document"></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p class="muted">Synthetic data only. This page does not describe any lender's operations, and no result here comes from real data.</p>
+    </footer>
+  </body>
+</html>

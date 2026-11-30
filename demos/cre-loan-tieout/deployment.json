@@ -1,9 +1,19 @@
 {
   "schemaVersion": 1,
+  "demoId": "cre-loan-tieout",
   "publicUrl": null,
   "revision": null,
   "mode": "REPLAY",
+  "liveEnabled": false,
   "deployedAt": null,
   "smokeTest": null,
-  "note": "Not deployed."
+  "cloudflare": {
+    "pagesProject": "ai-proof-of-work-cre-loan-tieout",
+    "d1Database": "ai-proof-of-work-cre-loan-tieout",
+    "d1Binding": "DB",
+    "buildOutputDirectory": "dist",
+    "vars": { "DEMO_ID": "cre-loan-tieout", "BASE_PATH": "", "LIVE_ENABLED": "false" },
+    "secrets": ["APPROVER_PASSCODE", "OPERATOR_PASSCODE", "IP_HASH_KEY"]
+  },
+  "note": "Not deployed. The names above are proposed; the owner's coordinator creates the resources and records the URL, revision, and smoke test result here."
 }

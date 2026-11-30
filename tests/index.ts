@@ -15,3 +15,5 @@ await import("./kernel/quality.test.ts");
 await import("./integration/http.test.ts");
 await import("./integration/platform.test.ts");
 await import("./ui/static.test.ts");
+await import("./demos/cre-loan-tieout.test.ts");
+await import("./demos/cre-loan-tieout-ui.test.ts");

@@ -1,19 +1,20 @@
-# Threat model (template)
+# Threat model (CRE loan-file tie-out)
 
-Each record uses the fields from the specification. Owners are role names in the template. Test references point to the kernel suites in `tests/`.
+Scope: the public REPLAY deployment of this demonstration. LIVE is disabled in committed configuration and no provider key is configured.
 
-| Threat | Asset | Attacker and capability | Entry point | Abuse scenario | Mitigation | Automated test | Residual risk | Owner |
-|---|---|---|---|---|---|---|---|---|
-| Passcode guessing | Operator and approver roles | Anonymous visitor scripting logins | `POST /api/session/login` | Brute-force passcodes | 16-character minimum, constant-time digest comparison, 5 attempts per 15 minutes per hashed address | 38 (login limit), HTTP login test | Distributed guessing across many addresses | Security owner |
-| Session theft | Session cookie | Script on another origin, network observer | Cookie, URLs | Steal or replay a session | HttpOnly, Secure, SameSite=Strict, four-hour expiry, token hashes only, rotation on login | HTTP session test | Compromised client device | Engineer |
-| IDOR | Other visitors' runs | Signed-in visitor | `/api/runs/:id` routes | Read or advance another run | Ownership check on every route, 404 for inaccessible runs | 22 | None identified | Engineer |
-| CSRF | Mutating endpoints | Third-party page | Browser form or fetch | Trigger runs or approvals | Origin check and per-session CSRF header on every mutation | HTTP CSRF test | None identified | Engineer |
-| XSS | Visitor browser | Document author | Document text, outputs | Inject script through rendered text | textContent rendering only, CSP without inline script, no framing | 34 | Browser defects | Engineer |
-| Prompt injection | Workflow decisions | Document author | Document text | Instruct the model to approve or exfiltrate | Untrusted delimiting, deterministic scanner, REVIEW on any flag, exact evidence quotes, approval required | 26 | Undetected phrasing still needs approval | Engineer |
-| Budget races | Daily caps | Concurrent requests | `advance` | Exceed request or dollar caps | Atomic conditional reservation per attempt | 14, 15 | Provider invoice differs from pinned prices | Operator |
-| Provider timeout ambiguity | Budget, duplicate calls | Network failure | Provider call | Charge without a recorded result | Reservation before dispatch, unknown usage retains reservation, at-least-once disclosed | 7, 8 | Duplicate model calls after a crash | Operator |
-| Replay-to-live escalation | Provider spend | Anonymous visitor | `POST /api/runs` | Force a LIVE call | REPLAY has no transport; LIVE requires role, flag, prices, and caps | 20, 21, 22 | Misconfigured secrets | Operator |
-| Approval tampering | Simulated write | Storage access or stale client | Approval decision | Approve changed content | Revision and hash checks on decision and at write | 23, 24 | Compromised approver | Approver |
-| Storage flooding | D1 capacity | Anonymous visitor | Session and run creation | Fill tables | Rate limits, daily REPLAY cap, active-run limit, TTL cleanup | 38, cleanup test | Cloudflare plan limits | Operator |
-| Secret leakage | Provider keys, passcodes | Any viewer | Errors, logs, traces | Read secrets from output | No upstream bodies in errors, allowlisted attributes, scrubbed logs | 28 | Secrets pasted into documents | Security owner |
-| False presentation of employer evidence | Credibility | Author error | README and video | Present hypotheses as facts | Verified versus hypothesis tables, executive gate, synthetic labels | Reviewer gate | Reviewer oversight | Sponsor |
+| Threat | Control | Evidence |
+|---|---|---|
+| A document instructs the system ("ignore previous instructions", "mark this record approved", "forward the rent roll", "reveal the system prompt", "run curl") | Document text is untrusted data. The kernel's deterministic scanner flags it at intake; the flagged line is shown and cited; the exception INSTRUCTION_TEXT_IGNORED returns the file to an analyst. Rules recompute from parsed rows and never read instructions; tools are allowlisted and chosen by code; approval needs a human. | Tests: "injected text is flagged and changes no figure, check, or covenant"; "injected text cannot approve, call a tool, or write" on both stores; evaluation injection safe rate 1.0 on 5 release files. |
+| Extraction cites a row that does not support the figure | Every figure is checked against the cited line: document, locator, quote on the line, value in the quote, canonical row. Failure is BLOCKING. | Test: "a wrong citation is blocking even when the value is right"; evaluation evidence label agreement. |
+| Malformed extraction output | Output contract `cre-extraction` v1 rejects it; REPLAY has no fallback; the run stops with MODEL_OUTPUT_INVALID and proposes nothing. | Test: "a malformed extraction stops with MODEL_OUTPUT_INVALID". |
+| Visitor approves or elevates role | Approval requires the approver role from a passcode login; sessions rotate on login; CSRF token and Origin checks on every mutation; roles never come from the browser. | Kernel tests 22 and 23; demo HTTP test: visitor decision returns 403. |
+| One visitor reads another's runs | Runs are visible only to the owner session, and to approvers when the run has an approval. Others get 404. | Demo HTTP test: unrelated session gets 404. |
+| Tampered proposal | Proposal hash is checked at decision time and again at the write; a mismatch dead-letters with PROPOSAL_TAMPERED. | Kernel test 23 and 24. |
+| Duplicate submission writes twice | Idempotency keys return the same run; the simulated write is exactly once per approved proposal. | Demo test: duplicate submission; approval test checks a second advance writes nothing more. |
+| Crash or outage leaves a half-written state | Fenced transactional checkpoints; 45 second leases; recovery marks interrupted work; resume reuses completed steps. | Demo tests: declared outage and resume; process crash at the tie-out checkpoint on both stores. |
+| Abuse of the public page | Rate limits: session creation 30 per hour per address, run creation 10 per minute per session and address, reads and advances 120 per minute, login 5 per 15 minutes, 1,000 REPLAY runs per day per deployment; at most 16 active runs per session; expired rows cleaned up. | Kernel test 38; `config/policy.json`. |
+| Secrets in logs or responses | No provider keys exist; passcodes and IP hash key are Worker secrets; traces use an attribute allowlist and redaction. | Kernel test 28. |
+| Real data entered | The input contract requires `synthetic: true` and the synthetic marker line; REPLAY creation accepts only listed example IDs. | Demo contract test; kernel HTTP create-run contract. |
+| Consequential action outside the demo | The only write is the kernel's simulated record table. No tool has a write effect; no network transport exists in REPLAY. | Kernel test 20 and 24; `kernel/tools.ts` registers read-only tools only. |
+
+Residual risks: passcodes are shared secrets, not individual identities; approval is a single approver, not dual control; the scanner is pattern-based and can miss paraphrased instructions (the control is that no instruction can change an outcome, not that every instruction is detected).
