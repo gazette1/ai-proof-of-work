@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "note": "Template. Every input is null until sourced, measured, or explicitly assumed. Capacity value is not cash savings.",
+  "inputs": [
+    { "name": "V", "label": "Eligible monthly volume", "unit": "cases per month", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
+    { "name": "Tb", "label": "Current handling minutes", "unit": "minutes per case", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
+    { "name": "Tr", "label": "Proposed review minutes", "unit": "minutes per case", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
+    { "name": "E", "label": "Exception rate", "unit": "fraction", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
+    { "name": "Te", "label": "Exception handling minutes", "unit": "minutes per exception", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
+    { "name": "W", "label": "Loaded hourly cost", "unit": "USD per hour", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
+    { "name": "A", "label": "Adoption fraction", "unit": "fraction", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
+    { "name": "Cm", "label": "Model cost per case", "unit": "USD per case", "value": null, "classification": "MEASURED", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
+    { "name": "Co", "label": "Monthly operating cost", "unit": "USD per month", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null },
+    { "name": "Ci", "label": "One-time implementation and adoption cost", "unit": "USD", "value": null, "classification": "ASSUMPTION", "source": null, "measurementDate": null, "low": null, "base": null, "high": null }
+  ],
+  "formulas": {
+    "proposedMinutesPerCase": "Tr + E * Te",
+    "monthlyCapacityHours": "V * A * (Tb - proposedMinutesPerCase) / 60",
+    "capacityValueProxy": "monthlyCapacityHours * W",
+    "monthlyRunningCost": "V * A * Cm + Co",
+    "netMonthlyValueProxy": "capacityValueProxy - monthlyRunningCost",
+    "breakEvenMonths": "Ci / netMonthlyValueProxy, only if netMonthlyValueProxy > 0"
+  },
+  "outputs": {
+    "proposedMinutesPerCase": "Not estimated, missing evidence.",
+    "monthlyCapacityHours": "Not estimated, missing evidence.",
+    "capacityValueProxy": "Not estimated, missing evidence.",
+    "monthlyRunningCost": "Not estimated, missing evidence.",
+    "netMonthlyValueProxy": "Not estimated, missing evidence.",
+    "breakEvenMonths": "Not estimated, missing evidence."
+  },
+  "sensitivity": []
+}

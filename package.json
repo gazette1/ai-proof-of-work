@@ -17,6 +17,8 @@
     "build": "node scripts/build.ts --demo _template",
     "check-generated": "node scripts/check-generated.ts --demo _template",
     "update-snapshots": "node scripts/update-snapshots.ts --demo _template",
-    "serve": "node scripts/serve.ts --demo _template"
+    "validate-a11y": "node scripts/validate-a11y.ts",
+    "cleanup-sql": "node scripts/cleanup-sql.ts",
+    "serve": "node node/serve.ts"
   }
 }

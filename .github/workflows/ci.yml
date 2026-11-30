@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      # Toolchain only, not a project dependency: same versions as the build machine.
+      - run: npm install --no-save --no-package-lock typescript@5.9.3 esbuild@0.17.19
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run check-generated
+      - run: npm run gate

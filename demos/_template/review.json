@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "revision": null,
+  "status": "NOT_REVIEWED",
+  "reviewers": [],
+  "decisions": [],
+  "note": "Two different people review the exact deployed revision against docs/reviewer-gates.md. Any FAIL blocks distribution."
+}
