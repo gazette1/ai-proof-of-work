@@ -164,6 +164,7 @@ const REASONS: Record<string, string> = {
   PERSISTED_STATE_INVALID: "Stored run state failed validation on read. Create a new run.",
   PROPOSAL_INVALID: "The proposed action failed validation. Create a new run.",
   SIMULATION_NOT_APPROVED: "The simulated write was attempted without an approved proposal.",
+  PROPOSAL_TAMPERED: "The stored proposal no longer matches its approved hash. Nothing was written. Create a new run.",
 };
 
 function reasonFor(code: string): string {
@@ -477,8 +478,8 @@ export class KernelRunner implements Runner {
       try {
         await this.queue.applyToSimulation(run.id, fence, def.id, stepStartedAt);
       } catch (error) {
-        if (error instanceof KernelError && error.code === "SIMULATION_NOT_APPROVED") {
-          return this.deadLetter(fence, def.id, "SIMULATION_NOT_APPROVED");
+        if (error instanceof KernelError && ["SIMULATION_NOT_APPROVED", "PROPOSAL_TAMPERED", "PROPOSAL_INVALID"].includes(error.code)) {
+          return this.deadLetter(fence, def.id, error.code);
         }
         throw error;
       }
