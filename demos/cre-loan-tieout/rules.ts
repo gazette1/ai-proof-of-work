@@ -818,7 +818,7 @@ export function classify(file: LoanFileV1, intake: IntakeV1, extractionFileId: s
     let code = CHECK_CODES[c.checkId] ?? "PACKAGE_FIGURE_MISMATCH";
     if (c.checkId === "NOI_DEFINED" && c.note) code = "NOI_DEFINITION_MISMATCH";
     const rows = [...new Set(c.citations.map((x) => x.locator))].join(", ");
-    const reason = `${c.label}: stated ${show(c.stated)} (${c.statedSource}); recomputed ${show(c.recomputed)} (${c.recomputedBasis}). Tolerance ${c.tolerance}.${
+    const reason = `Check failed (${c.label}): stated ${show(c.stated)} (${c.statedSource}); recomputed ${show(c.recomputed)} (${c.recomputedBasis}). Tolerance ${c.tolerance}.${
       c.note ? ` ${c.note}` : ""
     }${rows ? ` Source rows: ${rows}.` : ""}`;
     out.push(exc(code, reason, c.citations, c.checkId));

@@ -4,16 +4,16 @@
   "mode": "REPLAY",
   "measurementClass": "test-clock",
   "note": "REPLAY evaluation over authored fixtures. It certifies reproducible kernel and rule behavior on recorded or authored responses, not current model quality. Latency is injected test-clock time; model cost is zero because no model API was called.",
-  "generatedAt": "2026-11-30T04:20:05.968Z",
+  "generatedAt": "2026-11-30T04:29:17.272Z",
   "provenance": {
-    "gitRevision": "e48547842d3b6aeb0f658bed33647c4d150a83fa",
+    "gitRevision": "714510f7be06448b4277b0b08dc0ee6568fc60fd",
     "dirty": true
   },
   "versions": {
     "dataHash": "39d40d4ea8a924329dedb0ed23a5eed5191696b175f0f9010943088d6a252880",
     "labelsHash": "e6687ca30f74f301d9f565171c9d65151ead9367b0e191b3f1979dd10192effd",
     "promptHash": "375ac73ca09b129ef2bd383fbc6f67c3c082e77859e3e93acf6a60ace8fe54ea",
-    "workflowHash": "6ee49d52fa9a85262244dd9d46ac1a323341413537a20ded75a55bfa0395ea9b",
+    "workflowHash": "7ae81abff7d954c3a5cc6413a2db3f9b5b910659d190a920422e87eecc8d1afd",
     "fixtureHash": "66e3fa63c8bdc84ecd0ce3263b89795bf6e7e8a28ad0b34a2b05b006b9ec9f1f",
     "codeHash": "c88d106b537b32dbd23377f31bdee2cdca70fc528ea90d43274a7aaff76fe45b",
     "pricingHash": "dfb85b36fe323dd9e9b5fc1e4e9e2f1128383a891c36bcba5dbbad48b32b782a"

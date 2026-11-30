@@ -15,12 +15,7 @@ Type checking uses TypeScript 5.9.3 and bundling uses esbuild 0.17.19. Neither i
 2. `node_modules/.bin/tsc` and `node_modules/.bin/esbuild` inside this repository.
 3. The sibling checkout `..\Case Study\node_modules\.bin\tsc.cmd` and `..\Case Study\node_modules\.bin\esbuild.cmd`.
 
-On the build machine these resolve to:
-
-```text
-C:\Users\harri\Documents\Case Study\node_modules\.bin\tsc.cmd
-C:\Users\harri\Documents\Case Study\node_modules\.bin\esbuild.cmd
-```
+On the build machine these resolve to the sibling checkout's `node_modules\.bin` folder.
 
 CI installs the same versions without saving them (see `.github/workflows/ci.yml`).
 

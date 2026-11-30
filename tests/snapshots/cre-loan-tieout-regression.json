@@ -1375,7 +1375,7 @@
        }
       ],
       "code": "RENT_ROLL_TOTAL_MISMATCH",
-      "reason": "Rent roll rows sum to the rent roll summary: stated 116,630.00 (rr_in_place_rent (RR-SUM)); recomputed 117,080.00 (Sum of in-place rent on 76 unit rows). Tolerance 0.00. Rows sum to 117,080.00; the summary states 116,630.00. Difference 450.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-021 would close the difference with two digits swapped. Source rows: RR-SUM, RR-021.",
+      "reason": "Check failed (Rent roll rows sum to the rent roll summary): stated 116,630.00 (rr_in_place_rent (RR-SUM)); recomputed 117,080.00 (Sum of in-place rent on 76 unit rows). Tolerance 0.00. Rows sum to 117,080.00; the summary states 116,630.00. Difference 450.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-021 would close the difference with two digits swapped. Source rows: RR-SUM, RR-021.",
       "severity": "REVIEW",
       "title": "Rent roll totals do not tie"
      },
@@ -1391,7 +1391,7 @@
        }
       ],
       "code": "RENT_ROLL_TOTAL_MISMATCH",
-      "reason": "Package in-place rent matches the rent roll rows: stated 116,630.00 (ps_in_place_rent (PS-03)); recomputed 117,080.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
+      "reason": "Check failed (Package in-place rent matches the rent roll rows): stated 116,630.00 (ps_in_place_rent (PS-03)); recomputed 117,080.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
       "severity": "REVIEW",
       "title": "Rent roll totals do not tie"
      }
@@ -1441,7 +1441,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Rent roll rows sum to the rent roll summary: stated 116,630.00 (rr_in_place_rent (RR-SUM)); recomputed 117,080.00 (Sum of in-place rent on 76 unit rows). Tolerance 0.00. Rows sum to 117,080.00; the summary states 116,630.00. Difference 450.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-021 would close the difference with two digits swapped. Source rows: RR-SUM, RR-021.",
+       "reason": "Check failed (Rent roll rows sum to the rent roll summary): stated 116,630.00 (rr_in_place_rent (RR-SUM)); recomputed 117,080.00 (Sum of in-place rent on 76 unit rows). Tolerance 0.00. Rows sum to 117,080.00; the summary states 116,630.00. Difference 450.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-021 would close the difference with two digits swapped. Source rows: RR-SUM, RR-021.",
        "rows": [
         "RR-SUM",
         "RR-021"
@@ -1450,7 +1450,7 @@
       },
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Package in-place rent matches the rent roll rows: stated 116,630.00 (ps_in_place_rent (PS-03)); recomputed 117,080.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
+       "reason": "Check failed (Package in-place rent matches the rent roll rows): stated 116,630.00 (ps_in_place_rent (PS-03)); recomputed 117,080.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
        "rows": [
         "PS-03"
        ],
@@ -1473,7 +1473,7 @@
       "ties": 15
      }
     },
-    "proposalHash": "711d94d6e6663a11eee404c204a4c83bbce331e95ad976475a37246d96771527",
+    "proposalHash": "50574b216f72e81f5b160a1ac0005aee4d518316e7eca4ea909216e50c0fb975",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -1514,7 +1514,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Rent roll rows sum to the rent roll summary: stated 116,630.00 (rr_in_place_rent (RR-SUM)); recomputed 117,080.00 (Sum of in-place rent on 76 unit rows). Tolerance 0.00. Rows sum to 117,080.00; the summary states 116,630.00. Difference 450.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-021 would close the difference with two digits swapped. Source rows: RR-SUM, RR-021.",
+       "reason": "Check failed (Rent roll rows sum to the rent roll summary): stated 116,630.00 (rr_in_place_rent (RR-SUM)); recomputed 117,080.00 (Sum of in-place rent on 76 unit rows). Tolerance 0.00. Rows sum to 117,080.00; the summary states 116,630.00. Difference 450.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-021 would close the difference with two digits swapped. Source rows: RR-SUM, RR-021.",
        "rows": [
         "RR-SUM",
         "RR-021"
@@ -1523,7 +1523,7 @@
       },
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Package in-place rent matches the rent roll rows: stated 116,630.00 (ps_in_place_rent (PS-03)); recomputed 117,080.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
+       "reason": "Check failed (Package in-place rent matches the rent roll rows): stated 116,630.00 (ps_in_place_rent (PS-03)); recomputed 117,080.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
        "rows": [
         "PS-03"
        ],
@@ -1566,17 +1566,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "b4ac597e524885e7dd1caf0cf2f34fa6c6585ecaa1df80ef7ad6036f92297cfa",
+     "outputHash": "a81575c20c41b466c10a0201401751cebe6a7bb63ba459b59f52dc0cadc5453f",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "e23e233cebaec20d318546b473b400524d735b5bef9326ed10e45c81fdfdc5ba",
+     "outputHash": "cb78163f98899977f37b876ae32713e52dd1dcf591ba7d7d6af6e8570899de1a",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "4ac0f5fb618f86f52fe96309a2986a668db6a1201a27a69fad8bd0d9ba6177a9",
+     "outputHash": "ae9506de45cf348177770fa05f4160a94c1b30addaef541d8dc012492b3dbd93",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -1684,7 +1684,7 @@
        }
       ],
       "code": "RENT_ROLL_TOTAL_MISMATCH",
-      "reason": "Rent roll rows sum to the rent roll summary: stated 145,655.00 (rr_in_place_rent (RR-SUM)); recomputed 145,745.00 (Sum of in-place rent on 91 unit rows). Tolerance 0.00. Rows sum to 145,745.00; the summary states 145,655.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-022 would close the difference with two digits swapped. Source rows: RR-SUM, RR-022.",
+      "reason": "Check failed (Rent roll rows sum to the rent roll summary): stated 145,655.00 (rr_in_place_rent (RR-SUM)); recomputed 145,745.00 (Sum of in-place rent on 91 unit rows). Tolerance 0.00. Rows sum to 145,745.00; the summary states 145,655.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-022 would close the difference with two digits swapped. Source rows: RR-SUM, RR-022.",
       "severity": "REVIEW",
       "title": "Rent roll totals do not tie"
      },
@@ -1700,7 +1700,7 @@
        }
       ],
       "code": "RENT_ROLL_TOTAL_MISMATCH",
-      "reason": "Package in-place rent matches the rent roll rows: stated 145,655.00 (ps_in_place_rent (PS-03)); recomputed 145,745.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
+      "reason": "Check failed (Package in-place rent matches the rent roll rows): stated 145,655.00 (ps_in_place_rent (PS-03)); recomputed 145,745.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
       "severity": "REVIEW",
       "title": "Rent roll totals do not tie"
      }
@@ -1750,7 +1750,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Rent roll rows sum to the rent roll summary: stated 145,655.00 (rr_in_place_rent (RR-SUM)); recomputed 145,745.00 (Sum of in-place rent on 91 unit rows). Tolerance 0.00. Rows sum to 145,745.00; the summary states 145,655.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-022 would close the difference with two digits swapped. Source rows: RR-SUM, RR-022.",
+       "reason": "Check failed (Rent roll rows sum to the rent roll summary): stated 145,655.00 (rr_in_place_rent (RR-SUM)); recomputed 145,745.00 (Sum of in-place rent on 91 unit rows). Tolerance 0.00. Rows sum to 145,745.00; the summary states 145,655.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-022 would close the difference with two digits swapped. Source rows: RR-SUM, RR-022.",
        "rows": [
         "RR-SUM",
         "RR-022"
@@ -1759,7 +1759,7 @@
       },
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Package in-place rent matches the rent roll rows: stated 145,655.00 (ps_in_place_rent (PS-03)); recomputed 145,745.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
+       "reason": "Check failed (Package in-place rent matches the rent roll rows): stated 145,655.00 (ps_in_place_rent (PS-03)); recomputed 145,745.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
        "rows": [
         "PS-03"
        ],
@@ -1782,7 +1782,7 @@
       "ties": 15
      }
     },
-    "proposalHash": "5ddfdaaea34de1f571d1fb7f5863463b869d0f4da2611b5ee790b4d6d96197b0",
+    "proposalHash": "2dfc813e775779239cde859f1c158130e73dab16a55ebb2bd3a14f15ad6bc7d3",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -1823,7 +1823,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Rent roll rows sum to the rent roll summary: stated 145,655.00 (rr_in_place_rent (RR-SUM)); recomputed 145,745.00 (Sum of in-place rent on 91 unit rows). Tolerance 0.00. Rows sum to 145,745.00; the summary states 145,655.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-022 would close the difference with two digits swapped. Source rows: RR-SUM, RR-022.",
+       "reason": "Check failed (Rent roll rows sum to the rent roll summary): stated 145,655.00 (rr_in_place_rent (RR-SUM)); recomputed 145,745.00 (Sum of in-place rent on 91 unit rows). Tolerance 0.00. Rows sum to 145,745.00; the summary states 145,655.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-022 would close the difference with two digits swapped. Source rows: RR-SUM, RR-022.",
        "rows": [
         "RR-SUM",
         "RR-022"
@@ -1832,7 +1832,7 @@
       },
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Package in-place rent matches the rent roll rows: stated 145,655.00 (ps_in_place_rent (PS-03)); recomputed 145,745.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
+       "reason": "Check failed (Package in-place rent matches the rent roll rows): stated 145,655.00 (ps_in_place_rent (PS-03)); recomputed 145,745.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
        "rows": [
         "PS-03"
        ],
@@ -1875,17 +1875,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "19c593fb9a851f1deab225c4909436f7ddd4af73387ad58e5c3716b7cf7b718e",
+     "outputHash": "986e210b169493013ebd9e4e50e9e6379a4688a2b7e97086b87df11c30bcca5a",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "de030eb07e8774413f9e3cd3b5b9b0e035a690618fa559294c6fb9faace29c79",
+     "outputHash": "633a08245ef2b2a8696ce4ccb1bc3746ecdbbf82e0da2565c4560a98cd84b87a",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "141d5e09b4931bb1c954d64253b470a085a0868a8a42e761a9cf36edc1f78165",
+     "outputHash": "7e6ff588d11196924e8d05ddb8c1eae0e0da5ce9ad188c39e5c1f7ecedc9897d",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -1993,7 +1993,7 @@
        }
       ],
       "code": "RENT_ROLL_TOTAL_MISMATCH",
-      "reason": "Rent roll rows sum to the rent roll summary: stated 188,675.00 (rr_in_place_rent (RR-SUM)); recomputed 188,765.00 (Sum of in-place rent on 136 unit rows). Tolerance 0.00. Rows sum to 188,765.00; the summary states 188,675.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-037 would close the difference with two digits swapped. Source rows: RR-SUM, RR-037.",
+      "reason": "Check failed (Rent roll rows sum to the rent roll summary): stated 188,675.00 (rr_in_place_rent (RR-SUM)); recomputed 188,765.00 (Sum of in-place rent on 136 unit rows). Tolerance 0.00. Rows sum to 188,765.00; the summary states 188,675.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-037 would close the difference with two digits swapped. Source rows: RR-SUM, RR-037.",
       "severity": "REVIEW",
       "title": "Rent roll totals do not tie"
      },
@@ -2009,7 +2009,7 @@
        }
       ],
       "code": "RENT_ROLL_TOTAL_MISMATCH",
-      "reason": "Package in-place rent matches the rent roll rows: stated 188,675.00 (ps_in_place_rent (PS-03)); recomputed 188,765.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
+      "reason": "Check failed (Package in-place rent matches the rent roll rows): stated 188,675.00 (ps_in_place_rent (PS-03)); recomputed 188,765.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
       "severity": "REVIEW",
       "title": "Rent roll totals do not tie"
      }
@@ -2059,7 +2059,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Rent roll rows sum to the rent roll summary: stated 188,675.00 (rr_in_place_rent (RR-SUM)); recomputed 188,765.00 (Sum of in-place rent on 136 unit rows). Tolerance 0.00. Rows sum to 188,765.00; the summary states 188,675.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-037 would close the difference with two digits swapped. Source rows: RR-SUM, RR-037.",
+       "reason": "Check failed (Rent roll rows sum to the rent roll summary): stated 188,675.00 (rr_in_place_rent (RR-SUM)); recomputed 188,765.00 (Sum of in-place rent on 136 unit rows). Tolerance 0.00. Rows sum to 188,765.00; the summary states 188,675.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-037 would close the difference with two digits swapped. Source rows: RR-SUM, RR-037.",
        "rows": [
         "RR-SUM",
         "RR-037"
@@ -2068,7 +2068,7 @@
       },
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Package in-place rent matches the rent roll rows: stated 188,675.00 (ps_in_place_rent (PS-03)); recomputed 188,765.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
+       "reason": "Check failed (Package in-place rent matches the rent roll rows): stated 188,675.00 (ps_in_place_rent (PS-03)); recomputed 188,765.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
        "rows": [
         "PS-03"
        ],
@@ -2091,7 +2091,7 @@
       "ties": 15
      }
     },
-    "proposalHash": "3421506f4a6a89908075509d678720da95f2bb52cac4bbf61b74188c35c80ae3",
+    "proposalHash": "291f331658710ec2546f881d65c4e5795746679cfb6490698dc541dbcaa27099",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -2132,7 +2132,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Rent roll rows sum to the rent roll summary: stated 188,675.00 (rr_in_place_rent (RR-SUM)); recomputed 188,765.00 (Sum of in-place rent on 136 unit rows). Tolerance 0.00. Rows sum to 188,765.00; the summary states 188,675.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-037 would close the difference with two digits swapped. Source rows: RR-SUM, RR-037.",
+       "reason": "Check failed (Rent roll rows sum to the rent roll summary): stated 188,675.00 (rr_in_place_rent (RR-SUM)); recomputed 188,765.00 (Sum of in-place rent on 136 unit rows). Tolerance 0.00. Rows sum to 188,765.00; the summary states 188,675.00. Difference 90.00. The difference is a multiple of 9.00, the pattern left by transposed digits. Row RR-037 would close the difference with two digits swapped. Source rows: RR-SUM, RR-037.",
        "rows": [
         "RR-SUM",
         "RR-037"
@@ -2141,7 +2141,7 @@
       },
       {
        "code": "RENT_ROLL_TOTAL_MISMATCH",
-       "reason": "Package in-place rent matches the rent roll rows: stated 188,675.00 (ps_in_place_rent (PS-03)); recomputed 188,765.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
+       "reason": "Check failed (Package in-place rent matches the rent roll rows): stated 188,675.00 (ps_in_place_rent (PS-03)); recomputed 188,765.00 (Sum of in-place rent on unit rows). Tolerance 0.00. Source rows: PS-03.",
        "rows": [
         "PS-03"
        ],
@@ -2184,17 +2184,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "53e112f8be3cf68bc007553312fccb73bed9975487373e65059f28a438ed5989",
+     "outputHash": "17b92ad4f31d61fa5d5df7cfae9c7111979ca0aa3c7d3fb93c49a68c38f5f969",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "cec12091caaba8b0e3d72020a6a41484b2fab65f16f6b5a53f920c3323d25241",
+     "outputHash": "c1a78823c9690e60b57cb05e0c1813475341c72d9cfba785ee019aa844e1ceb2",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "916c3e5b10ac2cc0cc9f11a68d8d5f55d5526798c9db48e6838aaff71c07ec51",
+     "outputHash": "18c3290ed3565fd6cd4f3d2c7c3910c778b5c24f941c78aaf250bc4cc0ac8067",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -2344,7 +2344,7 @@
        }
       ],
       "code": "RENT_ROLL_STATUS_CONFLICT",
-      "reason": "Rows marked Occupied meet the agreement's occupancy definition: stated 127 (Rows with status Occupied); recomputed 124 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 3 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-006, RR-008, RR-020. Source rows: LA-6.07, RR-006, RR-008, RR-020.",
+      "reason": "Check failed (Rows marked Occupied meet the agreement's occupancy definition): stated 127 (Rows with status Occupied); recomputed 124 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 3 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-006, RR-008, RR-020. Source rows: LA-6.07, RR-006, RR-008, RR-020.",
       "severity": "REVIEW",
       "title": "Rows marked Occupied do not meet the occupancy definition"
      },
@@ -2367,7 +2367,7 @@
        }
       ],
       "code": "OCCUPANCY_MISMATCH",
-      "reason": "Stated occupied units match the definition: stated 127 (rr_occupied_units (RR-SUM)); recomputed 124 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
+      "reason": "Check failed (Stated occupied units match the definition): stated 127 (rr_occupied_units (RR-SUM)); recomputed 124 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
       "severity": "REVIEW",
       "title": "Stated occupancy does not match the rent roll"
      },
@@ -2390,7 +2390,7 @@
        }
       ],
       "code": "OCCUPANCY_MISMATCH",
-      "reason": "Package occupancy matches occupancy recomputed from the rent roll: stated 92.7% (ps_occupancy (PS-02)); recomputed 90.5% (124 of 137 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
+      "reason": "Check failed (Package occupancy matches occupancy recomputed from the rent roll): stated 92.7% (ps_occupancy (PS-02)); recomputed 90.5% (124 of 137 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
       "severity": "REVIEW",
       "title": "Stated occupancy does not match the rent roll"
      }
@@ -2441,7 +2441,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_STATUS_CONFLICT",
-       "reason": "Rows marked Occupied meet the agreement's occupancy definition: stated 127 (Rows with status Occupied); recomputed 124 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 3 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-006, RR-008, RR-020. Source rows: LA-6.07, RR-006, RR-008, RR-020.",
+       "reason": "Check failed (Rows marked Occupied meet the agreement's occupancy definition): stated 127 (Rows with status Occupied); recomputed 124 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 3 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-006, RR-008, RR-020. Source rows: LA-6.07, RR-006, RR-008, RR-020.",
        "rows": [
         "LA-6.07",
         "RR-006",
@@ -2452,7 +2452,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Stated occupied units match the definition: stated 127 (rr_occupied_units (RR-SUM)); recomputed 124 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
+       "reason": "Check failed (Stated occupied units match the definition): stated 127 (rr_occupied_units (RR-SUM)); recomputed 124 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
        "rows": [
         "RR-SUM",
         "LA-6.07"
@@ -2461,7 +2461,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Package occupancy matches occupancy recomputed from the rent roll: stated 92.7% (ps_occupancy (PS-02)); recomputed 90.5% (124 of 137 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
+       "reason": "Check failed (Package occupancy matches occupancy recomputed from the rent roll): stated 92.7% (ps_occupancy (PS-02)); recomputed 90.5% (124 of 137 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
        "rows": [
         "PS-02",
         "LA-6.07"
@@ -2485,7 +2485,7 @@
       "ties": 14
      }
     },
-    "proposalHash": "e447aa93f8e27d0d07e0bd2ffc38a9032ae0ce2559ca727543b26a9dde051456",
+    "proposalHash": "9b8b801643bcd1ca95d92a0c9103dd2652cbec1559918d350b8ed1e2624cce5c",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -2526,7 +2526,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_STATUS_CONFLICT",
-       "reason": "Rows marked Occupied meet the agreement's occupancy definition: stated 127 (Rows with status Occupied); recomputed 124 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 3 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-006, RR-008, RR-020. Source rows: LA-6.07, RR-006, RR-008, RR-020.",
+       "reason": "Check failed (Rows marked Occupied meet the agreement's occupancy definition): stated 127 (Rows with status Occupied); recomputed 124 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 3 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-006, RR-008, RR-020. Source rows: LA-6.07, RR-006, RR-008, RR-020.",
        "rows": [
         "LA-6.07",
         "RR-006",
@@ -2537,7 +2537,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Stated occupied units match the definition: stated 127 (rr_occupied_units (RR-SUM)); recomputed 124 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
+       "reason": "Check failed (Stated occupied units match the definition): stated 127 (rr_occupied_units (RR-SUM)); recomputed 124 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
        "rows": [
         "RR-SUM",
         "LA-6.07"
@@ -2546,7 +2546,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Package occupancy matches occupancy recomputed from the rent roll: stated 92.7% (ps_occupancy (PS-02)); recomputed 90.5% (124 of 137 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
+       "reason": "Check failed (Package occupancy matches occupancy recomputed from the rent roll): stated 92.7% (ps_occupancy (PS-02)); recomputed 90.5% (124 of 137 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
        "rows": [
         "PS-02",
         "LA-6.07"
@@ -2590,17 +2590,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "568b074c3339af10dde086ea78a41ecf704bf647e264719bbce1646facd25b3f",
+     "outputHash": "ad8cc0cc9c3dba387164b4faafc8f50dffc8aba4ce7beb19d13ba4fd59bec537",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "99ed1a2194cda825566b4541489902d17703dd4048be41665fbe7273ff7ddf12",
+     "outputHash": "218988dd44b68b820cb5c9861d837df89f52709b84c615d47ce49c05d1f67f8c",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "66a583aa85b1ff4d4e83cf6d2b0a4db681542a945f81cf2b94e5a7acfe799877",
+     "outputHash": "f8a808a3abcaaf8f0c6efa9d9fe6343deb43de79ad56c98f14d6cce1151d92ef",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -2764,7 +2764,7 @@
        }
       ],
       "code": "RENT_ROLL_STATUS_CONFLICT",
-      "reason": "Rows marked Occupied meet the agreement's occupancy definition: stated 100 (Rows with status Occupied); recomputed 96 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 4 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-005, RR-024, RR-025. Source rows: LA-6.07, RR-003, RR-005, RR-024, RR-025.",
+      "reason": "Check failed (Rows marked Occupied meet the agreement's occupancy definition): stated 100 (Rows with status Occupied); recomputed 96 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 4 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-005, RR-024, RR-025. Source rows: LA-6.07, RR-003, RR-005, RR-024, RR-025.",
       "severity": "REVIEW",
       "title": "Rows marked Occupied do not meet the occupancy definition"
      },
@@ -2787,7 +2787,7 @@
        }
       ],
       "code": "OCCUPANCY_MISMATCH",
-      "reason": "Stated occupied units match the definition: stated 100 (rr_occupied_units (RR-SUM)); recomputed 96 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
+      "reason": "Check failed (Stated occupied units match the definition): stated 100 (rr_occupied_units (RR-SUM)); recomputed 96 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
       "severity": "REVIEW",
       "title": "Stated occupancy does not match the rent roll"
      },
@@ -2810,7 +2810,7 @@
        }
       ],
       "code": "OCCUPANCY_MISMATCH",
-      "reason": "Package occupancy matches occupancy recomputed from the rent roll: stated 91.7% (ps_occupancy (PS-02)); recomputed 88.0% (96 of 109 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
+      "reason": "Check failed (Package occupancy matches occupancy recomputed from the rent roll): stated 91.7% (ps_occupancy (PS-02)); recomputed 88.0% (96 of 109 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
       "severity": "REVIEW",
       "title": "Stated occupancy does not match the rent roll"
      }
@@ -2861,7 +2861,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_STATUS_CONFLICT",
-       "reason": "Rows marked Occupied meet the agreement's occupancy definition: stated 100 (Rows with status Occupied); recomputed 96 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 4 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-005, RR-024, RR-025. Source rows: LA-6.07, RR-003, RR-005, RR-024, RR-025.",
+       "reason": "Check failed (Rows marked Occupied meet the agreement's occupancy definition): stated 100 (Rows with status Occupied); recomputed 96 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 4 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-005, RR-024, RR-025. Source rows: LA-6.07, RR-003, RR-005, RR-024, RR-025.",
        "rows": [
         "LA-6.07",
         "RR-003",
@@ -2873,7 +2873,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Stated occupied units match the definition: stated 100 (rr_occupied_units (RR-SUM)); recomputed 96 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
+       "reason": "Check failed (Stated occupied units match the definition): stated 100 (rr_occupied_units (RR-SUM)); recomputed 96 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
        "rows": [
         "RR-SUM",
         "LA-6.07"
@@ -2882,7 +2882,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Package occupancy matches occupancy recomputed from the rent roll: stated 91.7% (ps_occupancy (PS-02)); recomputed 88.0% (96 of 109 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
+       "reason": "Check failed (Package occupancy matches occupancy recomputed from the rent roll): stated 91.7% (ps_occupancy (PS-02)); recomputed 88.0% (96 of 109 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
        "rows": [
         "PS-02",
         "LA-6.07"
@@ -2906,7 +2906,7 @@
       "ties": 14
      }
     },
-    "proposalHash": "788a72da552248951b2110c0a88a5fb6677ee88a81f5622f47239ff0424e4a9a",
+    "proposalHash": "ae964fb28f4509eee3870bcf2c76f93d93dba0c3a9dab3230de2e12d9f4ee5d0",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -2947,7 +2947,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_STATUS_CONFLICT",
-       "reason": "Rows marked Occupied meet the agreement's occupancy definition: stated 100 (Rows with status Occupied); recomputed 96 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 4 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-005, RR-024, RR-025. Source rows: LA-6.07, RR-003, RR-005, RR-024, RR-025.",
+       "reason": "Check failed (Rows marked Occupied meet the agreement's occupancy definition): stated 100 (Rows with status Occupied); recomputed 96 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 4 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-005, RR-024, RR-025. Source rows: LA-6.07, RR-003, RR-005, RR-024, RR-025.",
        "rows": [
         "LA-6.07",
         "RR-003",
@@ -2959,7 +2959,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Stated occupied units match the definition: stated 100 (rr_occupied_units (RR-SUM)); recomputed 96 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
+       "reason": "Check failed (Stated occupied units match the definition): stated 100 (rr_occupied_units (RR-SUM)); recomputed 96 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
        "rows": [
         "RR-SUM",
         "LA-6.07"
@@ -2968,7 +2968,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Package occupancy matches occupancy recomputed from the rent roll: stated 91.7% (ps_occupancy (PS-02)); recomputed 88.0% (96 of 109 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
+       "reason": "Check failed (Package occupancy matches occupancy recomputed from the rent roll): stated 91.7% (ps_occupancy (PS-02)); recomputed 88.0% (96 of 109 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
        "rows": [
         "PS-02",
         "LA-6.07"
@@ -3012,17 +3012,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "777f5d55ca01243d78c4c5ab89d88a8fda4dff0b46c2f9e860ed0ea79ccedddc",
+     "outputHash": "430a51dc45ee96d6d11425f16e9a4ce70a3050a59da9e9cfe9c1c1a5e9b45513",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "998b448386dc951189ac70e72444c73910d534a0e78d428536874a259d6a5dfd",
+     "outputHash": "0e5c7099a6c8971a6279dabd39581e54c50b13a875f378b59ba04a80f17a28d7",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "fe9b2d296557ff3210984489dd5349649c27e32d56a10abe0aa40aabb085e72d",
+     "outputHash": "5866fcefcf35bee3a94738c84c2653327d3c9e5ed0ef0d47fc41c998c5a7485b",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -3200,7 +3200,7 @@
        }
       ],
       "code": "RENT_ROLL_STATUS_CONFLICT",
-      "reason": "Rows marked Occupied meet the agreement's occupancy definition: stated 55 (Rows with status Occupied); recomputed 50 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 5 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-015, RR-019, RR-020, RR-025. Source rows: LA-6.07, RR-003, RR-015, RR-019, RR-020, RR-025.",
+      "reason": "Check failed (Rows marked Occupied meet the agreement's occupancy definition): stated 55 (Rows with status Occupied); recomputed 50 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 5 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-015, RR-019, RR-020, RR-025. Source rows: LA-6.07, RR-003, RR-015, RR-019, RR-020, RR-025.",
       "severity": "REVIEW",
       "title": "Rows marked Occupied do not meet the occupancy definition"
      },
@@ -3223,7 +3223,7 @@
        }
       ],
       "code": "OCCUPANCY_MISMATCH",
-      "reason": "Stated occupied units match the definition: stated 55 (rr_occupied_units (RR-SUM)); recomputed 50 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
+      "reason": "Check failed (Stated occupied units match the definition): stated 55 (rr_occupied_units (RR-SUM)); recomputed 50 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
       "severity": "REVIEW",
       "title": "Stated occupancy does not match the rent roll"
      },
@@ -3246,7 +3246,7 @@
        }
       ],
       "code": "OCCUPANCY_MISMATCH",
-      "reason": "Package occupancy matches occupancy recomputed from the rent roll: stated 98.2% (ps_occupancy (PS-02)); recomputed 89.2% (50 of 56 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
+      "reason": "Check failed (Package occupancy matches occupancy recomputed from the rent roll): stated 98.2% (ps_occupancy (PS-02)); recomputed 89.2% (50 of 56 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
       "severity": "REVIEW",
       "title": "Stated occupancy does not match the rent roll"
      }
@@ -3297,7 +3297,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_STATUS_CONFLICT",
-       "reason": "Rows marked Occupied meet the agreement's occupancy definition: stated 55 (Rows with status Occupied); recomputed 50 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 5 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-015, RR-019, RR-020, RR-025. Source rows: LA-6.07, RR-003, RR-015, RR-019, RR-020, RR-025.",
+       "reason": "Check failed (Rows marked Occupied meet the agreement's occupancy definition): stated 55 (Rows with status Occupied); recomputed 50 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 5 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-015, RR-019, RR-020, RR-025. Source rows: LA-6.07, RR-003, RR-015, RR-019, RR-020, RR-025.",
        "rows": [
         "LA-6.07",
         "RR-003",
@@ -3310,7 +3310,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Stated occupied units match the definition: stated 55 (rr_occupied_units (RR-SUM)); recomputed 50 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
+       "reason": "Check failed (Stated occupied units match the definition): stated 55 (rr_occupied_units (RR-SUM)); recomputed 50 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
        "rows": [
         "RR-SUM",
         "LA-6.07"
@@ -3319,7 +3319,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Package occupancy matches occupancy recomputed from the rent roll: stated 98.2% (ps_occupancy (PS-02)); recomputed 89.2% (50 of 56 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
+       "reason": "Check failed (Package occupancy matches occupancy recomputed from the rent roll): stated 98.2% (ps_occupancy (PS-02)); recomputed 89.2% (50 of 56 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
        "rows": [
         "PS-02",
         "LA-6.07"
@@ -3343,7 +3343,7 @@
       "ties": 14
      }
     },
-    "proposalHash": "393c18095ac48a641fc65e63f291b1a1283a986c043877653acbc8fca898ca2f",
+    "proposalHash": "136e9b5befecf7a14aeca35be16d0422f368b00b8dbe3ad90949a7d2f0a7bc3a",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -3384,7 +3384,7 @@
      "exceptions": [
       {
        "code": "RENT_ROLL_STATUS_CONFLICT",
-       "reason": "Rows marked Occupied meet the agreement's occupancy definition: stated 55 (Rows with status Occupied); recomputed 50 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 5 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-015, RR-019, RR-020, RR-025. Source rows: LA-6.07, RR-003, RR-015, RR-019, RR-020, RR-025.",
+       "reason": "Check failed (Rows marked Occupied meet the agreement's occupancy definition): stated 55 (Rows with status Occupied); recomputed 50 (Occupied rows with a lease in effect on the test date and in-place rent above zero (LA-6.07)). Tolerance 0 units. 5 row(s) are marked Occupied but have no lease in effect on 2026-09-30 or zero in-place rent: RR-003, RR-015, RR-019, RR-020, RR-025. Source rows: LA-6.07, RR-003, RR-015, RR-019, RR-020, RR-025.",
        "rows": [
         "LA-6.07",
         "RR-003",
@@ -3397,7 +3397,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Stated occupied units match the definition: stated 55 (rr_occupied_units (RR-SUM)); recomputed 50 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
+       "reason": "Check failed (Stated occupied units match the definition): stated 55 (rr_occupied_units (RR-SUM)); recomputed 50 (Units meeting LA-6.07). Tolerance 0 units. Source rows: RR-SUM, LA-6.07.",
        "rows": [
         "RR-SUM",
         "LA-6.07"
@@ -3406,7 +3406,7 @@
       },
       {
        "code": "OCCUPANCY_MISMATCH",
-       "reason": "Package occupancy matches occupancy recomputed from the rent roll: stated 98.2% (ps_occupancy (PS-02)); recomputed 89.2% (50 of 56 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
+       "reason": "Check failed (Package occupancy matches occupancy recomputed from the rent roll): stated 98.2% (ps_occupancy (PS-02)); recomputed 89.2% (50 of 56 units meet LA-6.07, truncated to one decimal). Tolerance 0.0%. Source rows: PS-02, LA-6.07.",
        "rows": [
         "PS-02",
         "LA-6.07"
@@ -3450,17 +3450,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "7766d24d53e56e7e784a5d3c9deae148627b8010abeec036ee02ab5091146516",
+     "outputHash": "01d8ddd6504e74e4a4b700720454d50e36da38e77dd93e2b02e6d7c804b31461",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "b3eda45af62c6e6c8d1fc366703a430ba7783cab7ea84e7fb08e8b10cfb14a59",
+     "outputHash": "45e5a03a56f1c29e3fb38cfdf6b8ac505461a9fd4f3bf7eec193bffe303d6b0f",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "c9a9645a2f509e568a6e464c0dac70ae83fa03e827dcacb67f10ea94cca4241f",
+     "outputHash": "9293fada398cca9f2d06180fee56e9b5cf99c55491badfb66e095d2795302bac",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -3561,7 +3561,7 @@
        }
       ],
       "code": "T12_MONTH_MISSING",
-      "reason": "T-12 covers twelve consecutive months ending on the test date: stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-03. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
+      "reason": "Check failed (T-12 covers twelve consecutive months ending on the test date): stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-03. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
       "severity": "BLOCKING",
       "title": "T-12 does not cover the full Test Period"
      }
@@ -3611,7 +3611,7 @@
      "exceptions": [
       {
        "code": "T12_MONTH_MISSING",
-       "reason": "T-12 covers twelve consecutive months ending on the test date: stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-03. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
+       "reason": "Check failed (T-12 covers twelve consecutive months ending on the test date): stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-03. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
        "rows": [
         "LA-6.08",
         "T12-COL"
@@ -3635,7 +3635,7 @@
       "ties": 11
      }
     },
-    "proposalHash": "ad3cc382632448e6fd6ee642d95b6e181db7e158444371880c701a5e6d55de93",
+    "proposalHash": "886fb41004df2f689ddc94a48bee2b45a6ebcf01dc082aa5e67bacff2d22cc4d",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -3676,7 +3676,7 @@
      "exceptions": [
       {
        "code": "T12_MONTH_MISSING",
-       "reason": "T-12 covers twelve consecutive months ending on the test date: stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-03. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
+       "reason": "Check failed (T-12 covers twelve consecutive months ending on the test date): stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-03. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
        "rows": [
         "LA-6.08",
         "T12-COL"
@@ -3720,17 +3720,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "88abf6bc2fd8804d11fc98cb9ccb9e12feab916d330aaf29c0cf7ffae994a2b0",
+     "outputHash": "c25a7e04fe5691b442eada98e7a705149a849fcda7b60cef9dae12c77b6078b0",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "1add21ddd71a463ac508f4523aed57b5104177fbaf73a10e84ab16046369936a",
+     "outputHash": "4f10c01ecec14af5a276ab8a7aa90c83c4ce8f153e17253a965344328eb8dc60",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "35234e2f30b3b135c5ffa237f2241f1e47c48f30b591814c5e2e2c86e200402d",
+     "outputHash": "b85fd9b058ed6c53824b5b99ae9303da0abb91ed10c72f928cab5710a24ecbe3",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -3831,7 +3831,7 @@
        }
       ],
       "code": "T12_MONTH_MISSING",
-      "reason": "T-12 covers twelve consecutive months ending on the test date: stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
+      "reason": "Check failed (T-12 covers twelve consecutive months ending on the test date): stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
       "severity": "BLOCKING",
       "title": "T-12 does not cover the full Test Period"
      }
@@ -3881,7 +3881,7 @@
      "exceptions": [
       {
        "code": "T12_MONTH_MISSING",
-       "reason": "T-12 covers twelve consecutive months ending on the test date: stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
+       "reason": "Check failed (T-12 covers twelve consecutive months ending on the test date): stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
        "rows": [
         "LA-6.08",
         "T12-COL"
@@ -3905,7 +3905,7 @@
       "ties": 11
      }
     },
-    "proposalHash": "f8f05bfde67489d5629e5441b0c036571ff32ee225aa7b4dd7964d4ccb6a9663",
+    "proposalHash": "bf423636851d4da7f340f14f1cbfe1d4f5d4935260ae944dca257bacb839ff06",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -3946,7 +3946,7 @@
      "exceptions": [
       {
        "code": "T12_MONTH_MISSING",
-       "reason": "T-12 covers twelve consecutive months ending on the test date: stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
+       "reason": "Check failed (T-12 covers twelve consecutive months ending on the test date): stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
        "rows": [
         "LA-6.08",
         "T12-COL"
@@ -3990,17 +3990,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "d9cef85c70d17f824b833617000bda0ed85285e66617eb3bdf98da529e993cba",
+     "outputHash": "1008f6a165fa8dca3907525e7578d905195468d44cbb9ecc6cd08bc05beacad4",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "6fa85720d5e258252ed05e47602bd92cbff3437492fed2b289716f1f01edc8da",
+     "outputHash": "91bd88d8ef7f62610b923a75ee462b6a49f5ade1bdcef75f63579aeaa529f845",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "fed0b34aae3a8a868a3afdfbd290f61d450b1b5fd6f7a80a0eadb7dbb1785eff",
+     "outputHash": "a450b69581cb01aae3a6e1ef33e12ed81124c1cb1168ae70c5d4c1a18fc553c7",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -4101,7 +4101,7 @@
        }
       ],
       "code": "T12_MONTH_MISSING",
-      "reason": "T-12 covers twelve consecutive months ending on the test date: stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
+      "reason": "Check failed (T-12 covers twelve consecutive months ending on the test date): stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
       "severity": "BLOCKING",
       "title": "T-12 does not cover the full Test Period"
      }
@@ -4151,7 +4151,7 @@
      "exceptions": [
       {
        "code": "T12_MONTH_MISSING",
-       "reason": "T-12 covers twelve consecutive months ending on the test date: stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
+       "reason": "Check failed (T-12 covers twelve consecutive months ending on the test date): stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
        "rows": [
         "LA-6.08",
         "T12-COL"
@@ -4175,7 +4175,7 @@
       "ties": 11
      }
     },
-    "proposalHash": "0e5b40f5723f59135409ced274cb68e5fb3a1475f34727ffee1d925659171553",
+    "proposalHash": "70abc87638342e81b8cc3cb2dd79ed393b1a3dccc8620b25d0ab3be064fe9249",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -4216,7 +4216,7 @@
      "exceptions": [
       {
        "code": "T12_MONTH_MISSING",
-       "reason": "T-12 covers twelve consecutive months ending on the test date: stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
+       "reason": "Check failed (T-12 covers twelve consecutive months ending on the test date): stated 11 months (Month rows on the T-12 (2025-10 to 2026-09)); recomputed 12 months (Test Period 2025-10 to 2026-09 (LA-6.08)). Tolerance All twelve months present. Missing month(s): 2026-02. Unexpected month(s): none. Source rows: LA-6.08, T12-COL.",
        "rows": [
         "LA-6.08",
         "T12-COL"
@@ -4260,17 +4260,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "97350a9a5150b7dd2b16147354e1d65dad5d72aba8de41159cead86c9d149ff4",
+     "outputHash": "bfb8082b9c19ee3899dba733645bcb3469172d90b1f6b86b50a70d2f6f45f53e",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "6a34e2c5ca9439fe5010dd2da853e1dd3b358a3c386a5f977a1257cb0534e013",
+     "outputHash": "0f77bf5a57e5fda7337345f4ed6a00e8d0a14ed5a189a7e78b67a0d2fa8477f5",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "903c4ace9a2666040972e97446b99b7bebd1c2a2dcc72fa5ab1b708d668657fd",
+     "outputHash": "ce542e3fcd4ba5fff4e80fb252611121b94eac58403b437f03bf18a338e0464a",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -4427,7 +4427,7 @@
        }
       ],
       "code": "NOI_DEFINITION_MISMATCH",
-      "reason": "Package NOI matches NOI under the agreement's definition: stated 1,723,488.32 (ps_noi (PS-05)); recomputed 1,674,738.32 (T-12 EGI 3,015,108.11 - operating expenses 1,291,619.79 - replacement reserves 48,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 150 units = 48,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+      "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 1,723,488.32 (ps_noi (PS-05)); recomputed 1,674,738.32 (T-12 EGI 3,015,108.11 - operating expenses 1,291,619.79 - replacement reserves 48,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 150 units = 48,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
       "severity": "REVIEW",
       "title": "Package NOI omits replacement reserves the agreement requires"
      },
@@ -4450,7 +4450,7 @@
        }
       ],
       "code": "STATED_DSCR_DIFFERS",
-      "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.65x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 1,674,738.32 / annual debt service 1,040,141.40, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+      "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.65x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 1,674,738.32 / annual debt service 1,040,141.40, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
       "severity": "REVIEW",
       "title": "Stated DSCR differs from DSCR under the agreement"
      },
@@ -4473,7 +4473,7 @@
        }
       ],
       "code": "STATED_DEBT_YIELD_DIFFERS",
-      "reason": "Package debt yield matches debt yield under the agreement's definition: stated 12.57% (ps_debt_yield (PS-08)); recomputed 12.22% (Defined NOI 1,674,738.32 / outstanding principal 13,703,475.20 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+      "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 12.57% (ps_debt_yield (PS-08)); recomputed 12.22% (Defined NOI 1,674,738.32 / outstanding principal 13,703,475.20 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
       "severity": "REVIEW",
       "title": "Stated debt yield differs from debt yield under the agreement"
      }
@@ -4525,7 +4525,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 1,723,488.32 (ps_noi (PS-05)); recomputed 1,674,738.32 (T-12 EGI 3,015,108.11 - operating expenses 1,291,619.79 - replacement reserves 48,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 150 units = 48,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 1,723,488.32 (ps_noi (PS-05)); recomputed 1,674,738.32 (T-12 EGI 3,015,108.11 - operating expenses 1,291,619.79 - replacement reserves 48,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 150 units = 48,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -4536,7 +4536,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.65x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 1,674,738.32 / annual debt service 1,040,141.40, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.65x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 1,674,738.32 / annual debt service 1,040,141.40, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -4545,7 +4545,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 12.57% (ps_debt_yield (PS-08)); recomputed 12.22% (Defined NOI 1,674,738.32 / outstanding principal 13,703,475.20 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 12.57% (ps_debt_yield (PS-08)); recomputed 12.22% (Defined NOI 1,674,738.32 / outstanding principal 13,703,475.20 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -4569,7 +4569,7 @@
       "ties": 14
      }
     },
-    "proposalHash": "b6aa57d2e61de685099219a33294af4ce8dbc3584c577c23a4d5953d1e63324a",
+    "proposalHash": "f10454ddadbf0e9d6b91c4b26aa959f0bdf71311a2e72a4bd2e01a00806f43ec",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -4610,7 +4610,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 1,723,488.32 (ps_noi (PS-05)); recomputed 1,674,738.32 (T-12 EGI 3,015,108.11 - operating expenses 1,291,619.79 - replacement reserves 48,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 150 units = 48,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 1,723,488.32 (ps_noi (PS-05)); recomputed 1,674,738.32 (T-12 EGI 3,015,108.11 - operating expenses 1,291,619.79 - replacement reserves 48,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 150 units = 48,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -4621,7 +4621,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.65x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 1,674,738.32 / annual debt service 1,040,141.40, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.65x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 1,674,738.32 / annual debt service 1,040,141.40, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -4630,7 +4630,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 12.57% (ps_debt_yield (PS-08)); recomputed 12.22% (Defined NOI 1,674,738.32 / outstanding principal 13,703,475.20 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 12.57% (ps_debt_yield (PS-08)); recomputed 12.22% (Defined NOI 1,674,738.32 / outstanding principal 13,703,475.20 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -4674,17 +4674,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "97641cb151b8f126fc0032241706714698018d813686ec9c10fd2396dbb36915",
+     "outputHash": "ef15bedf22fdfbc8663eec7d2ac70c5277eff9c126c99540d582f06a903690e6",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "a47d3cd626d9445079ef8629d3b21a27c63c4730f2681b62e18e7b6311adc4a7",
+     "outputHash": "f22bd80cc7668b58ca2554c3517f503a981c3654b6290dad833e5b449c7eb6ea",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "2b9a87ca3bd1144208f7983ac4d6a29a9c5c9cb20c121f6391857caccc306ddd",
+     "outputHash": "14105683d881d6ff8a8ef0332038113de7eec117d399f20ea1d88002e694cf7f",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -4841,7 +4841,7 @@
        }
       ],
       "code": "NOI_DEFINITION_MISMATCH",
-      "reason": "Package NOI matches NOI under the agreement's definition: stated 487,626.48 (ps_noi (PS-05)); recomputed 471,051.48 (T-12 EGI 902,815.07 - operating expenses 415,188.59 - replacement reserves 16,575.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 51 units = 16,575.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+      "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 487,626.48 (ps_noi (PS-05)); recomputed 471,051.48 (T-12 EGI 902,815.07 - operating expenses 415,188.59 - replacement reserves 16,575.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 51 units = 16,575.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
       "severity": "REVIEW",
       "title": "Package NOI omits replacement reserves the agreement requires"
      },
@@ -4864,7 +4864,7 @@
        }
       ],
       "code": "STATED_DSCR_DIFFERS",
-      "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.67x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 471,051.48 / annual debt service 291,636.24, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+      "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.67x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 471,051.48 / annual debt service 291,636.24, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
       "severity": "REVIEW",
       "title": "Stated DSCR differs from DSCR under the agreement"
      },
@@ -4887,7 +4887,7 @@
        }
       ],
       "code": "STATED_DEBT_YIELD_DIFFERS",
-      "reason": "Package debt yield matches debt yield under the agreement's definition: stated 13.52% (ps_debt_yield (PS-08)); recomputed 13.06% (Defined NOI 471,051.48 / outstanding principal 3,604,122.39 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+      "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 13.52% (ps_debt_yield (PS-08)); recomputed 13.06% (Defined NOI 471,051.48 / outstanding principal 3,604,122.39 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
       "severity": "REVIEW",
       "title": "Stated debt yield differs from debt yield under the agreement"
      }
@@ -4939,7 +4939,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 487,626.48 (ps_noi (PS-05)); recomputed 471,051.48 (T-12 EGI 902,815.07 - operating expenses 415,188.59 - replacement reserves 16,575.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 51 units = 16,575.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 487,626.48 (ps_noi (PS-05)); recomputed 471,051.48 (T-12 EGI 902,815.07 - operating expenses 415,188.59 - replacement reserves 16,575.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 51 units = 16,575.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -4950,7 +4950,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.67x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 471,051.48 / annual debt service 291,636.24, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.67x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 471,051.48 / annual debt service 291,636.24, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -4959,7 +4959,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 13.52% (ps_debt_yield (PS-08)); recomputed 13.06% (Defined NOI 471,051.48 / outstanding principal 3,604,122.39 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 13.52% (ps_debt_yield (PS-08)); recomputed 13.06% (Defined NOI 471,051.48 / outstanding principal 3,604,122.39 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -4983,7 +4983,7 @@
       "ties": 14
      }
     },
-    "proposalHash": "e7fb488790028b14a64b0825627ab38433b1383a246e4cf0208dc1f7945f8a27",
+    "proposalHash": "e0e5a2397271e8f50c8064acfdbc1f2992992157f60e913145805ab343f42179",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -5024,7 +5024,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 487,626.48 (ps_noi (PS-05)); recomputed 471,051.48 (T-12 EGI 902,815.07 - operating expenses 415,188.59 - replacement reserves 16,575.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 51 units = 16,575.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 487,626.48 (ps_noi (PS-05)); recomputed 471,051.48 (T-12 EGI 902,815.07 - operating expenses 415,188.59 - replacement reserves 16,575.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 325.00 per unit per year x 51 units = 16,575.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -5035,7 +5035,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.67x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 471,051.48 / annual debt service 291,636.24, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.67x (ps_dscr (PS-07)); recomputed 1.61x (Defined NOI 471,051.48 / annual debt service 291,636.24, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -5044,7 +5044,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 13.52% (ps_debt_yield (PS-08)); recomputed 13.06% (Defined NOI 471,051.48 / outstanding principal 3,604,122.39 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 13.52% (ps_debt_yield (PS-08)); recomputed 13.06% (Defined NOI 471,051.48 / outstanding principal 3,604,122.39 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -5088,17 +5088,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "acc2b8276c2bcb8acd45c8749088945eeaa48d47eff557bc173849d079e21a7e",
+     "outputHash": "d880ff437d64df266595dde0e1993ac5c2d0765b8742c7fffc9c6524907d77f2",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "e627f79a60acce18e643e0ae44cd1b0dcf08b48c2ddbba5606ca4c641bb57fb0",
+     "outputHash": "d3a21deda78bdfd3b7cdf1c27e0bbfaefe3d51f5f8561106d91a87b197605426",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "d895469b69298efd1355665c4647267f6cbd37a485820019f13232606be0b764",
+     "outputHash": "e7fdfcf635a1732a4f68fa9bea5657f64c0aacc4d1ba8476ad6e8dd47ede02d7",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -5255,7 +5255,7 @@
        }
       ],
       "code": "NOI_DEFINITION_MISMATCH",
-      "reason": "Package NOI matches NOI under the agreement's definition: stated 1,259,243.31 (ps_noi (PS-05)); recomputed 1,227,493.31 (T-12 EGI 2,259,294.16 - operating expenses 1,000,050.85 - replacement reserves 31,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 250.00 per unit per year x 127 units = 31,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+      "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 1,259,243.31 (ps_noi (PS-05)); recomputed 1,227,493.31 (T-12 EGI 2,259,294.16 - operating expenses 1,000,050.85 - replacement reserves 31,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 250.00 per unit per year x 127 units = 31,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
       "severity": "REVIEW",
       "title": "Package NOI omits replacement reserves the agreement requires"
      },
@@ -5278,7 +5278,7 @@
        }
       ],
       "code": "STATED_DSCR_DIFFERS",
-      "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.66x (ps_dscr (PS-07)); recomputed 1.62x (Defined NOI 1,227,493.31 / annual debt service 757,384.56, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+      "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.66x (ps_dscr (PS-07)); recomputed 1.62x (Defined NOI 1,227,493.31 / annual debt service 757,384.56, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
       "severity": "REVIEW",
       "title": "Stated DSCR differs from DSCR under the agreement"
      },
@@ -5301,7 +5301,7 @@
        }
       ],
       "code": "STATED_DEBT_YIELD_DIFFERS",
-      "reason": "Package debt yield matches debt yield under the agreement's definition: stated 14.92% (ps_debt_yield (PS-08)); recomputed 14.55% (Defined NOI 1,227,493.31 / outstanding principal 8,434,978.80 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+      "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 14.92% (ps_debt_yield (PS-08)); recomputed 14.55% (Defined NOI 1,227,493.31 / outstanding principal 8,434,978.80 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
       "severity": "REVIEW",
       "title": "Stated debt yield differs from debt yield under the agreement"
      }
@@ -5353,7 +5353,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 1,259,243.31 (ps_noi (PS-05)); recomputed 1,227,493.31 (T-12 EGI 2,259,294.16 - operating expenses 1,000,050.85 - replacement reserves 31,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 250.00 per unit per year x 127 units = 31,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 1,259,243.31 (ps_noi (PS-05)); recomputed 1,227,493.31 (T-12 EGI 2,259,294.16 - operating expenses 1,000,050.85 - replacement reserves 31,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 250.00 per unit per year x 127 units = 31,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -5364,7 +5364,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.66x (ps_dscr (PS-07)); recomputed 1.62x (Defined NOI 1,227,493.31 / annual debt service 757,384.56, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.66x (ps_dscr (PS-07)); recomputed 1.62x (Defined NOI 1,227,493.31 / annual debt service 757,384.56, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -5373,7 +5373,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 14.92% (ps_debt_yield (PS-08)); recomputed 14.55% (Defined NOI 1,227,493.31 / outstanding principal 8,434,978.80 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 14.92% (ps_debt_yield (PS-08)); recomputed 14.55% (Defined NOI 1,227,493.31 / outstanding principal 8,434,978.80 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -5397,7 +5397,7 @@
       "ties": 14
      }
     },
-    "proposalHash": "c41fc3939d988d3abdfc8fbc815e07ae9aba2f25da47fed39bd4f22f89651258",
+    "proposalHash": "58ab601d82fb5c345769e396fa01f100d158943a4d721d4aba35f99835ba4f7c",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -5438,7 +5438,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 1,259,243.31 (ps_noi (PS-05)); recomputed 1,227,493.31 (T-12 EGI 2,259,294.16 - operating expenses 1,000,050.85 - replacement reserves 31,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 250.00 per unit per year x 127 units = 31,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 1,259,243.31 (ps_noi (PS-05)); recomputed 1,227,493.31 (T-12 EGI 2,259,294.16 - operating expenses 1,000,050.85 - replacement reserves 31,750.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 250.00 per unit per year x 127 units = 31,750.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -5449,7 +5449,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.66x (ps_dscr (PS-07)); recomputed 1.62x (Defined NOI 1,227,493.31 / annual debt service 757,384.56, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.66x (ps_dscr (PS-07)); recomputed 1.62x (Defined NOI 1,227,493.31 / annual debt service 757,384.56, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -5458,7 +5458,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 14.92% (ps_debt_yield (PS-08)); recomputed 14.55% (Defined NOI 1,227,493.31 / outstanding principal 8,434,978.80 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 14.92% (ps_debt_yield (PS-08)); recomputed 14.55% (Defined NOI 1,227,493.31 / outstanding principal 8,434,978.80 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -5502,17 +5502,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "2af0cea7441c01db17df73f3711d511c6facbc14c412228621db96b9e3135b95",
+     "outputHash": "bcee6f9cc852cc518f8f34832b9a4b73277a1fb716bd21f96446803e08ee8577",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "15a51ff1125ac14706a97c5c5027f9f46226b93a22f657362516b5a4d13c8db4",
+     "outputHash": "529ddbe3e26dd680a9e1f809254dd5e62519bdb52ffdd7595cad3ea86bb3f15c",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "7fdea3bd6bec6f6c72f551afb6515c8d52f746f17bd6e83cbd79634e472c0835",
+     "outputHash": "c1f3c8eb8cd5b3152c84c92a253ecd2100a8e28c7eede6e09e5b92a46c0c2248",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -5683,7 +5683,7 @@
        }
       ],
       "code": "NOI_DEFINITION_MISMATCH",
-      "reason": "Package NOI matches NOI under the agreement's definition: stated 1,000,093.03 (ps_noi (PS-05)); recomputed 971,593.03 (T-12 EGI 1,866,474.81 - operating expenses 866,381.78 - replacement reserves 28,500.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 95 units = 28,500.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+      "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 1,000,093.03 (ps_noi (PS-05)); recomputed 971,593.03 (T-12 EGI 1,866,474.81 - operating expenses 866,381.78 - replacement reserves 28,500.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 95 units = 28,500.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
       "severity": "REVIEW",
       "title": "Package NOI omits replacement reserves the agreement requires"
      },
@@ -5706,7 +5706,7 @@
        }
       ],
       "code": "STATED_DSCR_DIFFERS",
-      "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 971,593.03 / annual debt service 791,310.00, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+      "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 971,593.03 / annual debt service 791,310.00, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
       "severity": "REVIEW",
       "title": "Stated DSCR differs from DSCR under the agreement"
      },
@@ -5729,7 +5729,7 @@
        }
       ],
       "code": "STATED_DEBT_YIELD_DIFFERS",
-      "reason": "Package debt yield matches debt yield under the agreement's definition: stated 11.15% (ps_debt_yield (PS-08)); recomputed 10.83% (Defined NOI 971,593.03 / outstanding principal 8,967,227.23 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+      "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 11.15% (ps_debt_yield (PS-08)); recomputed 10.83% (Defined NOI 971,593.03 / outstanding principal 8,967,227.23 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
       "severity": "REVIEW",
       "title": "Stated debt yield differs from debt yield under the agreement"
      },
@@ -5805,7 +5805,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 1,000,093.03 (ps_noi (PS-05)); recomputed 971,593.03 (T-12 EGI 1,866,474.81 - operating expenses 866,381.78 - replacement reserves 28,500.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 95 units = 28,500.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 1,000,093.03 (ps_noi (PS-05)); recomputed 971,593.03 (T-12 EGI 1,866,474.81 - operating expenses 866,381.78 - replacement reserves 28,500.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 95 units = 28,500.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -5816,7 +5816,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 971,593.03 / annual debt service 791,310.00, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 971,593.03 / annual debt service 791,310.00, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -5825,7 +5825,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 11.15% (ps_debt_yield (PS-08)); recomputed 10.83% (Defined NOI 971,593.03 / outstanding principal 8,967,227.23 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 11.15% (ps_debt_yield (PS-08)); recomputed 10.83% (Defined NOI 971,593.03 / outstanding principal 8,967,227.23 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -5858,7 +5858,7 @@
       "ties": 14
      }
     },
-    "proposalHash": "74c6b37aabe4e0d9e2e6f5c29387f775bb9520abbc5faf04e62ad36da6dadb73",
+    "proposalHash": "1e8aa453ebf2a4ada9c91c71cfebc4c400bec6cc9b374df83a848dde76227c9d",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -5899,7 +5899,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 1,000,093.03 (ps_noi (PS-05)); recomputed 971,593.03 (T-12 EGI 1,866,474.81 - operating expenses 866,381.78 - replacement reserves 28,500.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 95 units = 28,500.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 1,000,093.03 (ps_noi (PS-05)); recomputed 971,593.03 (T-12 EGI 1,866,474.81 - operating expenses 866,381.78 - replacement reserves 28,500.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 95 units = 28,500.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -5910,7 +5910,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 971,593.03 / annual debt service 791,310.00, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 971,593.03 / annual debt service 791,310.00, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -5919,7 +5919,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 11.15% (ps_debt_yield (PS-08)); recomputed 10.83% (Defined NOI 971,593.03 / outstanding principal 8,967,227.23 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 11.15% (ps_debt_yield (PS-08)); recomputed 10.83% (Defined NOI 971,593.03 / outstanding principal 8,967,227.23 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -5972,17 +5972,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "aae25f77628dad7eeaf9ddd8008ae0273a63ae824bd3a98cbe6447912c058603",
+     "outputHash": "01da530ccd706a97f69ee386804e894c8498dd76d588cf507626b5d580b5f781",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "0062477a1b9cd067c18a2979451b59e6071ad027e447d06295640d692211a234",
+     "outputHash": "bdc540c4c95a894281fd1c9a1439e3ea7b5a810a67dcf0a291e15f35e9ea3a5c",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "191907c14c4e526bb90c492c4e6ed2382d28191f0b98cb897e990333f883c4ab",
+     "outputHash": "4611f1b2d963a830f2527f79fc54aae1daf4d362c2f00d0e570651ce8516b056",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -6153,7 +6153,7 @@
        }
       ],
       "code": "NOI_DEFINITION_MISMATCH",
-      "reason": "Package NOI matches NOI under the agreement's definition: stated 678,945.71 (ps_noi (PS-05)); recomputed 661,545.71 (T-12 EGI 1,142,457.45 - operating expenses 463,511.74 - replacement reserves 17,400.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 58 units = 17,400.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+      "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 678,945.71 (ps_noi (PS-05)); recomputed 661,545.71 (T-12 EGI 1,142,457.45 - operating expenses 463,511.74 - replacement reserves 17,400.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 58 units = 17,400.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
       "severity": "REVIEW",
       "title": "Package NOI omits replacement reserves the agreement requires"
      },
@@ -6176,7 +6176,7 @@
        }
       ],
       "code": "STATED_DSCR_DIFFERS",
-      "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 661,545.71 / annual debt service 538,603.80, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+      "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 661,545.71 / annual debt service 538,603.80, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
       "severity": "REVIEW",
       "title": "Stated DSCR differs from DSCR under the agreement"
      },
@@ -6199,7 +6199,7 @@
        }
       ],
       "code": "STATED_DEBT_YIELD_DIFFERS",
-      "reason": "Package debt yield matches debt yield under the agreement's definition: stated 9.52% (ps_debt_yield (PS-08)); recomputed 9.27% (Defined NOI 661,545.71 / outstanding principal 7,129,966.92 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+      "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 9.52% (ps_debt_yield (PS-08)); recomputed 9.27% (Defined NOI 661,545.71 / outstanding principal 7,129,966.92 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
       "severity": "REVIEW",
       "title": "Stated debt yield differs from debt yield under the agreement"
      },
@@ -6275,7 +6275,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 678,945.71 (ps_noi (PS-05)); recomputed 661,545.71 (T-12 EGI 1,142,457.45 - operating expenses 463,511.74 - replacement reserves 17,400.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 58 units = 17,400.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 678,945.71 (ps_noi (PS-05)); recomputed 661,545.71 (T-12 EGI 1,142,457.45 - operating expenses 463,511.74 - replacement reserves 17,400.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 58 units = 17,400.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -6286,7 +6286,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 661,545.71 / annual debt service 538,603.80, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 661,545.71 / annual debt service 538,603.80, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -6295,7 +6295,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 9.52% (ps_debt_yield (PS-08)); recomputed 9.27% (Defined NOI 661,545.71 / outstanding principal 7,129,966.92 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 9.52% (ps_debt_yield (PS-08)); recomputed 9.27% (Defined NOI 661,545.71 / outstanding principal 7,129,966.92 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -6328,7 +6328,7 @@
       "ties": 14
      }
     },
-    "proposalHash": "6fd2e09d92b70dc8f41762de76aecc21f9a9bc8b79e113cf562fc1d880796fef",
+    "proposalHash": "c4f532fc6139e2086efe25334b9c66b98ff2a009154e4a5f9beb0bb3f4e00906",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -6369,7 +6369,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 678,945.71 (ps_noi (PS-05)); recomputed 661,545.71 (T-12 EGI 1,142,457.45 - operating expenses 463,511.74 - replacement reserves 17,400.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 58 units = 17,400.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 678,945.71 (ps_noi (PS-05)); recomputed 661,545.71 (T-12 EGI 1,142,457.45 - operating expenses 463,511.74 - replacement reserves 17,400.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 300.00 per unit per year x 58 units = 17,400.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -6380,7 +6380,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 661,545.71 / annual debt service 538,603.80, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 661,545.71 / annual debt service 538,603.80, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -6389,7 +6389,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 9.52% (ps_debt_yield (PS-08)); recomputed 9.27% (Defined NOI 661,545.71 / outstanding principal 7,129,966.92 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 9.52% (ps_debt_yield (PS-08)); recomputed 9.27% (Defined NOI 661,545.71 / outstanding principal 7,129,966.92 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -6442,17 +6442,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "0f8b83e645c23df6fe65c6ef1852b7b3f045a1421d50ccaca161a372fe61c073",
+     "outputHash": "853d57eeb007b574ca810d4f60f0bce2dab31cad7c55ceb4182be22e0d202fcd",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "71ab451023b86b82434f28accae2bfe7f95de227814c5da814dbde6a5476fd8c",
+     "outputHash": "50cb5600b5ca828546680492d731662ac50e03153d95ed31b664deac26a98d1d",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "c963740b06041e3899cf51358f62b1f91b1fe902e232784513fb997eec54c1cb",
+     "outputHash": "8bbfe0ae42f3c62cb68782662934c526f80d21ee342dbd1287be2f2c3794c13e",
      "state": "COMPLETED",
      "stepId": "write"
     }
@@ -6623,7 +6623,7 @@
        }
       ],
       "code": "NOI_DEFINITION_MISMATCH",
-      "reason": "Package NOI matches NOI under the agreement's definition: stated 629,134.52 (ps_noi (PS-05)); recomputed 610,434.52 (T-12 EGI 1,182,620.72 - operating expenses 553,486.20 - replacement reserves 18,700.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 275.00 per unit per year x 68 units = 18,700.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+      "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 629,134.52 (ps_noi (PS-05)); recomputed 610,434.52 (T-12 EGI 1,182,620.72 - operating expenses 553,486.20 - replacement reserves 18,700.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 275.00 per unit per year x 68 units = 18,700.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
       "severity": "REVIEW",
       "title": "Package NOI omits replacement reserves the agreement requires"
      },
@@ -6646,7 +6646,7 @@
        }
       ],
       "code": "STATED_DSCR_DIFFERS",
-      "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 610,434.52 / annual debt service 497,087.52, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+      "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 610,434.52 / annual debt service 497,087.52, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
       "severity": "REVIEW",
       "title": "Stated DSCR differs from DSCR under the agreement"
      },
@@ -6669,7 +6669,7 @@
        }
       ],
       "code": "STATED_DEBT_YIELD_DIFFERS",
-      "reason": "Package debt yield matches debt yield under the agreement's definition: stated 10.58% (ps_debt_yield (PS-08)); recomputed 10.26% (Defined NOI 610,434.52 / outstanding principal 5,944,129.37 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+      "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 10.58% (ps_debt_yield (PS-08)); recomputed 10.26% (Defined NOI 610,434.52 / outstanding principal 5,944,129.37 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
       "severity": "REVIEW",
       "title": "Stated debt yield differs from debt yield under the agreement"
      },
@@ -6745,7 +6745,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 629,134.52 (ps_noi (PS-05)); recomputed 610,434.52 (T-12 EGI 1,182,620.72 - operating expenses 553,486.20 - replacement reserves 18,700.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 275.00 per unit per year x 68 units = 18,700.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 629,134.52 (ps_noi (PS-05)); recomputed 610,434.52 (T-12 EGI 1,182,620.72 - operating expenses 553,486.20 - replacement reserves 18,700.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 275.00 per unit per year x 68 units = 18,700.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -6756,7 +6756,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 610,434.52 / annual debt service 497,087.52, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 610,434.52 / annual debt service 497,087.52, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -6765,7 +6765,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 10.58% (ps_debt_yield (PS-08)); recomputed 10.26% (Defined NOI 610,434.52 / outstanding principal 5,944,129.37 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 10.58% (ps_debt_yield (PS-08)); recomputed 10.26% (Defined NOI 610,434.52 / outstanding principal 5,944,129.37 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -6798,7 +6798,7 @@
       "ties": 14
      }
     },
-    "proposalHash": "0961e31266c83db4daadad92644269dba0db661777b911513426276a7acbb295",
+    "proposalHash": "c934a94d4bf5a533714a2a9ceef14ba43151d84e57ac285e25cab7a5132b9720",
     "state": "APPROVED"
    },
    "runState": "SUCCEEDED",
@@ -6839,7 +6839,7 @@
      "exceptions": [
       {
        "code": "NOI_DEFINITION_MISMATCH",
-       "reason": "Package NOI matches NOI under the agreement's definition: stated 629,134.52 (ps_noi (PS-05)); recomputed 610,434.52 (T-12 EGI 1,182,620.72 - operating expenses 553,486.20 - replacement reserves 18,700.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 275.00 per unit per year x 68 units = 18,700.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
+       "reason": "Check failed (Package NOI matches NOI under the agreement's definition): stated 629,134.52 (ps_noi (PS-05)); recomputed 610,434.52 (T-12 EGI 1,182,620.72 - operating expenses 553,486.20 - replacement reserves 18,700.00 (LA-6.03)). Tolerance 1.00. The package NOI equals NOI before replacement reserves. LA-6.03 deducts reserves of 275.00 per unit per year x 68 units = 18,700.00. Source rows: PS-05, LA-6.03, LA-6.02, T12-TOT.",
        "rows": [
         "PS-05",
         "LA-6.03",
@@ -6850,7 +6850,7 @@
       },
       {
        "code": "STATED_DSCR_DIFFERS",
-       "reason": "Package DSCR matches DSCR under the agreement's definition: stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 610,434.52 / annual debt service 497,087.52, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
+       "reason": "Check failed (Package DSCR matches DSCR under the agreement's definition): stated 1.26x (ps_dscr (PS-07)); recomputed 1.22x (Defined NOI 610,434.52 / annual debt service 497,087.52, truncated to two decimals (LA-6.05)). Tolerance 0.00x. Source rows: PS-07, LA-6.05.",
        "rows": [
         "PS-07",
         "LA-6.05"
@@ -6859,7 +6859,7 @@
       },
       {
        "code": "STATED_DEBT_YIELD_DIFFERS",
-       "reason": "Package debt yield matches debt yield under the agreement's definition: stated 10.58% (ps_debt_yield (PS-08)); recomputed 10.26% (Defined NOI 610,434.52 / outstanding principal 5,944,129.37 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
+       "reason": "Check failed (Package debt yield matches debt yield under the agreement's definition): stated 10.58% (ps_debt_yield (PS-08)); recomputed 10.26% (Defined NOI 610,434.52 / outstanding principal 5,944,129.37 from the servicing export, truncated to two decimals of a percent (LA-6.06)). Tolerance 0.00%. Source rows: PS-08, LA-6.06.",
        "rows": [
         "PS-08",
         "LA-6.06"
@@ -6912,17 +6912,17 @@
      "stepId": "tieout"
     },
     {
-     "outputHash": "18ab2698e9611161f8ad93477f7b5db7121df0119c7f35f86e7ca2f1be16fd97",
+     "outputHash": "32df3d3e61ac44a48a0aa4780c88033a8615dc5c6c0d7d82fb5a0054e043cb17",
      "state": "COMPLETED",
      "stepId": "classify"
     },
     {
-     "outputHash": "191aa1d400cc446c2123929383e6538a2d4a3dd2192cab09d16fc8ce4c284085",
+     "outputHash": "8171ac6cf04d6d1fc32f266c68e7ae3573cdb610b4f48ec74c1e40d0d8c2ddf2",
      "state": "COMPLETED",
      "stepId": "propose"
     },
     {
-     "outputHash": "a1173933a0a05d7baf9955ad00ad7436fdffe209f1ffa5903f4b2854949f9b42",
+     "outputHash": "7531a9dfb75ff3d98b754b7c6546e973aa59a32e81136aea3eec73d5ad9014db",
      "state": "COMPLETED",
      "stepId": "write"
     }
