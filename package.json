@@ -1,0 +1,22 @@
+{
+  "name": "ai-proof-of-work",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Workflow kernel and per-employer demonstrations on synthetic data.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"tests/**/*.test.ts\"",
+    "typecheck": "node scripts/typecheck.ts",
+    "generate-data": "node scripts/generate-data.ts --demo _template",
+    "evaluate": "node scripts/evaluate.ts --demo _template",
+    "gate": "node scripts/gate.ts --demo _template",
+    "build": "node scripts/build.ts --demo _template",
+    "check-generated": "node scripts/check-generated.ts --demo _template",
+    "update-snapshots": "node scripts/update-snapshots.ts --demo _template",
+    "serve": "node scripts/serve.ts --demo _template"
+  }
+}

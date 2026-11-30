@@ -1,0 +1,27 @@
+# Local secrets and environment files. Never commit these.
+.env
+.env.*
+.dev.vars
+*.secret
+secrets/
+**/secrets/
+
+# Local databases and session state
+*.sqlite
+*.sqlite3
+*.db
+.wrangler/
+
+# Build output and generated reports that are not committed
+dist/
+dist-check/
+node_modules/
+.candidate-fixtures/
+demos/*/evaluation/reports/*.tmp.json
+coverage/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
