@@ -191,7 +191,7 @@ export class ApprovalQueue {
         endedAt: now,
         validation: "PASS",
         approvalDecision: decision,
-        attributes: { status: "DECIDED", approvalId, proposalHash: proposal.proposalHash, role: actor.role },
+        attributes: { status: "DECIDED", approvalId, proposalHash: proposal.proposalHash, role: actor.role, usage: "NOT_APPLICABLE" },
       }),
     });
     if (!ok) throw new KernelError("APPROVAL_CONFLICT", "The proposal could not be decided in its current state.", 409);
@@ -240,7 +240,7 @@ export class ApprovalQueue {
           endedAt: now,
           validation: "PASS",
           approvalDecision: "APPROVE",
-          attributes: { status: "SIMULATED_WRITE", recordId, approvalId: approval.id, proposalHash: proposal.proposalHash },
+          attributes: { status: "SIMULATED_WRITE", recordId, approvalId: approval.id, proposalHash: proposal.proposalHash, usage: "NOT_APPLICABLE" },
         }),
       ],
     });

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="pow-base-path" content="" />
+    <meta name="pow-revision" content="source" />
+    <title>Workflow kernel demonstration</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+    <script type="module" src="a11y-check.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+      <h1 id="demo-title">Workflow kernel demonstration</h1>
+      <p id="mode-banner" class="banner" role="note">REPLAY: recorded or authored fixture; no model API calls</p>
+      <p id="disclaimer" class="muted">Synthetic demonstration. Every record is generated and marked synthetic.</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="grid">
+        <section aria-labelledby="start-heading">
+          <h2 id="start-heading">Start a run</h2>
+          <form id="start-form" novalidate>
+            <div class="field">
+              <label for="example-select">Synthetic example</label>
+              <select id="example-select" name="exampleId" aria-describedby="example-error" required></select>
+              <p id="example-error" class="field-error"></p>
+            </div>
+            <div class="actions">
+              <button id="start-button" type="submit">Start run</button>
+            </div>
+          </form>
+        </section>
+
+        <section aria-labelledby="signin-heading">
+          <h2 id="signin-heading">Operator and approver sign-in</h2>
+          <p class="muted">Visitors can run REPLAY examples without signing in. Approving a proposal requires the approver passcode.</p>
+          <p>Signed in as: <strong id="role-display">visitor</strong></p>
+          <form id="signin-form" novalidate>
+            <div class="field">
+              <label for="role-select">Role</label>
+              <select id="role-select" name="role" aria-describedby="role-error">
+                <option value="approver">Approver</option>
+                <option value="operator">Operator</option>
+              </select>
+              <p id="role-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="passcode-input">Passcode</label>
+              <input id="passcode-input" name="passcode" type="password" autocomplete="current-password" aria-describedby="passcode-error" />
+              <p id="passcode-error" class="field-error"></p>
+            </div>
+            <div class="actions">
+              <button id="signin-button" type="submit">Sign in</button>
+              <button id="signout-button" class="secondary" type="button">Sign out</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section id="run-section" aria-labelledby="run-heading" hidden>
+        <h2 id="run-heading">Run</h2>
+        <dl class="facts">
+          <dt>Run ID</dt>
+          <dd id="run-id"></dd>
+          <dt>Mode</dt>
+          <dd id="run-mode"></dd>
+          <dt>State</dt>
+          <dd id="run-state"></dd>
+          <dt>Decision</dt>
+          <dd id="run-decision"></dd>
+          <dt>Reason codes</dt>
+          <dd id="run-reasons"></dd>
+        </dl>
+        <p id="dead-letter" class="state-error" hidden></p>
+        <div class="actions">
+          <button id="advance-button" type="button" class="secondary">Advance one step</button>
+          <button id="resume-button" type="button" class="secondary" hidden>Resume run</button>
+        </div>
+        <h3>Steps</h3>
+        <ol id="step-list" class="steps"></ol>
+        <h3>Document (untrusted input, shown as text)</h3>
+        <pre id="document-text" class="document"></pre>
+        <h3>Evidence</h3>
+        <ul id="evidence-list"></ul>
+      </section>
+
+      <section id="approval-section" aria-labelledby="approval-heading" hidden>
+        <h2 id="approval-heading">Proposed action</h2>
+        <p class="muted">Approval permits a write to the simulated downstream system only. No real action is sent.</p>
+        <dl class="facts">
+          <dt>Approval state</dt>
+          <dd id="approval-state"></dd>
+          <dt>Proposal hash</dt>
+          <dd id="approval-hash"></dd>
+        </dl>
+        <pre id="approval-payload" class="document"></pre>
+        <form id="decision-form" novalidate hidden>
+          <div class="field">
+            <label for="reason-input">Reason for the decision</label>
+            <textarea id="reason-input" name="reason" maxlength="500" aria-describedby="reason-error"></textarea>
+            <p id="reason-error" class="field-error"></p>
+          </div>
+          <div class="actions">
+            <button id="approve-button" type="button">Approve simulated write</button>
+            <button id="reject-button" type="button" class="secondary">Reject</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="queue-section" aria-labelledby="queue-heading" hidden>
+        <h2 id="queue-heading">Pending approvals</h2>
+        <ul id="queue-list"></ul>
+      </section>
+
+      <section id="downstream-section" aria-labelledby="downstream-heading" hidden>
+        <h2 id="downstream-heading">Simulated downstream record</h2>
+        <pre id="downstream-record" class="document"></pre>
+      </section>
+
+      <section id="trace-section" aria-labelledby="trace-heading" hidden>
+        <h2 id="trace-heading">Traces</h2>
+        <p class="muted">REPLAY traces report zero model API usage and cost because no model API was called. Unknown values are shown as unknown, not zero.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="trace-heading">
+          <table>
+            <caption>Trace events in order, with latency in milliseconds and cost in micro-USD</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kind</th>
+                <th scope="col">Step</th>
+                <th scope="col">Attempt</th>
+                <th scope="col">Status</th>
+                <th scope="col">Latency ms</th>
+                <th scope="col">Provider and model</th>
+                <th scope="col">Tokens in and out</th>
+                <th scope="col">Cost micro-USD</th>
+                <th scope="col">Reserved micro-USD</th>
+                <th scope="col">Validation</th>
+                <th scope="col">Approval</th>
+              </tr>
+            </thead>
+            <tbody id="trace-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="muted">Synthetic data only. This page does not describe any employer's operations.</p>
+    </footer>
+  </body>
+</html>

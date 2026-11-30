@@ -69,7 +69,7 @@ export class StaticToolRegistry implements ToolRegistry {
           startedAt,
           endedAt,
           validation,
-          attributes: { tool: tool.name, toolVersion: tool.version, status },
+          attributes: { tool: tool.name, toolVersion: tool.version, status, usage: "NOT_APPLICABLE" },
         })
       );
     };
