@@ -5,16 +5,13 @@
 
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, demoDir, isMain, readJson } from "../node/demo-loader.ts";
+import { ROOT, argValue, demoDir, isMain, readJson, selectedDemoFolder } from "../node/demo-loader.ts";
 import { computeArtifactVersions } from "../node/artifacts.ts";
 import type { EvaluationReport } from "../kernel/evaluation.ts";
 import { bundleBrowser, renderSelectedDemo } from "./build.ts";
 import { renderGenerated } from "./generate-data.ts";
 
-function arg(name: string, fallback: string): string {
-  const i = process.argv.indexOf(name);
-  return (i >= 0 ? process.argv[i + 1] : undefined) ?? fallback;
-}
+const arg = argValue;
 
 function read(path: string): string | null {
   return existsSync(path) ? readFileSync(path, "utf8").replace(/\r\n/g, "\n") : null;
@@ -22,14 +19,17 @@ function read(path: string): string | null {
 
 export async function checkGenerated(folder: string): Promise<string[]> {
   const stale: string[] = [];
-  if (read(join(ROOT, "generated", "selected-demo.ts")) !== renderSelectedDemo(folder)) stale.push("generated/selected-demo.ts");
-  const tmp = join(ROOT, "dist-check", "ui");
-  rmSync(tmp, { recursive: true, force: true });
-  bundleBrowser(tmp);
-  for (const js of ["app.js", "a11y-check.js"]) {
-    if (read(join(ROOT, "generated", "ui", js)) !== read(join(tmp, js))) stale.push(`generated/ui/${js}`);
+  // generated/ holds one selected demo; its bundle is checked only for that demo.
+  if (selectedDemoFolder() === folder) {
+    if (read(join(ROOT, "generated", "selected-demo.ts")) !== renderSelectedDemo(folder)) stale.push("generated/selected-demo.ts");
+    const tmp = join(ROOT, "dist-check", "ui");
+    rmSync(tmp, { recursive: true, force: true });
+    bundleBrowser(tmp, folder);
+    for (const js of ["app.js", "a11y-check.js"]) {
+      if (read(join(ROOT, "generated", "ui", js)) !== read(join(tmp, js))) stale.push(`generated/ui/${js}`);
+    }
+    rmSync(join(ROOT, "dist-check"), { recursive: true, force: true });
   }
-  rmSync(join(ROOT, "dist-check"), { recursive: true, force: true });
   for (const [path, content] of Object.entries(await renderGenerated(folder))) {
     if (read(path) !== content) stale.push(path.slice(ROOT.length + 1).split("\\").join("/"));
   }

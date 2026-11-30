@@ -11,7 +11,7 @@ import { D1StateStore } from "../kernel/store-d1.ts";
 import { RandomIds, randomToken, systemClock } from "../kernel/auth.ts";
 import { consoleLogger } from "../kernel/tracing.ts";
 import { SqliteD1Database } from "./d1-sqlite.ts";
-import { ROOT, isMain, loadDemo, loadPolicyFile, loadPricingFile } from "./demo-loader.ts";
+import { ROOT, argValue, isMain, loadDemo, loadPolicyFile, loadPricingFile, selectedDemoFolder } from "./demo-loader.ts";
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -20,8 +20,9 @@ const TYPES: Record<string, string> = {
 };
 
 async function main(): Promise<void> {
-  const i = process.argv.indexOf("--port");
-  const port = Number(i >= 0 ? process.argv[i + 1] : "8788");
+  const port = Number(argValue("--port", "8788"));
+  // Serve the demo that dist/ was built for unless --demo names another.
+  const folder = argValue("--demo", selectedDemoFolder() ?? "_template");
   const dbPath = join(ROOT, ".wrangler", "local-kernel.sqlite");
   const fresh = !existsSync(dbPath);
   mkdirSync(join(ROOT, ".wrangler"), { recursive: true });
@@ -31,7 +32,7 @@ async function main(): Promise<void> {
   const origin = `http://127.0.0.1:${port}`;
   const { app, live } = createApp({
     store: new D1StateStore(d1),
-    demo: await loadDemo("_template"),
+    demo: await loadDemo(folder),
     policy: loadPolicyFile(),
     pricing: loadPricingFile(),
     env: {
@@ -85,7 +86,7 @@ async function main(): Promise<void> {
     });
   });
   server.listen(port, "127.0.0.1", () => {
-    process.stdout.write(`serving ${origin} (LIVE ${live.enabled ? "enabled" : "disabled"})\n`);
+    process.stdout.write(`serving ${folder} at ${origin} (LIVE ${live.enabled ? "enabled" : "disabled"})\n`);
   });
 }
 

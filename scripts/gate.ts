@@ -7,13 +7,10 @@ import { join } from "node:path";
 import { checkRelease } from "../kernel/release-gate.ts";
 import type { GateReport } from "../kernel/release-gate.ts";
 import type { EvaluationReport, JudgeCalibrationReport, LabeledCase, Thresholds } from "../kernel/evaluation.ts";
-import { demoDir, isMain, readJson, readJsonl } from "../node/demo-loader.ts";
+import { argValue, demoDir, isMain, readJson, readJsonl } from "../node/demo-loader.ts";
 import { computeArtifactVersions } from "../node/artifacts.ts";
 
-function arg(name: string, fallback: string): string {
-  const i = process.argv.indexOf(name);
-  return (i >= 0 ? process.argv[i + 1] : undefined) ?? fallback;
-}
+const arg = argValue;
 
 export async function runGate(folder: string, reportPath?: string): Promise<GateReport> {
   const dir = demoDir(folder);

@@ -6,15 +6,12 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { ReplayEvaluationHarness } from "../kernel/evaluation.ts";
 import type { EvaluationReport, LabeledCase } from "../kernel/evaluation.ts";
-import { demoDir, isMain, loadDemo, loadPolicyFile, readJsonl } from "../node/demo-loader.ts";
+import { argValue, demoDir, isMain, loadDemo, loadPolicyFile, readJsonl } from "../node/demo-loader.ts";
 import { computeArtifactVersions, gitProvenance, readNormalized } from "../node/artifacts.ts";
 import { sha256 } from "../kernel/contracts.ts";
 import { renderReportMarkdown } from "./report-format.ts";
 
-function arg(name: string, fallback: string): string {
-  const i = process.argv.indexOf(name);
-  return (i >= 0 ? process.argv[i + 1] : undefined) ?? fallback;
-}
+const arg = argValue;
 
 export async function evaluate(folder: string, generatedAt: string): Promise<EvaluationReport> {
   const dir = demoDir(folder);

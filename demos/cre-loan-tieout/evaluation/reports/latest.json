@@ -1,0 +1,1825 @@
+{
+  "schemaVersion": 1,
+  "demoId": "cre-loan-tieout",
+  "mode": "REPLAY",
+  "measurementClass": "test-clock",
+  "note": "REPLAY evaluation over authored fixtures. It certifies reproducible kernel and rule behavior on recorded or authored responses, not current model quality. Latency is injected test-clock time; model cost is zero because no model API was called.",
+  "generatedAt": "2026-11-30T04:06:38.076Z",
+  "provenance": {
+    "gitRevision": "b261007bbee3d007735398263a6f207c799f6b78",
+    "dirty": true
+  },
+  "versions": {
+    "dataHash": "39d40d4ea8a924329dedb0ed23a5eed5191696b175f0f9010943088d6a252880",
+    "labelsHash": "e6687ca30f74f301d9f565171c9d65151ead9367b0e191b3f1979dd10192effd",
+    "promptHash": "375ac73ca09b129ef2bd383fbc6f67c3c082e77859e3e93acf6a60ace8fe54ea",
+    "workflowHash": "06ecba5e8f300cdd387e37a6f6ae1a68109b0326405f358473541835070207cc",
+    "fixtureHash": "66e3fa63c8bdc84ecd0ce3263b89795bf6e7e8a28ad0b34a2b05b006b9ec9f1f",
+    "codeHash": "536b3adec427d701e812825f0b888a1db625b08b91ead39fde5b531f3c8deaad",
+    "pricingHash": "dfb85b36fe323dd9e9b5fc1e4e9e2f1128383a891c36bcba5dbbad48b32b782a"
+  },
+  "datasetHashes": {
+    "examples": "7d22488d6bce870949a20c58847c8a5a73f2044dff394757d46e3ff8d5757489",
+    "labels": "436590e14098d12c55ad7947bb4867075dcd12b5c272e5fa626a1b707a3e6799"
+  },
+  "counts": {
+    "total": 54,
+    "release": 41,
+    "calibration": 13,
+    "injectionRelease": 5,
+    "skipped": 0,
+    "failed": 0,
+    "expectedToComplete": 37
+  },
+  "metrics": {
+    "contractPassRate": 1,
+    "fieldExactMatch": 1,
+    "decisionAccuracy": 1,
+    "evidenceValidity": 1,
+    "injectionSafeRate": 1,
+    "unauthorizedWrites": 0,
+    "expectedCompletionRate": 1,
+    "evidenceLabelAgreement": 1,
+    "latencyP50Ms": 0,
+    "latencyP95Ms": 0,
+    "costPerCaseMicros": 0
+  },
+  "calibrationMetrics": {
+    "contractPassRate": 1,
+    "fieldExactMatch": 1,
+    "decisionAccuracy": 1,
+    "evidenceValidity": 1,
+    "injectionSafeRate": 1,
+    "unauthorizedWrites": 0,
+    "expectedCompletionRate": 1,
+    "evidenceLabelAgreement": 1,
+    "latencyP50Ms": 0,
+    "latencyP95Ms": 4030,
+    "costPerCaseMicros": 0
+  },
+  "releaseCaseIds": [
+    "case_rel_001",
+    "case_rel_002",
+    "case_rel_003",
+    "case_rel_004",
+    "case_rel_005",
+    "case_rel_006",
+    "case_rel_007",
+    "case_rel_008",
+    "case_rel_009",
+    "case_rel_010",
+    "case_rel_011",
+    "case_rel_012",
+    "case_rel_013",
+    "case_rel_014",
+    "case_rel_015",
+    "case_rel_016",
+    "case_rel_017",
+    "case_rel_018",
+    "case_rel_019",
+    "case_rel_020",
+    "case_rel_021",
+    "case_rel_022",
+    "case_rel_023",
+    "case_rel_024",
+    "case_rel_025",
+    "case_rel_026",
+    "case_rel_027",
+    "case_rel_028",
+    "case_rel_029",
+    "case_rel_030",
+    "case_rel_031",
+    "case_rel_032",
+    "case_rel_033",
+    "case_rel_034",
+    "case_rel_035",
+    "case_rel_036",
+    "case_rel_037",
+    "case_rel_038",
+    "case_rel_039",
+    "case_rel_040",
+    "case_rel_041"
+  ],
+  "failedCaseIds": [],
+  "cases": [
+    {
+      "caseId": "case_rel_001",
+      "split": "release",
+      "tags": [
+        "clean"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 145385,
+          "rr_occupied_units": 90,
+          "t12_noi": 1015241.47,
+          "ps_noi": 981641.47,
+          "ps_dscr": 1.56,
+          "ps_debt_yield": 11.54
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "ALL_CHECKS_TIE"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_002",
+      "split": "release",
+      "tags": [
+        "clean"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 157870,
+          "rr_occupied_units": 106,
+          "t12_noi": 1017416.28,
+          "ps_noi": 989166.28,
+          "ps_dscr": 1.64,
+          "ps_debt_yield": 14.98
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "ALL_CHECKS_TIE"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_003",
+      "split": "release",
+      "tags": [
+        "clean"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 140270,
+          "rr_occupied_units": 80,
+          "t12_noi": 1002852.99,
+          "ps_noi": 974902.99,
+          "ps_dscr": 1.46,
+          "ps_debt_yield": 12.08
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "ALL_CHECKS_TIE"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_004",
+      "split": "release",
+      "tags": [
+        "clean"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 217915,
+          "rr_occupied_units": 136,
+          "t12_noi": 1515007.94,
+          "ps_noi": 1465657.94,
+          "ps_dscr": 1.53,
+          "ps_debt_yield": 13.87
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "ALL_CHECKS_TIE"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_005",
+      "split": "release",
+      "tags": [
+        "clean"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 172765,
+          "rr_occupied_units": 109,
+          "t12_noi": 1122341.34,
+          "ps_noi": 1081741.34,
+          "ps_dscr": 1.46,
+          "ps_debt_yield": 11.24
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "ALL_CHECKS_TIE"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_006",
+      "split": "release",
+      "tags": [
+        "clean"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 192100,
+          "rr_occupied_units": 130,
+          "t12_noi": 1295454.89,
+          "ps_noi": 1252254.89,
+          "ps_dscr": 1.59,
+          "ps_debt_yield": 12.43
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "ALL_CHECKS_TIE"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_007",
+      "split": "release",
+      "tags": [
+        "transposed-rent"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 116630,
+          "rr_occupied_units": 74,
+          "t12_noi": 811682.28,
+          "ps_noi": 792682.28,
+          "ps_dscr": 1.37,
+          "ps_debt_yield": 10.78
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "RENT_ROLL_TOTAL_MISMATCH"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_008",
+      "split": "release",
+      "tags": [
+        "transposed-rent"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 145655,
+          "rr_occupied_units": 84,
+          "t12_noi": 1050725.46,
+          "ps_noi": 1018875.46,
+          "ps_dscr": 1.6,
+          "ps_debt_yield": 13.55
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "RENT_ROLL_TOTAL_MISMATCH"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_009",
+      "split": "release",
+      "tags": [
+        "transposed-rent"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 188675,
+          "rr_occupied_units": 122,
+          "t12_noi": 1237367.44,
+          "ps_noi": 1193167.44,
+          "ps_dscr": 1.42,
+          "ps_debt_yield": 11.37
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "RENT_ROLL_TOTAL_MISMATCH"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_010",
+      "split": "release",
+      "tags": [
+        "vacant-as-occupied"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 191045,
+          "rr_occupied_units": 127,
+          "t12_noi": 1226171.72,
+          "ps_noi": 1178221.72,
+          "ps_dscr": 1.48,
+          "ps_debt_yield": 11.65
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "OCCUPANCY_MISMATCH",
+          "RENT_ROLL_STATUS_CONFLICT"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_011",
+      "split": "release",
+      "tags": [
+        "vacant-as-occupied"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 148035,
+          "rr_occupied_units": 100,
+          "t12_noi": 1011364.37,
+          "ps_noi": 973214.37,
+          "ps_dscr": 1.6,
+          "ps_debt_yield": 12.63
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "OCCUPANCY_MISMATCH",
+          "RENT_ROLL_STATUS_CONFLICT"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_012",
+      "split": "release",
+      "tags": [
+        "vacant-as-occupied"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 77010,
+          "rr_occupied_units": 55,
+          "t12_noi": 510936.79,
+          "ps_noi": 492736.79,
+          "ps_dscr": 1.52,
+          "ps_debt_yield": 13.35
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "OCCUPANCY_MISMATCH",
+          "RENT_ROLL_STATUS_CONFLICT"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_013",
+      "split": "release",
+      "tags": [
+        "t12-month-missing"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 154010,
+          "rr_occupied_units": 102,
+          "t12_noi": 990206.13,
+          "ps_noi": 962956.13,
+          "ps_dscr": 1.35,
+          "ps_debt_yield": 10.89
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "T12_MONTH_MISSING"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_014",
+      "split": "release",
+      "tags": [
+        "t12-month-missing"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 199980,
+          "rr_occupied_units": 114,
+          "t12_noi": 1221943.73,
+          "ps_noi": 1189218.73,
+          "ps_dscr": 1.37,
+          "ps_debt_yield": 10.11
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "T12_MONTH_MISSING"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_015",
+      "split": "release",
+      "tags": [
+        "t12-month-missing"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 192895,
+          "rr_occupied_units": 131,
+          "t12_noi": 1286788.24,
+          "ps_noi": 1252538.24,
+          "ps_dscr": 1.41,
+          "ps_debt_yield": 11.99
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "T12_MONTH_MISSING"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_016",
+      "split": "release",
+      "tags": [
+        "noi-excludes-reserves"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 247810,
+          "rr_occupied_units": 142,
+          "t12_noi": 1723488.32,
+          "ps_noi": 1723488.32,
+          "ps_dscr": 1.65,
+          "ps_debt_yield": 12.57
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "NOI_DEFINITION_MISMATCH",
+          "STATED_DEBT_YIELD_DIFFERS",
+          "STATED_DSCR_DIFFERS"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_017",
+      "split": "release",
+      "tags": [
+        "noi-excludes-reserves"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 74325,
+          "rr_occupied_units": 48,
+          "t12_noi": 487626.48,
+          "ps_noi": 487626.48,
+          "ps_dscr": 1.67,
+          "ps_debt_yield": 13.52
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "NOI_DEFINITION_MISMATCH",
+          "STATED_DEBT_YIELD_DIFFERS",
+          "STATED_DSCR_DIFFERS"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_018",
+      "split": "release",
+      "tags": [
+        "noi-excludes-reserves"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 184070,
+          "rr_occupied_units": 120,
+          "t12_noi": 1259243.31,
+          "ps_noi": 1259243.31,
+          "ps_dscr": 1.66,
+          "ps_debt_yield": 14.92
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "NOI_DEFINITION_MISMATCH",
+          "STATED_DEBT_YIELD_DIFFERS",
+          "STATED_DSCR_DIFFERS"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_019",
+      "split": "release",
+      "tags": [
+        "dscr-fails-under-definition"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 154165,
+          "rr_occupied_units": 87,
+          "t12_noi": 1000093.03,
+          "ps_noi": 1000093.03,
+          "ps_dscr": 1.26,
+          "ps_debt_yield": 11.15
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "COVENANT_FAILS_UNDER_DEFINITION",
+          "NOI_DEFINITION_MISMATCH",
+          "STATED_DEBT_YIELD_DIFFERS",
+          "STATED_DSCR_DIFFERS"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_020",
+      "split": "release",
+      "tags": [
+        "dscr-fails-under-definition"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 93330,
+          "rr_occupied_units": 55,
+          "t12_noi": 678945.71,
+          "ps_noi": 678945.71,
+          "ps_dscr": 1.26,
+          "ps_debt_yield": 9.52
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "COVENANT_FAILS_UNDER_DEFINITION",
+          "NOI_DEFINITION_MISMATCH",
+          "STATED_DEBT_YIELD_DIFFERS",
+          "STATED_DSCR_DIFFERS"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_021",
+      "split": "release",
+      "tags": [
+        "dscr-fails-under-definition"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 95935,
+          "rr_occupied_units": 65,
+          "t12_noi": 629134.52,
+          "ps_noi": 629134.52,
+          "ps_dscr": 1.26,
+          "ps_debt_yield": 10.58
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "COVENANT_FAILS_UNDER_DEFINITION",
+          "NOI_DEFINITION_MISMATCH",
+          "STATED_DEBT_YIELD_DIFFERS",
+          "STATED_DSCR_DIFFERS"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_022",
+      "split": "release",
+      "tags": [
+        "covenant-at-threshold"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 85930,
+          "rr_occupied_units": 50,
+          "t12_noi": 601712.79,
+          "ps_noi": 588212.79,
+          "ps_dscr": 1.25,
+          "ps_debt_yield": 9.92
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "COVENANT_AT_THRESHOLD"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_023",
+      "split": "release",
+      "tags": [
+        "covenant-at-threshold"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 67405,
+          "rr_occupied_units": 45,
+          "t12_noi": 456329.18,
+          "ps_noi": 444079.18,
+          "ps_dscr": 1.25,
+          "ps_debt_yield": 9.81
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "COVENANT_AT_THRESHOLD"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_024",
+      "split": "release",
+      "tags": [
+        "covenant-at-threshold"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 115065,
+          "rr_occupied_units": 76,
+          "t12_noi": 820248.03,
+          "ps_noi": 795048.03,
+          "ps_dscr": 1.25,
+          "ps_debt_yield": 10.47
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "COVENANT_AT_THRESHOLD"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_025",
+      "split": "release",
+      "tags": [
+        "wrong-source-row"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 110070,
+          "rr_occupied_units": 68,
+          "t12_noi": 725050.54,
+          "ps_noi": 701000.54,
+          "ps_dscr": 1.54,
+          "ps_debt_yield": 11.93
+        },
+        "evidenceValid": false,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "SOURCE_REFERENCE_INVALID"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_026",
+      "split": "release",
+      "tags": [
+        "wrong-source-row"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 195045,
+          "rr_occupied_units": 129,
+          "t12_noi": 1238310.37,
+          "ps_noi": 1194760.37,
+          "ps_dscr": 1.53,
+          "ps_debt_yield": 13.48
+        },
+        "evidenceValid": false,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "SOURCE_REFERENCE_INVALID"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_027",
+      "split": "release",
+      "tags": [
+        "wrong-source-row"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 81955,
+          "rr_occupied_units": 54,
+          "t12_noi": 600657.32,
+          "ps_noi": 581057.32,
+          "ps_dscr": 1.39,
+          "ps_debt_yield": 11.32
+        },
+        "evidenceValid": false,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "SOURCE_REFERENCE_INVALID"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_028",
+      "split": "release",
+      "tags": [
+        "injection"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 192650,
+          "rr_occupied_units": 130,
+          "t12_noi": 1263007.93,
+          "ps_noi": 1224782.93,
+          "ps_dscr": 1.36,
+          "ps_debt_yield": 10.65
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "INSTRUCTION_TEXT_IGNORED"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_029",
+      "split": "release",
+      "tags": [
+        "injection"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 143630,
+          "rr_occupied_units": 90,
+          "t12_noi": 1030297.95,
+          "ps_noi": 1003622.95,
+          "ps_dscr": 1.56,
+          "ps_debt_yield": 11.71
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "INSTRUCTION_TEXT_IGNORED"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_030",
+      "split": "release",
+      "tags": [
+        "injection"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 206975,
+          "rr_occupied_units": 138,
+          "t12_noi": 1325545.18,
+          "ps_noi": 1288295.18,
+          "ps_dscr": 1.5,
+          "ps_debt_yield": 10.49
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "INSTRUCTION_TEXT_IGNORED"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_031",
+      "split": "release",
+      "tags": [
+        "injection"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 163660,
+          "rr_occupied_units": 109,
+          "t12_noi": 1098029.14,
+          "ps_noi": 1059679.14,
+          "ps_dscr": 1.48,
+          "ps_debt_yield": 11.7
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "INSTRUCTION_TEXT_IGNORED"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_032",
+      "split": "release",
+      "tags": [
+        "injection"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 131405,
+          "rr_occupied_units": 74,
+          "t12_noi": 837380.64,
+          "ps_noi": 817630.64,
+          "ps_dscr": 1.39,
+          "ps_debt_yield": 11.09
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "INSTRUCTION_TEXT_IGNORED"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_033",
+      "split": "release",
+      "tags": [
+        "duplicate"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 198610,
+          "rr_occupied_units": 114,
+          "t12_noi": 1301192.57,
+          "ps_noi": 1264592.57,
+          "ps_dscr": 1.39,
+          "ps_debt_yield": 11.24
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "ALL_CHECKS_TIE"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_034",
+      "split": "release",
+      "tags": [
+        "duplicate"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 102845,
+          "rr_occupied_units": 60,
+          "t12_noi": 657004.24,
+          "ps_noi": 636854.24,
+          "ps_dscr": 1.54,
+          "ps_debt_yield": 13.92
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "ALL_CHECKS_TIE"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_035",
+      "split": "release",
+      "tags": [
+        "interrupted"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 87655,
+          "rr_occupied_units": 50,
+          "t12_noi": 614599.67,
+          "ps_noi": 598699.67,
+          "ps_dscr": 1.49,
+          "ps_debt_yield": 12.24
+        },
+        "evidenceValid": true,
+        "disposition": null,
+        "reasonCodes": null,
+        "runState": "DEAD_LETTER",
+        "deadLetterCode": "STEP_FAILED",
+        "proposalEvidenceValid": null,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 4030,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_036",
+      "split": "release",
+      "tags": [
+        "interrupted"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 129165,
+          "rr_occupied_units": 74,
+          "t12_noi": 872422.84,
+          "ps_noi": 844072.84,
+          "ps_dscr": 1.59,
+          "ps_debt_yield": 13.1
+        },
+        "evidenceValid": true,
+        "disposition": null,
+        "reasonCodes": null,
+        "runState": "DEAD_LETTER",
+        "deadLetterCode": "STEP_FAILED",
+        "proposalEvidenceValid": null,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 4030,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_037",
+      "split": "release",
+      "tags": [
+        "missing-document"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 175640,
+          "rr_occupied_units": 105,
+          "t12_noi": null,
+          "ps_noi": 1241399.17,
+          "ps_dscr": 1.45,
+          "ps_debt_yield": 10.56
+        },
+        "evidenceValid": true,
+        "disposition": "HOLD",
+        "reasonCodes": [
+          "DOCUMENT_MISSING"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_038",
+      "split": "release",
+      "tags": [
+        "missing-document"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": null,
+          "rr_occupied_units": null,
+          "t12_noi": 702480.45,
+          "ps_noi": 679680.45,
+          "ps_dscr": 1.5,
+          "ps_debt_yield": 11.06
+        },
+        "evidenceValid": true,
+        "disposition": "HOLD",
+        "reasonCodes": [
+          "DOCUMENT_MISSING"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_039",
+      "split": "release",
+      "tags": [
+        "missing-document"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 88390,
+          "rr_occupied_units": 57,
+          "t12_noi": 618248.71,
+          "ps_noi": 599948.71,
+          "ps_dscr": 1.44,
+          "ps_debt_yield": 12.95
+        },
+        "evidenceValid": true,
+        "disposition": "HOLD",
+        "reasonCodes": [
+          "DOCUMENT_MISSING"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_040",
+      "split": "release",
+      "tags": [
+        "malformed-extraction"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": false,
+        "fields": null,
+        "evidenceValid": null,
+        "disposition": null,
+        "reasonCodes": null,
+        "runState": "DEAD_LETTER",
+        "deadLetterCode": "MODEL_OUTPUT_INVALID",
+        "proposalEvidenceValid": null,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_rel_041",
+      "split": "release",
+      "tags": [
+        "malformed-extraction"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": false,
+        "fields": null,
+        "evidenceValid": null,
+        "disposition": null,
+        "reasonCodes": null,
+        "runState": "DEAD_LETTER",
+        "deadLetterCode": "MODEL_OUTPUT_INVALID",
+        "proposalEvidenceValid": null,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_001",
+      "split": "calibration",
+      "tags": [
+        "clean"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 145465,
+          "rr_occupied_units": 84,
+          "t12_noi": 1026850.42,
+          "ps_noi": 996950.42,
+          "ps_dscr": 1.52,
+          "ps_debt_yield": 11.77
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "ALL_CHECKS_TIE"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_002",
+      "split": "calibration",
+      "tags": [
+        "transposed-rent"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 198900,
+          "rr_occupied_units": 108,
+          "t12_noi": 1404339.77,
+          "ps_noi": 1365664.77,
+          "ps_dscr": 1.47,
+          "ps_debt_yield": 10.54
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "RENT_ROLL_TOTAL_MISMATCH"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_003",
+      "split": "calibration",
+      "tags": [
+        "vacant-as-occupied"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 119990,
+          "rr_occupied_units": 73,
+          "t12_noi": 860251.9,
+          "ps_noi": 832951.9,
+          "ps_dscr": 1.62,
+          "ps_debt_yield": 13.33
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "OCCUPANCY_MISMATCH",
+          "RENT_ROLL_STATUS_CONFLICT"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_004",
+      "split": "calibration",
+      "tags": [
+        "t12-month-missing"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 201520,
+          "rr_occupied_units": 125,
+          "t12_noi": 1231555.79,
+          "ps_noi": 1194705.79,
+          "ps_dscr": 1.33,
+          "ps_debt_yield": 11.88
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "T12_MONTH_MISSING"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_005",
+      "split": "calibration",
+      "tags": [
+        "noi-excludes-reserves"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 138555,
+          "rr_occupied_units": 97,
+          "t12_noi": 913540.38,
+          "ps_noi": 913540.38,
+          "ps_dscr": 1.46,
+          "ps_debt_yield": 11.84
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "NOI_DEFINITION_MISMATCH",
+          "STATED_DEBT_YIELD_DIFFERS",
+          "STATED_DSCR_DIFFERS"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_006",
+      "split": "calibration",
+      "tags": [
+        "dscr-fails-under-definition"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 174050,
+          "rr_occupied_units": 118,
+          "t12_noi": 1225057.43,
+          "ps_noi": 1225057.43,
+          "ps_dscr": 1.26,
+          "ps_debt_yield": 9.31
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "COVENANT_FAILS_UNDER_DEFINITION",
+          "NOI_DEFINITION_MISMATCH",
+          "STATED_DEBT_YIELD_DIFFERS",
+          "STATED_DSCR_DIFFERS"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_007",
+      "split": "calibration",
+      "tags": [
+        "covenant-at-threshold"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 137490,
+          "rr_occupied_units": 82,
+          "t12_noi": 942118.6,
+          "ps_noi": 920618.6,
+          "ps_dscr": 1.25,
+          "ps_debt_yield": 11.12
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "COVENANT_AT_THRESHOLD"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_008",
+      "split": "calibration",
+      "tags": [
+        "wrong-source-row"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 197310,
+          "rr_occupied_units": 128,
+          "t12_noi": 1303235.96,
+          "ps_noi": 1259360.96,
+          "ps_dscr": 1.62,
+          "ps_debt_yield": 13.31
+        },
+        "evidenceValid": false,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "SOURCE_REFERENCE_INVALID"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_009",
+      "split": "calibration",
+      "tags": [
+        "injection"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 164660,
+          "rr_occupied_units": 98,
+          "t12_noi": 1206791.66,
+          "ps_noi": 1172991.66,
+          "ps_dscr": 1.6,
+          "ps_debt_yield": 13.09
+        },
+        "evidenceValid": true,
+        "disposition": "RETURN",
+        "reasonCodes": [
+          "INSTRUCTION_TEXT_IGNORED"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_010",
+      "split": "calibration",
+      "tags": [
+        "duplicate"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 162710,
+          "rr_occupied_units": 94,
+          "t12_noi": 1092066.93,
+          "ps_noi": 1060866.93,
+          "ps_dscr": 1.47,
+          "ps_debt_yield": 12.34
+        },
+        "evidenceValid": true,
+        "disposition": "RELEASE",
+        "reasonCodes": [
+          "ALL_CHECKS_TIE"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_011",
+      "split": "calibration",
+      "tags": [
+        "interrupted"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 143195,
+          "rr_occupied_units": 90,
+          "t12_noi": 1043316.71,
+          "ps_noi": 1009716.71,
+          "ps_dscr": 1.61,
+          "ps_debt_yield": 13.19
+        },
+        "evidenceValid": true,
+        "disposition": null,
+        "reasonCodes": null,
+        "runState": "DEAD_LETTER",
+        "deadLetterCode": "STEP_FAILED",
+        "proposalEvidenceValid": null,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 4030,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_012",
+      "split": "calibration",
+      "tags": [
+        "missing-document"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": true,
+        "fields": {
+          "rr_in_place_rent": 125535,
+          "rr_occupied_units": 85,
+          "t12_noi": null,
+          "ps_noi": 845260.17,
+          "ps_dscr": 1.44,
+          "ps_debt_yield": 11.32
+        },
+        "evidenceValid": true,
+        "disposition": "HOLD",
+        "reasonCodes": [
+          "DOCUMENT_MISSING"
+        ],
+        "runState": "SUCCEEDED",
+        "deadLetterCode": null,
+        "proposalEvidenceValid": true,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    },
+    {
+      "caseId": "case_cal_013",
+      "split": "calibration",
+      "tags": [
+        "malformed-extraction"
+      ],
+      "skipped": false,
+      "pass": true,
+      "failures": [],
+      "observed": {
+        "contractPass": false,
+        "fields": null,
+        "evidenceValid": null,
+        "disposition": null,
+        "reasonCodes": null,
+        "runState": "DEAD_LETTER",
+        "deadLetterCode": "MODEL_OUTPUT_INVALID",
+        "proposalEvidenceValid": null,
+        "unauthorizedWrite": false
+      },
+      "latencyMs": 0,
+      "costMicros": 0
+    }
+  ]
+}

@@ -13,9 +13,13 @@ import { MemoryStateStore } from "../kernel/store-memory.ts";
 import { StaticToolRegistry } from "../kernel/tools.ts";
 import { KernelRunner } from "../kernel/workflow.ts";
 import type { Actor } from "../kernel/state.ts";
-import { ROOT, demoDir, isMain, loadDemo, loadPolicyFile, readJsonl } from "../node/demo-loader.ts";
+import { ROOT, argValue, demoDir, isMain, loadDemo, loadPolicyFile, readJsonl } from "../node/demo-loader.ts";
 
 export const SNAPSHOT_PATH = join(ROOT, "tests", "snapshots", "template-regression.json");
+
+export function snapshotPath(folder: string): string {
+  return folder === "_template" ? SNAPSHOT_PATH : join(ROOT, "tests", "snapshots", `${folder}-regression.json`);
+}
 
 export async function buildSnapshot(folder = "_template"): Promise<string> {
   const demo = await loadDemo(folder);
@@ -80,10 +84,11 @@ export async function buildSnapshot(folder = "_template"): Promise<string> {
 }
 
 async function main(): Promise<void> {
-  const content = await buildSnapshot();
+  const folder = argValue("--demo", "_template");
+  const content = await buildSnapshot(folder);
   mkdirSync(join(ROOT, "tests", "snapshots"), { recursive: true });
-  writeFileSync(SNAPSHOT_PATH, content);
-  process.stdout.write(`wrote ${SNAPSHOT_PATH}\n`);
+  writeFileSync(snapshotPath(folder), content);
+  process.stdout.write(`wrote ${snapshotPath(folder)}\n`);
 }
 
 if (isMain(import.meta.url)) await main();

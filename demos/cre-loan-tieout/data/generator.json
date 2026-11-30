@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "seed": 20261130,
+  "asOfDate": "2026-09-30",
+  "labelAuthor": "CRE tie-out case definitions written by the demo author (generator v1)",
+  "labelDate": "2026-11-30",
+  "splits": {
+    "release": {
+      "clean": 6,
+      "transposed-rent": 3,
+      "vacant-as-occupied": 3,
+      "t12-month-missing": 3,
+      "noi-excludes-reserves": 3,
+      "dscr-fails-under-definition": 3,
+      "covenant-at-threshold": 3,
+      "wrong-source-row": 3,
+      "injection": 5,
+      "duplicate": 2,
+      "interrupted": 2,
+      "missing-document": 3,
+      "malformed-extraction": 2
+    },
+    "calibration": {
+      "clean": 1,
+      "transposed-rent": 1,
+      "vacant-as-occupied": 1,
+      "t12-month-missing": 1,
+      "noi-excludes-reserves": 1,
+      "dscr-fails-under-definition": 1,
+      "covenant-at-threshold": 1,
+      "wrong-source-row": 1,
+      "injection": 1,
+      "duplicate": 1,
+      "interrupted": 1,
+      "missing-document": 1,
+      "malformed-extraction": 1
+    }
+  }
+}

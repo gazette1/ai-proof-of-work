@@ -32,13 +32,26 @@ async function hashFiles(paths: string[]): Promise<string> {
   return sha256(parts.join("\n\u0000\n"));
 }
 
+const CORE_WORKFLOW_FILES = ["demo.ts", "contracts.ts", "workflow.ts", "generator.ts"];
+
+/** Other top-level demo modules (rules, parsers) also define workflow behavior. */
+function extraWorkflowFiles(dir: string): string[] {
+  return readdirSync(dir)
+    .filter((n) => n.endsWith(".ts") && !CORE_WORKFLOW_FILES.includes(n))
+    .sort();
+}
+
+function optional(path: string): string[] {
+  return existsSync(path) ? [path] : [];
+}
+
 export async function computeArtifactVersions(folder: string): Promise<ArtifactVersions> {
   const dir = demoDir(folder);
   return {
-    dataHash: await hashFiles([join(dir, "data", "generator.json"), join(dir, "data", "examples.jsonl")]),
+    dataHash: await hashFiles([join(dir, "data", "generator.json"), join(dir, "data", "examples.jsonl"), ...optional(join(dir, "data", "servicing.jsonl"))]),
     labelsHash: await hashFiles([join(dir, "evaluation", "labels.jsonl"), join(dir, "evaluation", "thresholds.json")]),
     promptHash: await hashFiles(filesUnder(join(dir, "prompts"), (n) => n.endsWith(".ts") || n.endsWith(".md"))),
-    workflowHash: await hashFiles(["demo.ts", "contracts.ts", "workflow.ts", "generator.ts"].map((f) => join(dir, f))),
+    workflowHash: await hashFiles([...CORE_WORKFLOW_FILES, ...extraWorkflowFiles(dir)].map((f) => join(dir, f))),
     fixtureHash: await hashFiles([join(dir, "fixtures", "responses.jsonl"), join(dir, "fixtures", "manifest.json")]),
     codeHash: await hashFiles([...filesUnder(join(ROOT, "kernel"), (n) => n.endsWith(".ts")), join(ROOT, "config", "policy.json")]),
     pricingHash: await hashFiles([join(ROOT, "config", "pricing.json")]),

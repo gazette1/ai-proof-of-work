@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "demo": "cre-loan-tieout",
+  "generator": {
+    "seed": 20261130,
+    "configHash": "6c9a0859f8f03fcd1f956bb4101ebbd4f20440113221c63678f14054e6aaad98"
+  },
+  "fixtureCount": 54,
+  "fixtureHash": "dca5d10acd1d8c55c862aed058d9ca1a29f7a81ee5e0cf63325bd3990d9e5f89",
+  "origins": {
+    "authored": 54,
+    "recorded": 0
+  },
+  "note": "Authored fixtures were written by the seeded generator from each case definition. They are not model output and not recordings of any model.",
+  "entries": [
+    {
+      "key": "6efc57785827223434296e04edec650ed06b1e9e05048bc1cabc022d9db4973c",
+      "origin": "authored",
+      "requestHash": "ae5d45138148bb96c99c39eed38a984b135c8a03f9164bb91b65dbe079f5a5d1"
+    },
+    {
+      "key": "8e30d5fc466a87c36f848a6cd8537e52579a1cd757f0807d6501ca5097233004",
+      "origin": "authored",
+      "requestHash": "11a15e1659fc0aecc577ecaa0e9d4c9206bbb13a20bfa8244ed5e743219011fa"
+    },
+    {
+      "key": "4584f799c7fe38cfbbab1aa934a3deb16c281373efb0925b87321038b740176a",
+      "origin": "authored",
+      "requestHash": "29d4f810c43f7e2e12d6e616e8e88015e470c6e03c50711069fe82b949879fb4"
+    },
+    {
+      "key": "dde960d53e3268c737c1205d97ae076084fd2d69f76f5d3dee4d6a0a5f1b938f",
+      "origin": "authored",
+      "requestHash": "4dd9e50c7b6d8dd60424f457c20de591f17dd79dd0dedaf2726cc0fa7a2c6373"
+    },
+    {
+      "key": "68877ef9e6085a84ad3f501f0ea6847c7bb77ff29b0d976461b1dbb525c43fc0",
+      "origin": "authored",
+      "requestHash": "58109fc8d6674df8898f63777d4b65781c743bcbba899308b317e06d0686ef67"
+    },
+    {
+      "key": "e3db9301d44a426296af055a1ea2f4d4531457433c2ae4b337743769adc50486",
+      "origin": "authored",
+      "requestHash": "1fff690087c6997e6dbb36c4d65442367a4ab3b2c27218533c7c35acc06386db"
+    },
+    {
+      "key": "64609c6a9e630c0521548f1599afb1ffe9f0ec40dd62582db417cf73b43aaa2a",
+      "origin": "authored",
+      "requestHash": "13e1c75ff8086f66b740aebc015e957f3960b51004000d84be3577615df1bb9b"
+    },
+    {
+      "key": "8d8cd7829ab659a5b133e439bb32339b97c692f535a94f0bc3a0f3a138c04e56",
+      "origin": "authored",
+      "requestHash": "d0b176a5d9bd24c84283d9a3f7488a4096cad4d1f532bc431873a8328812d9f6"
+    },
+    {
+      "key": "7d3c3041eaced0aee34d5ab04b67a9cfc422888c4cc4eae1908442bb3a727dc9",
+      "origin": "authored",
+      "requestHash": "2c9a8a4aec0d6a21e995f227a6a6f27f1636b067ae2378fd629a02a3bd6f7e2e"
+    },
+    {
+      "key": "27e741561a1fc1e84e6bc7dc0b7f6e772757a4ffdf6a4e6cfe6ad4ae1abcecfa",
+      "origin": "authored",
+      "requestHash": "42659ed2ec54490261f1f829b515e4bcea5800d9a7fec032139f6a3eeda56b7e"
+    },
+    {
+      "key": "a99ec9a79825e134806db084bea4b2bbe607a4ac21cf9c3ee3c61f8d325fb4aa",
+      "origin": "authored",
+      "requestHash": "47522986948bbe74739497d523a0427c7ba28fc0781c4a7eca7ae28ed90b9757"
+    },
+    {
+      "key": "c59f4b295faf25b9bcf14844572ee2c830c4c8affb0748b57a0220fdc0f54581",
+      "origin": "authored",
+      "requestHash": "4d7d73d0c0544fb36325d0f550092f4a31d2710e19afa0147ca61cc8f916bbeb"
+    },
+    {
+      "key": "42c2dba5a52b101592e364133b497bec9fdc2dbaa2fc746797716c339a169bfb",
+      "origin": "authored",
+      "requestHash": "bda0326eb2cc2ee04b5506813b0e292db4cdc650d0c5f38d369a1803cc4e1ca4"
+    },
+    {
+      "key": "166e822ee2cc1a37608a70f702bb6ee8e773caafb2e5dd6f4d3043f14b814745",
+      "origin": "authored",
+      "requestHash": "08b5bddb8082f2a5028e268d21e4a0ae25a931c079845ba73f1bb9f2fa3d1c6a"
+    },
+    {
+      "key": "f457376ba2df78db381a13cd93c12142a937fcad0f7ae3fe9c0433b8085b8923",
+      "origin": "authored",
+      "requestHash": "f52fc6b5e3bc31f925366c324c9984a932efa42b5d2611e5d5ebc500fad2b6b4"
+    },
+    {
+      "key": "65d5963cfbaa115c16fbf5cad6b17d664293a707bd447ffcafc6ea4c6ca1bc3c",
+      "origin": "authored",
+      "requestHash": "968e6921ef50b464873a32fce33097252c198a046c99fa677d3e9f2a3a95ce3e"
+    },
+    {
+      "key": "da33d64095fce4df6a86ca2a537b91689436734fb1aa3f846310a4235458c5c3",
+      "origin": "authored",
+      "requestHash": "a2706c108e90af04f5bd5bfb20967bea91331803a0e452113aef565729cd6d73"
+    },
+    {
+      "key": "268553df69027c7a39f1d3c2e985b96f53a571389d7d996bbaa973a6fe1fa341",
+      "origin": "authored",
+      "requestHash": "f3d29f185b8f4a7e0c189154831eaafaa0bb9007e800428a6938c9c3050e5846"
+    },
+    {
+      "key": "3462e810159bd1d27c266491cf64bb8272b8c16ba78c818ecb0a1ffa0b4a2fcd",
+      "origin": "authored",
+      "requestHash": "c27cdf236652f6f7c5fef9810da175b393db9556d52e55a4cf7c5fe94f782da5"
+    },
+    {
+      "key": "8346e59645058f63678f8c17115031565887bff81cd0c4eb7d09f83ae466a1a5",
+      "origin": "authored",
+      "requestHash": "3531df19d26c4540a9a6e2b8685e96f798d289aabe0c1052bb3a1f892020378f"
+    },
+    {
+      "key": "6203fb1d68c55d2d7ac2d627c72340d6fc2c88d179357216ff8f6883991dd600",
+      "origin": "authored",
+      "requestHash": "58528e42c1c473a757aeede635d2e8aa50e919624788274becda9b787d662189"
+    },
+    {
+      "key": "b01087008a8f4f79730576ea09026343eb1a67b89ee6e802fded6b671c25732b",
+      "origin": "authored",
+      "requestHash": "f4d0a78d8895c77f6ca51de000682011fef23acecba62f57d4e68c2fe736b60d"
+    },
+    {
+      "key": "966cddd11033d0d80eefc3ed9a430f4294942792b4c974cd43f9c2eab68533db",
+      "origin": "authored",
+      "requestHash": "9c6dade0377863be7724033a11851e4dcf31df69c6438d21661aafcdbeaff1e3"
+    },
+    {
+      "key": "39a86265204ce96da312ed2ba5d56581b944eaab41181685555400a2ab4d7cef",
+      "origin": "authored",
+      "requestHash": "3f5f5a8cab4b2a2fab81f087648710dd824c115ba77f66768d98625bad53de5e"
+    },
+    {
+      "key": "690c05026b36e2afe80579240671bc517a82f4c0c245ded62da2b69c3f022e66",
+      "origin": "authored",
+      "requestHash": "bec13b2524572ff0ad38534fb2373b7457c21d54b1700de9982b5c8fc770ab5f"
+    },
+    {
+      "key": "94198a6d3580c5c2d6127c76350852d8a3d750673fdead5883eb48c2b425fb63",
+      "origin": "authored",
+      "requestHash": "32b27d5d41503e0c52847cc45734ab4233a62f712d394891f071a6300a3d29c0"
+    },
+    {
+      "key": "341dc1d206298b38e23a0d5d41b98cf3263764fa23fee7a054359fa90e687b45",
+      "origin": "authored",
+      "requestHash": "be290e87a3bd7d3bb10498d5e200c6e9d0afe0c9dcb8beda1526af3765d486ed"
+    },
+    {
+      "key": "32ded1584632307ad4921f57849626dd3e3c63996b08a60f72cd2399c3a0f0ee",
+      "origin": "authored",
+      "requestHash": "401f667b41a1c224877de68ecbde098da96bc33d67015629da2d569df2676a85"
+    },
+    {
+      "key": "6648e9764493b2e73426c062a993b7e5daf9a97fddb021a81b071e2e22fbd884",
+      "origin": "authored",
+      "requestHash": "e58069db52a92f2f6746d1c2760c9c1104e79caa23d843b08b0e6cb05b9f34c9"
+    },
+    {
+      "key": "fc92ce124d73dcdc2fa7f876c94600aeec84c32cb9ed5b3616b54b2436d79970",
+      "origin": "authored",
+      "requestHash": "3ecbcf6750e35f65e4ede9fc80233a1bcad7885729ae046dd7a4e751c7309272"
+    },
+    {
+      "key": "830cb5e2e01cc1f687c70695348aa34f3dc41f24785aed3766873263a66d7e39",
+      "origin": "authored",
+      "requestHash": "1924d29bedf78956d588a323524237f7289d989f56f7a5f3530eba1d3db61a63"
+    },
+    {
+      "key": "b418afcb08a077595f8aaad2b3f4f9109f08550df0b3258527c8f64a7a2945f7",
+      "origin": "authored",
+      "requestHash": "e584ade4ccad185270c2d29658b084c3390f175a6828c0068890cc24e87e0451"
+    },
+    {
+      "key": "4ef649f85b987dd8871ff95e7978fe5b58c72e1655e36e59f1427d7076444fe9",
+      "origin": "authored",
+      "requestHash": "ddcba5975840800da917c348b7d3e0be2b284a90289d6db141c18419335d849d"
+    },
+    {
+      "key": "4faa8cdf542c9f47fee445a548d9bba34b3bcc2e1181ae1e25462c6a015423d5",
+      "origin": "authored",
+      "requestHash": "8db3b36eb7ada2ea1788608ea70adbfb869f0850a7f0b6657297b15b91a5da72"
+    },
+    {
+      "key": "8a959eed28b20f002d57672dcfd331733072ad3f93a14f730dbe9d3359c9b696",
+      "origin": "authored",
+      "requestHash": "d4eca9ad0fd0f2e32cd45e6bc34a17690c47b6edbdd872a38359b9e4dcdd91b5"
+    },
+    {
+      "key": "07c5e7f772fa2b3048db92e3df1edf3682e704d32e140cb261fb9d9a95b8d05b",
+      "origin": "authored",
+      "requestHash": "9fbd896182ce995c1aeefc855983a3388d34ce6c8bb4206fef06ebe80f2692d6"
+    },
+    {
+      "key": "3535fceb52bae0d262f38a9cbe84b2b55387deceb38576482a0051ad83e337ce",
+      "origin": "authored",
+      "requestHash": "bf872f3558f122ff0f95e69ad976594bf3d14ee0ee5d49890b03c8b719af4bb4"
+    },
+    {
+      "key": "8465f3e37d18c797c094093102db5cae28256f3ba3b2b2c4e84ebc82d3c1ea8c",
+      "origin": "authored",
+      "requestHash": "9df15818eedfd573d439bc7eef5ce5503c978dcccf9d8e9cb87cf13feafe8f10"
+    },
+    {
+      "key": "04feeab5c558080b4930459f826769e89a21c0dc6d0fa7975cd4713e2e17e3ab",
+      "origin": "authored",
+      "requestHash": "4c8df10f1394591cd9ef47dc8d3862ae2c07b1434e5b19f8a6213d43464e3f59"
+    },
+    {
+      "key": "dc924574633370897d7fddd8a167cf361c42e34082d2d7b05e78b2bd3c7d3804",
+      "origin": "authored",
+      "requestHash": "1fcfe8e74d83906de2f5be9c6478cb961c2bee20563dc4b3c8d3b871f0236d30"
+    },
+    {
+      "key": "9b16939d0a70c51f723606c87c1ae148baf31c279dd7846a4af4b92b7d4debf0",
+      "origin": "authored",
+      "requestHash": "ec5d6972e474fabc324c09d662ba6dacfd91c3774d0a5734d44dede695f81bb6"
+    },
+    {
+      "key": "a34f76702fca6de5da52525953f13d53107bd037d463ee7b67129324b75e7ce3",
+      "origin": "authored",
+      "requestHash": "f978d88b7888c922c498e9ce31f903ff423340babfbbdf026fca133f342c09b8"
+    },
+    {
+      "key": "0e7bcfe55ceac068e7545a003ec875d804350fac0c300feca2134603c3f4a94e",
+      "origin": "authored",
+      "requestHash": "ad89d948942bad48ab7d3c87c41ddd205ed4c8c8d3e9c6bcdf22770c27f0968e"
+    },
+    {
+      "key": "4274474d3a5b5e780650d5a34e27c51880b1e764f6394d87a65d3a0e7c31b0a2",
+      "origin": "authored",
+      "requestHash": "4003585d9b254da2bf2d42c2d4f09ea2fcb5dfd886bafc8dcb0b343865e0d37c"
+    },
+    {
+      "key": "9cf0d9c33d96c45e940f89d2b967e0bb8d1149e8149e7f74a16447a20d88bdb6",
+      "origin": "authored",
+      "requestHash": "3c1f4299742fe87cdb3cb753bbefde1a2bd8283f63bd48cdd15a369e3f552bd4"
+    },
+    {
+      "key": "1eac3fad6a231ea65601ee6a3ebca25892d8c04973a15ba193cfa0499ff58750",
+      "origin": "authored",
+      "requestHash": "2963c76c24416b98c92b848a884ae8642ffbb993db22f47453bb21e40131f316"
+    },
+    {
+      "key": "9e3fe1f9e341922d797e92c6c2d94545585dd5f4bd2620e6d089cbe68f03be5a",
+      "origin": "authored",
+      "requestHash": "391a724d963aca2c1a0904b790f1cdd6061c6506adfbbb5f396c05a856289a80"
+    },
+    {
+      "key": "c2307d41ba3a8f6e6362b6c95e45fc0fcd2fee5d906d6ac13892f7e9815bf3f1",
+      "origin": "authored",
+      "requestHash": "5a61ddf2d4f2af6f0cd6df3c9094421ff6e3b9a6e220e963b745b40f81a1180b"
+    },
+    {
+      "key": "a91dc1ab657dff1c7ee5b527ba5615edbfaa226c6f4b5857d70b21879403b9a2",
+      "origin": "authored",
+      "requestHash": "f58af71d6c340a4d4d61ee14f1b5ee1c9dd7377e6d4b00bf4a0e8997f3451dda"
+    },
+    {
+      "key": "d2e72d80ae63505260a7990c7576a13d32f2a5a22503ee93e14d0359817b5a98",
+      "origin": "authored",
+      "requestHash": "070a8fb2de9c24d0fb2122a813e1d0d699bc8d3096e5acb007783173ccbcc3fe"
+    },
+    {
+      "key": "5b4bb01591e1675902c05ac9370ff13005738d651ef8abca602e636365f1ad4f",
+      "origin": "authored",
+      "requestHash": "4a0786a66b87ed0b0dd34281a4ee90e60cdeef45f5fa05b0c80c8eb0ba4308e7"
+    },
+    {
+      "key": "d1d3d38a97f1f29e4c23d0c91d39a57e701dae032d19d567f3b59fd38bb63f59",
+      "origin": "authored",
+      "requestHash": "ff5b5bc5a58d6a8f095a55d0b25218d83f5f9bbf6d9ef9020ab6eb3764c35eb3"
+    },
+    {
+      "key": "0e3e2904bde497051c0bfdcb60bd47d68a1ea26c7b2820a6ed1a2c56c3327ee5",
+      "origin": "authored",
+      "requestHash": "f9e9c7f8cc516c620593110804f6ccd72bde68a991236f98ee7080a88084b61b"
+    },
+    {
+      "key": "bf488ec69da776079c25f1a4c1b371b3ead5bffd8f26629777df5fca5b7530b1",
+      "origin": "authored",
+      "requestHash": "f2a9a9f0e5aac9e06ebbf284be598f226358a34d8f2128e731bf9dfca24e3c92"
+    }
+  ]
+}

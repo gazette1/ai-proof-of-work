@@ -13,6 +13,12 @@ import type { PricingTable } from "../kernel/pricing.ts";
 import { createTemplateDemo } from "../demos/_template/demo.ts";
 import type { LabelSummary, TemplateAssets } from "../demos/_template/demo.ts";
 import type { IntakeDocumentV1 } from "../demos/_template/contracts.ts";
+import { createCreDemo } from "../demos/cre-loan-tieout/demo.ts";
+import type { CreAssets } from "../demos/cre-loan-tieout/demo.ts";
+import type { LoanFileV1, ServicingRecordV1 } from "../demos/cre-loan-tieout/contracts.ts";
+
+/** Registered demo folders. */
+export const DEMO_FOLDERS: readonly string[] = ["_template", "cre-loan-tieout"];
 
 export const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 
@@ -42,9 +48,33 @@ export function loadTemplateAssets(folder = "_template"): TemplateAssets {
   };
 }
 
+export function loadCreAssets(folder = "cre-loan-tieout"): CreAssets {
+  const dir = demoDir(folder);
+  return {
+    examples: readJsonl(join(dir, "data", "examples.jsonl")) as LoanFileV1[],
+    servicing: readJsonl(join(dir, "data", "servicing.jsonl")) as ServicingRecordV1[],
+    labels: readJsonl(join(dir, "evaluation", "labels.jsonl")) as LabelSummary[],
+    fixtures: readJsonl(join(dir, "fixtures", "responses.jsonl")) as ReplayFixture[],
+  };
+}
+
 export async function loadDemo(folder = "_template"): Promise<DemoDefinition> {
-  if (folder !== "_template") throw new Error(`Unknown demo folder: ${folder}`);
-  return createTemplateDemo(loadTemplateAssets(folder));
+  if (folder === "_template") return createTemplateDemo(loadTemplateAssets(folder));
+  if (folder === "cre-loan-tieout") return createCreDemo(loadCreAssets(folder));
+  throw new Error(`Unknown demo folder: ${folder}`);
+}
+
+/** The demo folder that generated/selected-demo.ts was built for, or null. */
+export function selectedDemoFolder(): string | null {
+  const path = join(ROOT, "generated", "selected-demo.ts");
+  if (!existsSync(path)) return null;
+  return /export const DEMO_FOLDER = "([^"]+)";/.exec(readFileSync(path, "utf8"))?.[1] ?? null;
+}
+
+/** Command-line value for a flag; the last occurrence wins so `npm run x -- --demo y` overrides a default. */
+export function argValue(name: string, fallback: string): string {
+  const i = process.argv.lastIndexOf(name);
+  return (i >= 0 ? process.argv[i + 1] : undefined) ?? fallback;
 }
 
 export function loadPolicyFile(): PolicyConfig {
