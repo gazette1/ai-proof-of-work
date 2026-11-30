@@ -46,7 +46,7 @@ Any change to `kernel/`, `config/policy.json`, `config/pricing.json`, or a demo'
 3. Set the generator seed and case counts in `data/generator.json`; include adversarial cases.
 4. Generate data, then write or record fixtures. Label cases from the case definition, not from the code under test.
 5. Fill `README.md` sections, `roi.json` (unknown values stay `null`), `adoption.md`, `threat-model.md`, and `video-script.md`.
-6. Register the demo in `node/demo-loader.ts` and `scripts/build.ts`.
+6. Register the demo in `node/demo-loader.ts` and `scripts/build.ts`. A demo may ship its own page in `demos/<slug>/ui/` (`index.html`, `app.ts`, optional `demo.css`); the build uses it instead of the kernel page. `demos/cre-loan-tieout` is the worked example.
 7. Run tests, evaluation, gate, and `check-generated`. Commit the report.
 8. Two reviewers complete `review.json` against `docs/reviewer-gates.md` before distribution.
 

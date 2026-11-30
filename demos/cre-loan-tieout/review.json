@@ -1,8 +1,41 @@
 {
   "schemaVersion": 1,
   "revision": null,
-  "status": "NOT_REVIEWED",
-  "reviewers": [],
-  "decisions": [],
-  "note": "Two different people review the exact deployed revision against docs/reviewer-gates.md. Any FAIL blocks distribution."
+  "status": "NOT_DISTRIBUTABLE",
+  "reviewers": [
+    {
+      "role": "build agent self-assessment",
+      "independent": false,
+      "date": "2026-11-30",
+      "note": "This is the builder checking its own work against docs/reviewer-gates.md. It is not the two-person distribution gate. Two different people must review the exact deployed revision before distribution."
+    }
+  ],
+  "cto": [
+    { "item": 1, "check": "Clean checkout builds and all required tests pass", "result": "PASS", "reason": "A fresh local clone ran node --test tests/ (152 tests: 148 pass, 0 fail, 4 skipped that need a real browser, Wrangler, or a deployment), typecheck, check-generated, both gates, and the build. No CI run exists because nothing was pushed.", "evidence": "tests/, npm run check-generated, npm run gate" },
+    { "item": 2, "check": "Contracts reject malformed and adversarial inputs", "result": "PASS", "reason": "Loan file, extraction, and decision contracts reject unknown keys, missing synthetic, wrong order, wrong severity, and malformed values; the malformed extraction stops the run.", "evidence": "tests/demos/cre-loan-tieout.test.ts (CRE contracts, malformed extraction); kernel tests 1, 2, 26" },
+    { "item": 3, "check": "Persistent state, leases, idempotency, crash recovery, and dead letters work", "result": "PASS", "reason": "Duplicate key returns the same run; changed body is refused; declared outage dead-letters resumably and resumes without repeating extraction; a crash at the tie-out checkpoint recovers after lease expiry; all on memory and node:sqlite D1.", "evidence": "CRE runner tests on both stores" },
+    { "item": 4, "check": "Retry and fallback behavior is bounded and visible", "result": "PASS", "reason": "The tie-out step retries three times with persisted backoff and shows each attempt in the trace. Provider fallback is a kernel feature tested with fake fetch only; REPLAY has no fallback by design.", "evidence": "CRE outage test; kernel tests 11 and 12; trace table" },
+    { "item": 5, "check": "Concurrent budget tests demonstrate fail-closed enforcement", "result": "PASS", "reason": "Kernel tests 14 to 18 pass. This demo never reserves budget because LIVE is disabled and pricing is empty.", "evidence": "tests/kernel/budget.test.ts" },
+    { "item": 6, "check": "Browser cannot access secrets or elevate roles", "result": "PASS", "reason": "No provider keys exist. Roles come only from passcode login; visitor decision returns 403; unrelated sessions get 404.", "evidence": "CRE HTTP test; kernel tests 22 and 28" },
+    { "item": 7, "check": "Approval is enforced at the simulated write boundary", "result": "PASS", "reason": "Nothing is written before approval; rejection writes nothing; a further advance writes nothing more.", "evidence": "CRE runner approval test; kernel tests 23 to 25" },
+    { "item": 8, "check": "Traces disclose unknown metrics rather than inventing them", "result": "PASS", "reason": "REPLAY provider traces show $0.00 with the reason; unknown latency or usage is shown as unknown.", "evidence": "kernel test 27; page trace table" },
+    { "item": 9, "check": "Evaluation reports match deployed versions", "result": "FAIL", "reason": "Not deployed. The committed report matches the committed artifacts (gate passes), but there is no deployed revision to compare.", "evidence": "deployment.json" },
+    { "item": 10, "check": "Deployment, rollback, cleanup, and ownership are documented", "result": "PASS", "reason": "docs/deployment.md, deployment.json, and wrangler.jsonc.example name every resource and command; owners are roles in adoption.md. Nothing has been executed.", "evidence": "docs/deployment.md; demos/cre-loan-tieout/deployment.json" },
+    { "item": 11, "check": "Accessibility checks and manual keyboard review pass", "result": "FAIL", "reason": "Static UI tests pass and the browser harness at 375px passed 6 of 7 checks (no horizontal overflow, 16px base, 1.5 line height, 44px controls, text contrast, labels). The focus-ring check could not be evaluated because the browser pane did not hold window focus (document.hasFocus() was false). No manual keyboard or screen-reader review has been done, and the 1280px run was not saved.", "evidence": "tests/demos/cre-loan-tieout-ui.test.ts; ui/a11y-check.ts" },
+    { "item": 12, "check": "No external consequential-action capability is present", "result": "PASS", "reason": "The only tool is the read-only servicing lookup; the only write is the kernel's simulated record; REPLAY has no transport.", "evidence": "demos/cre-loan-tieout/workflow.ts; kernel/tools.ts; kernel/approvals.ts" }
+  ],
+  "executive": [
+    { "item": 1, "check": "The problem is narrow and understandable", "result": "PASS", "reason": "One control: tie out a CRE package and recompute covenants under the agreement before committee or surveillance." },
+    { "item": 2, "check": "Employer facts have sources; hypotheses are labeled", "result": "FAIL", "reason": "No employer facts are claimed and hypotheses are labeled, but the three public sources in README section 3 were listed without being re-opened in this offline build. A reviewer must open them and fill the access dates." },
+    { "item": 3, "check": "Current and proposed comparison shows a meaningful operational change", "result": "PASS", "reason": "README section 5 shows each step, owner, where errors enter, and what is checked; the tie-out moves from optional spot checks to a recorded control." },
+    { "item": 4, "check": "Demonstration proves the claimed capability end to end", "result": "PASS", "reason": "Locally, each of the 13 featured files runs from intake to proposal, approval, and simulated record (or to its labeled stop), with traces." },
+    { "item": 5, "check": "Evaluation limits and failure examples are disclosed", "result": "PASS", "reason": "README sections 8 and 16 state that authored fixtures prove rules, not extraction quality; failure cases are part of the labeled set." },
+    { "item": 6, "check": "ROI inputs are sourced, measured, explicitly assumed, or left unknown", "result": "PASS", "reason": "Every input is an explicit placeholder assumption with its basis." },
+    { "item": 7, "check": "Capacity value is not presented as savings", "result": "PASS", "reason": "roi.json and README call the output a capacity value proxy and keep a negative scenario." },
+    { "item": 8, "check": "Approval burden and adoption requirements are included", "result": "PASS", "reason": "adoption.md measures minutes per approval and rejection reasons from week 6; owners are roles." },
+    { "item": 9, "check": "Pilot success and retirement criteria are explicit", "result": "PASS", "reason": "adoption.md lists proposed exit conditions per week and a retirement rule; the sponsor confirms thresholds in week 1." },
+    { "item": 10, "check": "Public deployment and two-minute video work", "result": "FAIL", "reason": "Not deployed; the video script exists but no recording." },
+    { "item": 11, "check": "No fabricated results, production claims, endorsements, or testimonials appear", "result": "PASS", "reason": "All data is synthetic and labeled; extraction outputs are labeled authored fixtures; no customers, savings, or real-data results are claimed." }
+  ],
+  "note": "Any FAIL blocks distribution. Open items: deploy and record the smoke test, record the video, independent two-person review, manual keyboard and screen-reader review with saved harness results at 375px and 1280px, and source verification with access dates."
 }

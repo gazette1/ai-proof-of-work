@@ -5,7 +5,7 @@ This repository holds one small workflow kernel and a template for per-employer 
 ## Status and evidence disclaimer
 
 - Build steps 1 to 7 of `docs/KERNEL-SPEC.md` are implemented: contracts, the REPLAY vertical slice, D1 persistence, approval, the LIVE path, quality gates, and the kernel freeze check.
-- No employer demonstration exists yet. The only workflow is the generic template in `demos/_template`.
+- One demonstration is built on the kernel: `demos/cre-loan-tieout`, a CRE loan-file tie-out and surveillance check, REPLAY only, with authored fixtures. The generic template in `demos/_template` remains.
 - Nothing is deployed. No model API has been called by this repository. LIVE adapters were tested only against local fake fetch functions.
 - All data is synthetic, produced by a seeded generator, and every record carries `synthetic: true`.
 - The REPLAY fixtures are authored by the generator, not recorded from a model. The evaluation therefore measures reproducible kernel and rule behavior, not model quality.
@@ -14,6 +14,7 @@ This repository holds one small workflow kernel and a template for per-employer 
 
 | Demo | Folder | Status |
 |---|---|---|
+| CRE loan-file tie-out and surveillance check | `demos/cre-loan-tieout` | Built and tested locally. REPLAY only, authored fixtures, LIVE disabled. Not deployed. |
 | Generic document intake (template) | `demos/_template` | Template only. Not an employer demonstration. Not deployed. |
 
 ## What the kernel provides
@@ -36,12 +37,14 @@ Requirements: Node 24 or later. No package installation is needed to run tests. 
 ```text
 npm test                      # node --test over tests/**/*.test.ts (also: node --test tests/)
 npm run typecheck             # strict tsc, no emit
-npm run generate-data         # seeded synthetic examples, labels, and authored fixtures
-npm run evaluate              # offline REPLAY evaluation; writes demos/_template/evaluation/reports/latest.json
-npm run gate                  # release gate; exits 1 on any failed check
-npm run build                 # generated/selected-demo.ts, generated/ui/*.js, and dist/
-npm run check-generated       # fails if committed generated files or the report are stale
-npm run serve                 # local server on 127.0.0.1:8788 over node:sqlite (not run during this build)
+npm run generate-data         # seeded synthetic data for every demo
+npm run evaluate              # offline REPLAY evaluation of the CRE demo (evaluate:template for the template)
+npm run gate                  # release gate for the CRE demo and the template; exits 1 on any failed check
+npm run build                 # generated/selected-demo.ts, generated/ui/*.js, and dist/ for the CRE demo
+npm run check-generated       # fails if committed generated files or reports are stale
+npm run serve                 # local server on 127.0.0.1:8788 over node:sqlite for the built demo
+
+# any script takes a different demo with: npm run <script> -- --demo _template
 ```
 
 ## Repository layout
@@ -62,7 +65,7 @@ docs/          specification, architecture, deployment, reviewer gates
 
 ## Test results
 
-The last full run of `node --test tests/` in this build reported 117 tests: 113 passed, 0 failed, 4 skipped. The skipped tests need a real browser, local Wrangler D1, or a deployment. `docs/architecture.md` lists each acceptance test and its status.
+The last full run of `node --test tests/` reported 152 tests: 148 passed, 0 failed, 4 skipped (117 kernel and template tests plus 35 CRE demo tests: 29 workflow, rules, HTTP, evaluation, and ROI tests and 6 static UI tests). The skipped tests need a real browser, local Wrangler D1, or a deployment. `docs/architecture.md` lists each acceptance test and its status.
 
 ## Limits and non-claims
 

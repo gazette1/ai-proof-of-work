@@ -118,3 +118,25 @@ Additional decisions:
 | 39 | Deployment smoke | Skipped; build step 9 is out of scope | tests/integration/platform.test.ts |
 
 Tests 1 to 33 and 38 run on both the memory store and the node:sqlite D1 adapter where storage is involved. Static UI checks do not prove computed contrast, keyboard usability, or mobile layout; manual keyboard and screen-reader review remain reviewer requirements.
+
+## First demonstration: CRE loan-file tie-out (after the kernel freeze)
+
+`demos/cre-loan-tieout` was built without changing any file in `kernel/`. Everything it needed was met through contracts, steps, one read-only tool, and configuration. Changes outside the demo folder:
+
+| File | Change | Reason |
+|---|---|---|
+| `node/demo-loader.ts` | Registers the demo; adds `selectedDemoFolder()` and `argValue()` (last flag wins) | The contributing checklist requires registration; `npm run x -- --demo y` must override a script's default |
+| `node/artifacts.ts` | The workflow hash also covers other top-level demo modules (`documents.ts`, `rules.ts`, `cases.ts`, `roi.ts`); the data hash covers `data/servicing.jsonl` when present | Rule and parser changes must invalidate the evaluation report. Template hashes are unchanged |
+| `scripts/build.ts` | Renders the selected-demo module for this demo; bundles `demos/<folder>/ui/app.ts` and copies `demo.css` when a demo ships its own page | The demo's page needs tables, source links, and the approval panel the generic page does not have |
+| `scripts/generate-data.ts`, `evaluate.ts`, `gate.ts`, `check-generated.ts`, `update-snapshots.ts`, `node/serve.ts` | Accept this demo; `check-generated` checks `generated/` only for the selected demo; `evaluate` regenerates a marked README table | One `generated/` directory serves one deployment |
+| `scripts/report-format.ts` | Adds the README evaluation block renderer | The README table is harness output, not hand-typed |
+| `config/policy.json` | `maxActiveRuns` 3 to 16; `advanceRead` 60 to 120 per minute | A visitor's runs wait for approval and stay active, so 3 blocked the fourth file; each file takes about 17 reads and advances |
+| `tests/integration/http.test.ts` | The active-run limit test pins its own limit of 3 | It previously relied on the old default |
+| `package.json` | Scripts default to the CRE demo and gate both demos | CI runs `npm run gate` and `npm run check-generated` |
+
+Kernel behaviors the demo relies on, stated so a reviewer can check them:
+
+- The interruption scenario uses a retryable tool error. After three step attempts the run dead-letters with `STEP_FAILED`, which is resumable. Resume does not reset the step's attempt count, so a failure after resume dead-letters at once; the demo's outage window (6 seconds after intake) is shorter than the time a visitor takes to press Resume.
+- Step latency in traces is measured from the step's first start, so later attempts show cumulative time.
+- Proposal evidence offsets are capped at 12,000 characters by the kernel. The demo's loan files reach about 14,300 characters, so proposal evidence includes only spans inside the cap (figure sources and most exception rows); every citation still appears in the payload and the page by locator.
+- The evaluation harness checks proposal evidence against `input.text`, so the loan file carries its documents as one text layer with a locator on every line.

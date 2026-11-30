@@ -1,6 +1,6 @@
 # Deployment, rollback, and cleanup
 
-Nothing in this repository has been deployed. These are the steps an owner follows for build step 9. Each step that touches Cloudflare requires an authenticated Wrangler session and is the owner's decision.
+Nothing in this repository has been deployed. These are the steps an owner follows for build step 9. Each step that touches Cloudflare requires an authenticated Wrangler session and is the owner's decision. The commands below use the template's names; the CRE demonstration's exact names and commands are in the last section.
 
 ## Decisions the owner makes before deploying
 
@@ -50,3 +50,26 @@ wrangler d1 execute ai-proof-of-work-template --remote --file cleanup.sql
 ```
 
 To retire a demonstration, export the D1 database for audit, delete the Pages project, delete the D1 database, and revoke provider keys used only by it.
+
+## CRE loan-file tie-out deployment (REPLAY only)
+
+No provider keys, no pricing, and LIVE stays disabled. From a clean checkout of the reviewed commit:
+
+```text
+copy demos/cre-loan-tieout/wrangler.jsonc.example to wrangler.jsonc at the repository root
+wrangler d1 create ai-proof-of-work-cre-loan-tieout
+# put the printed database_id into wrangler.jsonc
+wrangler d1 migrations apply ai-proof-of-work-cre-loan-tieout --remote
+wrangler pages project create ai-proof-of-work-cre-loan-tieout --production-branch main
+wrangler pages secret put APPROVER_PASSCODE --project-name ai-proof-of-work-cre-loan-tieout
+wrangler pages secret put OPERATOR_PASSCODE --project-name ai-proof-of-work-cre-loan-tieout
+wrangler pages secret put IP_HASH_KEY --project-name ai-proof-of-work-cre-loan-tieout
+npm test
+npm run gate
+npm run build
+wrangler pages deploy dist --project-name ai-proof-of-work-cre-loan-tieout
+```
+
+Variables (in `wrangler.jsonc`): `DEMO_ID=cre-loan-tieout`, `BASE_PATH=` (empty), `LIVE_ENABLED=false`. Binding: D1 as `DB`. Build output directory: `dist`. Passcodes must be at least 16 characters and differ from each other; `IP_HASH_KEY` is random, at least 16 characters. Visitors need no passcode; only the approval uses `APPROVER_PASSCODE`.
+
+Smoke test: the page shows the REPLAY bar and the authored-fixture label; `/api/demo` reports `liveAvailable: false` and 13 examples; the clean file reaches "waiting approval" with a trace; the approver approves and the simulated credit file record appears. Record the URL, revision, and result in `demos/cre-loan-tieout/deployment.json`.
