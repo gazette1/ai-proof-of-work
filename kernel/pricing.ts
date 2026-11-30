@@ -72,6 +72,10 @@ export const PricingTableContract: Contract<PricingTable> = defineContract<Prici
 /** Returns the price entry or throws; every failure means zero provider calls. */
 export function resolvePrice(table: PricingTable | null, model: string, now: number): PriceEntry {
   if (!table) throw new KernelError("PRICING_MISSING", "No pricing table is loaded. LIVE requests are disabled.", 503);
+  const raw = typeof table.models === "object" && table.models !== null ? (table.models as Record<string, { billingMode?: unknown }>)[model] : undefined;
+  if (raw && raw.billingMode !== "standard-text") {
+    throw new KernelError("BILLING_MODE_UNSUPPORTED", "The model's billing mode is not supported.", 503);
+  }
   const check = PricingTableContract.validate(table);
   if (!check.ok) throw new KernelError("PRICING_INVALID", "The pricing table is invalid. LIVE requests are disabled.", 503);
   const entry = Object.prototype.hasOwnProperty.call(table.models, model) ? table.models[model] : undefined;
