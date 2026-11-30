@@ -303,6 +303,12 @@ export class App {
     if (!session) {
       await this.rate("sessionCreate", `ip:${ctx.clientKey}`);
       const issued = await this.sessions.issue("visitor");
+      // Opportunistic, bounded cleanup of expired rows; failures never block the request.
+      try {
+        await this.deps.store.cleanupExpired(this.deps.clock.now(), 25);
+      } catch {
+        // Cleanup also runs through the documented operator command.
+      }
       session = { record: issued.record, actor: issued.actor, csrfToken: issued.csrfToken };
       headers["set-cookie"] = sessionCookie(issued.token, this.deps.env.basePath, Math.floor(this.deps.policy.sessionTtlMs / 1000));
     }

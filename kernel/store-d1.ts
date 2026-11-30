@@ -13,6 +13,7 @@ import type {
   AttemptSettlement,
   CapRecord,
   CheckpointCommit,
+  CleanupResult,
   CreateRunResult,
   DeadLetterCommit,
   DecisionCommit,
@@ -253,6 +254,23 @@ function storageError(error: unknown): never {
   if (error instanceof KernelError) throw error;
   throw new KernelError("STORAGE_UNAVAILABLE", "State storage is unavailable.", 503, true);
 }
+
+const VICTIM_RUNS = "SELECT id FROM runs WHERE expires_at <= ? ORDER BY expires_at, id LIMIT ?";
+
+/** Cleanup statements; each binds (now, limit). Order respects foreign keys. */
+export const CLEANUP_SQL: readonly string[] = [
+  `DELETE FROM simulated_records WHERE run_id IN (${VICTIM_RUNS})`,
+  `DELETE FROM approvals WHERE run_id IN (${VICTIM_RUNS})`,
+  `DELETE FROM traces WHERE run_id IN (${VICTIM_RUNS})`,
+  `DELETE FROM steps WHERE run_id IN (${VICTIM_RUNS})`,
+  `DELETE FROM provider_attempts WHERE run_id IN (${VICTIM_RUNS})`,
+  `DELETE FROM runs WHERE id IN (${VICTIM_RUNS})`,
+  "DELETE FROM rate_buckets WHERE rowid IN (SELECT rowid FROM rate_buckets WHERE expires_at <= ? LIMIT ?)",
+  `DELETE FROM sessions WHERE id IN (SELECT id FROM sessions WHERE expires_at <= ?
+     AND NOT EXISTS (SELECT 1 FROM runs WHERE runs.owner_session_id = sessions.id)
+     AND NOT EXISTS (SELECT 1 FROM approvals WHERE approvals.decided_by = sessions.id)
+     ORDER BY id LIMIT ?)`,
+];
 
 export class D1StateStore implements StateStore {
   private readonly db: D1Database;
@@ -943,5 +961,14 @@ export class D1StateStore implements StateStore {
 
   async revokeSession(id: string, now: number): Promise<void> {
     await this.batch([this.stmt("UPDATE sessions SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL", now, id)]);
+  }
+
+  async cleanupExpired(now: number, limit: number): Promise<CleanupResult> {
+    const results = await this.batch(CLEANUP_SQL.map((sql) => this.stmt(sql, now, limit)));
+    return {
+      runs: results[5]?.meta.changes ?? 0,
+      rateBuckets: results[6]?.meta.changes ?? 0,
+      sessions: results[7]?.meta.changes ?? 0,
+    };
   }
 }

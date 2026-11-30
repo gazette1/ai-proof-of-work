@@ -146,3 +146,28 @@ test("7 (freeze). kernel code contains no demo-specific branches or identifiers"
     assert.ok(!forbidden.test(text), `kernel/${name} references demo-specific code`);
   }
 });
+
+for (const kind of ["memory", "d1"] as const) {
+  test(`cleanup. [${kind}] expired runs, rate buckets, and unreferenced sessions are removed in bounded batches`, async () => {
+    const rig = await makeRig({ store: kind });
+    const visitor = await makeActor(rig.store, rig.clock, "visitor");
+    const lonely = await makeActor(rig.store, rig.clock, "visitor");
+    const runs = [];
+    for (const tag of ["normal", "mismatch", "invalid-evidence"]) runs.push(await createReplayRun(rig, visitor, firstExample(rig.demo, tag)));
+    await drive(rig, visitor, runs[2]?.id ?? "");
+    await rig.store.consumeRateLimit("k", 0, 10, rig.clock.now() + 1000);
+    assert.deepEqual(await rig.store.cleanupExpired(rig.clock.now(), 10), { runs: 0, sessions: 0, rateBuckets: 0 });
+    rig.clock.advance(rig.policy.runTtlMs + 1);
+    const first = await rig.store.cleanupExpired(rig.clock.now(), 2);
+    assert.equal(first.runs, 2, "bounded by the limit");
+    const second = await rig.store.cleanupExpired(rig.clock.now(), 2);
+    assert.equal(second.runs, 1);
+    assert.equal(first.rateBuckets + second.rateBuckets, 1);
+    assert.ok(first.sessions + second.sessions >= 1, "the unreferenced expired session is removed");
+    for (const r of runs) {
+      assert.equal(await rig.store.getRun(r.id), null);
+      assert.equal((await rig.store.getTraces(r.id)).length, 0);
+    }
+    void lonely;
+  });
+}

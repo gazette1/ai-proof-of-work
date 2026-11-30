@@ -330,6 +330,12 @@ export interface ReservationRow {
 
 export type ReservationOutcome = "ADMITTED" | "REQUEST_CAP" | "DOLLAR_CAP" | "INCIDENT" | "FENCED";
 
+export interface CleanupResult {
+  runs: number;
+  sessions: number;
+  rateBuckets: number;
+}
+
 export interface RateResult {
   allowed: boolean;
   count: number;
@@ -376,4 +382,7 @@ export interface StateStore {
   createSession(session: SessionRecord): Promise<void>;
   getSessionByTokenHash(tokenHash: string): Promise<SessionRecord | null>;
   revokeSession(id: string, now: number): Promise<void>;
+
+  /** Bounded deletion of expired runs (with their rows), rate buckets, and unreferenced sessions. */
+  cleanupExpired(now: number, limit: number): Promise<CleanupResult>;
 }

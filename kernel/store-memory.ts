@@ -11,6 +11,7 @@ import type {
   AttemptSettlement,
   CapRecord,
   CheckpointCommit,
+  CleanupResult,
   Clock,
   CreateRunResult,
   DeadLetterCommit,
@@ -574,5 +575,41 @@ export class MemoryStateStore implements StateStore {
     await this.enter();
     const s = this.sessions.get(id);
     if (s && s.revokedAt === null) s.revokedAt = now;
+  }
+
+  async cleanupExpired(now: number, limit: number): Promise<CleanupResult> {
+    await this.enter();
+    const expired = [...this.runs.values()]
+      .filter((r) => r.expiresAt <= now)
+      .sort((a, b) => a.expiresAt - b.expiresAt || (a.id < b.id ? -1 : 1))
+      .slice(0, limit)
+      .map((r) => r.id);
+    const gone = new Set(expired);
+    for (const id of expired) {
+      this.runs.delete(id);
+      this.simulated.delete(id);
+    }
+    for (const [k, s] of this.steps) if (gone.has(s.runId)) this.steps.delete(k);
+    for (let i = this.traces.length - 1; i >= 0; i -= 1) if (gone.has((this.traces[i] as TraceEvent).runId)) this.traces.splice(i, 1);
+    for (const [k, a] of this.approvals) if (gone.has(a.runId)) this.approvals.delete(k);
+    for (const [k, a] of this.attempts) if (gone.has(a.runId)) this.attempts.delete(k);
+    let rateBuckets = 0;
+    for (const [k, b] of this.rate) {
+      if (rateBuckets >= limit) break;
+      if (b.expiresAt <= now) {
+        this.rate.delete(k);
+        rateBuckets += 1;
+      }
+    }
+    let sessions = 0;
+    for (const [id, s] of [...this.sessions].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+      if (sessions >= limit) break;
+      if (s.expiresAt > now) continue;
+      const referenced = [...this.runs.values()].some((r) => r.ownerSessionId === id) || [...this.approvals.values()].some((a) => a.decidedBy === id);
+      if (referenced) continue;
+      this.sessions.delete(id);
+      sessions += 1;
+    }
+    return { runs: expired.length, sessions, rateBuckets };
   }
 }
