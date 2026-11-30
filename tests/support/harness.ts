@@ -353,3 +353,12 @@ export function firstExample(_demo: DemoDefinition, tag: string, split: "release
   }
   throw new Error(`unknown tag ${tag}`);
 }
+
+/** Poll a condition using macrotask waits (Web Crypto resolves outside microtasks). */
+export async function waitFor(condition: () => boolean, timeoutMs = 3000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  while (!condition()) {
+    if (Date.now() > deadline) throw new Error("waitFor timed out");
+    await new Promise((resolve) => setTimeout(resolve, 1));
+  }
+}
