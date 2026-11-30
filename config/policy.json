@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "leaseMs": 45000,
+  "providerTimeoutMs": 20000,
+  "retry": {
+    "primaryMaxAttempts": 3,
+    "fallbackMaxAttempts": 2,
+    "delaysMs": [1000, 2000, 4000, 8000],
+    "maxDelayMs": 8000,
+    "maxRetryAfterMs": 60000,
+    "stepMaxAttempts": 3
+  },
+  "sessionTtlMs": 14400000,
+  "runTtlMs": 604800000,
+  "maxActiveRuns": 3,
+  "maxOutputTokens": 1024,
+  "rateLimits": {
+    "login": { "limit": 5, "windowMs": 900000 },
+    "sessionCreate": { "limit": 30, "windowMs": 3600000 },
+    "createRun": { "limit": 10, "windowMs": 60000 },
+    "advanceRead": { "limit": 60, "windowMs": 60000 },
+    "replayCreatesPerDay": { "limit": 1000, "windowMs": 86400000 }
+  },
+  "live": {
+    "enabled": false,
+    "scope": "live",
+    "requestLimitPerDay": 100,
+    "dollarLimitMicrosPerDay": 5000000
+  }
+}

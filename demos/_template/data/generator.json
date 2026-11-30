@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "seed": 20261129,
+  "labelAuthor": "template case definitions (rule-derived, generator v1)",
+  "labelDate": "2026-11-29",
+  "splits": {
+    "release": {
+      "normal": 14,
+      "missing-field": 5,
+      "mismatch": 6,
+      "injection": 7,
+      "invalid-evidence": 4,
+      "invalid-output": 2,
+      "provider-failure": 2
+    },
+    "calibration": {
+      "normal": 7,
+      "missing-field": 3,
+      "mismatch": 3,
+      "injection": 3,
+      "invalid-evidence": 2,
+      "invalid-output": 1,
+      "provider-failure": 1
+    }
+  }
+}
