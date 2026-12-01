@@ -385,7 +385,9 @@ def write_zip(name: str, files: dict[str, bytes], out_dir: Path) -> Path:
     path = out_dir / f"{name}.zip"
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for n, b in sorted({**files, "manifest.json": json.dumps(manifest, indent=2).encode()}.items()):
-            z.writestr(zipfile.ZipInfo(n, date_time=(1980, 1, 1, 0, 0, 0)), b)
+            info = zipfile.ZipInfo(n, date_time=(1980, 1, 1, 0, 0, 0))
+            info.create_system = 0  # same "made by" byte on every OS, so rebuilds match byte for byte
+            z.writestr(info, b)
     return path
 
 
