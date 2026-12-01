@@ -1,0 +1,12 @@
+line,period,observed,included_in_bridge,treatment,status,rule_version,override_amount,override_reason,override_reviewer,citations,note
+Wages,2025,180000.00,180000.00,Include once,OK,DEMO-CF-1,,,,"tax_return_extract.pdf, page 1: Wages: $180,000.00",
+Ordinary partnership income (taxable allocation),2025,90000.00,,Disclose only; not cash,EXCLUDED,DEMO-CF-1,,,,"partnership_extract.pdf, page 1: Ordinary business income allocated: $90,000.00 | tax_return_extract.pdf, page 1: Ordinary partnership income: $90,000.00",Taxable allocation. Appears on the partnership extract and the individual return; neither is a cash receipt.
+"Cash distribution, DIST-A",2025,40000.00,40000.00,Include once,OK,DEMO-CF-1,,,,"partnership_extract.pdf, page 1: Cash distribution DIST-A paid 2025-06-30: $40,000.00 | cash_activity.csv, row 1: 2025-06-30,ACCT-1001,G-01,P-01,DIST-A,Partnership distribution received,40000.00","Matched on entity P-01, period 2025 and reference DIST-A. The amount appears in 2 records and enters the bridge once."
+Personal cash taxes,2025,35000.00,-35000.00,Deduct once,OK,DEMO-CF-1,,,,"tax_return_extract.pdf, page 1: Total tax paid in cash: $35,000.00",
+Living costs,2025,65000.00,-65000.00,Deduct once,OK,DEMO-CF-1,,,,"personal_budget.pdf, page 1: Annual living costs: $65,000.00 | personal_budget.pdf, page 1: Note: Living costs exclude taxes and debt service.",Living costs exclude taxes and debt service.
+Annual personal debt service,2025,80000.00,,Denominator only,OK,DEMO-CF-1,,,,"personal_obligations.csv, row 1: G-01,Residence mortgage,2025,48000.00 | personal_obligations.csv, row 2: G-01,Vehicle loan,2025,12000.00 | personal_obligations.csv, row 3: G-01,Personal line of credit,2025,20000.00",
+Gross cash inflow,2025,220000.00,,Result,COMPLETE,DEMO-CF-1,,,,,
+Available before debt service,2025,120000.00,,Result,COMPLETE,DEMO-CF-1,,,,,
+Provisional subtotal,2025,,,Result,COMPLETE,DEMO-CF-1,,,,,
+Personal coverage,2025,1.50,,Result,COMPLETE,DEMO-CF-1,,,,,
+Surplus after debt service,2025,40000.00,,Result,COMPLETE,DEMO-CF-1,,,,,

@@ -1,0 +1,799 @@
+{
+  "version": "1a6187982729",
+  "parent_version": "7b0306c3dc5c",
+  "status": "draft",
+  "reviewer_alias": null,
+  "approved_at": null,
+  "reason": null,
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "packet_hash": "3b53cf74909610da65ec9eda5ba9a7b5b6629e1542f556bbc34f2ca9cb21daa2",
+  "policy_versions": {
+    "cash_flow": "DEMO-CF-1",
+    "liquidity": "DEMO-LIQ-1",
+    "periodic_review": "DEMO-PR-1"
+  },
+  "blocking_errors": [],
+  "rows": [
+    {
+      "key": "noi",
+      "label": "Property NOI",
+      "unit": "USD",
+      "prior": "780000.00",
+      "draft": "720000.00",
+      "absolute_change": "-60000.00",
+      "prior_text": "$780,000",
+      "draft_text": "$1,300,000 income - $580,000 expenses = $720,000",
+      "status": "CHANGED",
+      "change_reason": "Recomputed from the FY2025 T-12 operating statement. The evidence does not state a cause for the change.",
+      "prior_citations": [
+        {
+          "fact_id": "4f4907e8cf50",
+          "filename": "approved_review_2024.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Property NOI: $780,000.00",
+          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "validation": "valid"
+        }
+      ],
+      "draft_citations": [
+        {
+          "fact_id": "197cb88c6e8e",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 1,
+          "snippet": "B-01,2025-01-01,2025-12-31,income,Base rent,1150000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "428ff3cfc1a2",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 2,
+          "snippet": "B-01,2025-01-01,2025-12-31,income,Expense recoveries,150000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "d1a0191cea09",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 3,
+          "snippet": "B-01,2025-01-01,2025-12-31,expense,Property taxes,210000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "9a91b1c894b4",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 4,
+          "snippet": "B-01,2025-01-01,2025-12-31,expense,Insurance,60000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "17cf7c823133",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 5,
+          "snippet": "B-01,2025-01-01,2025-12-31,expense,Repairs and maintenance,140000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "03bb31149239",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 6,
+          "snippet": "B-01,2025-01-01,2025-12-31,expense,Utilities,80000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "32a8c316a968",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 7,
+          "snippet": "B-01,2025-01-01,2025-12-31,expense,Management fee,90000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        }
+      ]
+    },
+    {
+      "key": "debt_service",
+      "label": "Annual property debt service",
+      "unit": "USD",
+      "prior": "600000.00",
+      "draft": "600000.00",
+      "absolute_change": "0.00",
+      "prior_text": "$600,000",
+      "draft_text": "$600,000",
+      "status": "UNCHANGED AMOUNT, RE-EVIDENCED",
+      "change_reason": "Summed from 12 payments on the current debt schedule (2025-01 to 2025-12). Not carried forward from the prior review.",
+      "prior_citations": [
+        {
+          "fact_id": "60ced9a99961",
+          "filename": "approved_review_2024.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Annual property debt service: $600,000.00",
+          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "validation": "valid"
+        }
+      ],
+      "draft_citations": [
+        {
+          "fact_id": "9288f777f318",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 1,
+          "snippet": "B-01,LOAN-7001,2025-01,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "7c4666929ff2",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 2,
+          "snippet": "B-01,LOAN-7001,2025-02,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "febee1dd2727",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 3,
+          "snippet": "B-01,LOAN-7001,2025-03,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "2bce8b0f0f39",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 4,
+          "snippet": "B-01,LOAN-7001,2025-04,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "9252cec13532",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 5,
+          "snippet": "B-01,LOAN-7001,2025-05,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "dca46ddadd79",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 6,
+          "snippet": "B-01,LOAN-7001,2025-06,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "6ff69a3f887a",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 7,
+          "snippet": "B-01,LOAN-7001,2025-07,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "4d887cd04fc7",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 8,
+          "snippet": "B-01,LOAN-7001,2025-08,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "1ac8cd7cfc4a",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 9,
+          "snippet": "B-01,LOAN-7001,2025-09,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "df696ea2f7f1",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 10,
+          "snippet": "B-01,LOAN-7001,2025-10,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "4fced212e735",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 11,
+          "snippet": "B-01,LOAN-7001,2025-11,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "62284c76b352",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 12,
+          "snippet": "B-01,LOAN-7001,2025-12,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        }
+      ]
+    },
+    {
+      "key": "dscr",
+      "label": "Property DSCR",
+      "unit": "ratio",
+      "prior": "1.30",
+      "draft": "1.20",
+      "absolute_change": "-0.10",
+      "prior_text": "1.30x",
+      "draft_text": "$720,000 / $600,000 = 1.20x",
+      "status": "CHANGED; EXCEPTION",
+      "change_reason": "NOI and debt service cover the same 12 months (2025-01 to 2025-12) and obligor.",
+      "prior_citations": [
+        {
+          "fact_id": "1f7092b4cd71",
+          "filename": "approved_review_2024.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Property DSCR: 1.30x",
+          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "validation": "valid"
+        }
+      ],
+      "draft_citations": [
+        {
+          "fact_id": "197cb88c6e8e",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 1,
+          "snippet": "B-01,2025-01-01,2025-12-31,income,Base rent,1150000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "428ff3cfc1a2",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 2,
+          "snippet": "B-01,2025-01-01,2025-12-31,income,Expense recoveries,150000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "d1a0191cea09",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 3,
+          "snippet": "B-01,2025-01-01,2025-12-31,expense,Property taxes,210000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "9a91b1c894b4",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 4,
+          "snippet": "B-01,2025-01-01,2025-12-31,expense,Insurance,60000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "17cf7c823133",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 5,
+          "snippet": "B-01,2025-01-01,2025-12-31,expense,Repairs and maintenance,140000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "03bb31149239",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 6,
+          "snippet": "B-01,2025-01-01,2025-12-31,expense,Utilities,80000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "32a8c316a968",
+          "filename": "operating_statement_t12.csv",
+          "page": null,
+          "row": 7,
+          "snippet": "B-01,2025-01-01,2025-12-31,expense,Management fee,90000.00",
+          "doc_digest": "3570a95aeebe0864e62ed7f6c5fd5bbe8528f10dfe42a4c8d6a4863d05db271b",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "9288f777f318",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 1,
+          "snippet": "B-01,LOAN-7001,2025-01,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "7c4666929ff2",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 2,
+          "snippet": "B-01,LOAN-7001,2025-02,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "febee1dd2727",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 3,
+          "snippet": "B-01,LOAN-7001,2025-03,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "2bce8b0f0f39",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 4,
+          "snippet": "B-01,LOAN-7001,2025-04,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "9252cec13532",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 5,
+          "snippet": "B-01,LOAN-7001,2025-05,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "dca46ddadd79",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 6,
+          "snippet": "B-01,LOAN-7001,2025-06,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "6ff69a3f887a",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 7,
+          "snippet": "B-01,LOAN-7001,2025-07,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "4d887cd04fc7",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 8,
+          "snippet": "B-01,LOAN-7001,2025-08,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "1ac8cd7cfc4a",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 9,
+          "snippet": "B-01,LOAN-7001,2025-09,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "df696ea2f7f1",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 10,
+          "snippet": "B-01,LOAN-7001,2025-10,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "4fced212e735",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 11,
+          "snippet": "B-01,LOAN-7001,2025-11,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "62284c76b352",
+          "filename": "property_debt_schedule.csv",
+          "page": null,
+          "row": 12,
+          "snippet": "B-01,LOAN-7001,2025-12,15000.00,35000.00,50000.00",
+          "doc_digest": "0ec0c5abc5838b41238452d2202fb116ac8d9d427f89864d69e82ffdd324c453",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "bd88ab05bf7e",
+          "filename": "facility_terms.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Minimum property DSCR: 1.25x",
+          "doc_digest": "3e87a60ab537414867cb2102db209bfc2dd02070fc4c12d6b71efcb82562cb63",
+          "validation": "valid"
+        }
+      ]
+    },
+    {
+      "key": "liquidity",
+      "label": "Documented guarantor liquidity",
+      "unit": "USD",
+      "prior": "550000.00",
+      "draft": "180000.00",
+      "absolute_change": "-370000.00",
+      "prior_text": "$550,000",
+      "draft_text": "$180,000 documented; $650,000 unresolved",
+      "status": "CHANGED; EXCEPTION",
+      "change_reason": "Documented amount under DEMO-LIQ-1 from the current statements. A lower documented amount reflects current evidence. It is not proof of asset depletion.",
+      "prior_citations": [
+        {
+          "fact_id": "d71787559728",
+          "filename": "approved_review_2024.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Documented guarantor liquidity: $550,000.00",
+          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "validation": "valid"
+        }
+      ],
+      "draft_citations": [
+        {
+          "fact_id": "f397f3f01c1c",
+          "filename": "facility_terms.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Liquidity test date: 2025-12-31",
+          "doc_digest": "3e87a60ab537414867cb2102db209bfc2dd02070fc4c12d6b71efcb82562cb63",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "dd7554a4d89a",
+          "filename": "facility_terms.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Minimum guarantor liquidity: $500,000.00",
+          "doc_digest": "3e87a60ab537414867cb2102db209bfc2dd02070fc4c12d6b71efcb82562cb63",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "afc4e9aaddb6",
+          "filename": "facility_terms.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Guarantor: Marlowe T. Quill (G-01)",
+          "doc_digest": "3e87a60ab537414867cb2102db209bfc2dd02070fc4c12d6b71efcb82562cb63",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "95e21de9c978",
+          "filename": "statement_acct_1001.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Ending balance: $180,000.00",
+          "doc_digest": "2987b5a3c41f103828c9ca3a415b9da81a8a1cb701167b0f9e0902399ce79b05",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "f009ac49fbeb",
+          "filename": "statement_acct_1001.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Registered owner: Marlowe T. Quill",
+          "doc_digest": "2987b5a3c41f103828c9ca3a415b9da81a8a1cb701167b0f9e0902399ce79b05",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "7c1508ebc714",
+          "filename": "statement_acct_1001.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Named beneficiary: None listed",
+          "doc_digest": "2987b5a3c41f103828c9ca3a415b9da81a8a1cb701167b0f9e0902399ce79b05",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "adb10180bb52",
+          "filename": "statement_acct_1001.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Statement date: 2025-12-31",
+          "doc_digest": "2987b5a3c41f103828c9ca3a415b9da81a8a1cb701167b0f9e0902399ce79b05",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "1b0cafb6abae",
+          "filename": "statement_acct_1001.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Account note: No restrictions on withdrawal.",
+          "doc_digest": "2987b5a3c41f103828c9ca3a415b9da81a8a1cb701167b0f9e0902399ce79b05",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "400c53eb1de3",
+          "filename": "statement_acct_2002.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Ending balance: $650,000.00",
+          "doc_digest": "bd68e2c927fa36bafcff90ab36b9afeefd6307cfb65cce6fc399f4bf33938993",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "f8772c043f4b",
+          "filename": "statement_acct_2002.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Registered owner: Quill Family Trust, Ada Renwick, Trustee",
+          "doc_digest": "bd68e2c927fa36bafcff90ab36b9afeefd6307cfb65cce6fc399f4bf33938993",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "6fec7da36fe9",
+          "filename": "statement_acct_2002.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Named beneficiary: Marlowe T. Quill",
+          "doc_digest": "bd68e2c927fa36bafcff90ab36b9afeefd6307cfb65cce6fc399f4bf33938993",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "e726b3a62c07",
+          "filename": "statement_acct_2002.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Statement date: 2025-12-31",
+          "doc_digest": "bd68e2c927fa36bafcff90ab36b9afeefd6307cfb65cce6fc399f4bf33938993",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "5427ca6302fe",
+          "filename": "statement_acct_2002.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Account note: Distributions require trustee approval.",
+          "doc_digest": "bd68e2c927fa36bafcff90ab36b9afeefd6307cfb65cce6fc399f4bf33938993",
+          "validation": "valid"
+        }
+      ]
+    },
+    {
+      "key": "personal_coverage",
+      "label": "Guarantor personal coverage",
+      "unit": "ratio",
+      "prior": null,
+      "draft": "1.50",
+      "absolute_change": null,
+      "prior_text": "Not tested",
+      "draft_text": "$120,000 / $80,000 = 1.50x",
+      "status": "NEWLY TESTED",
+      "change_reason": "Not tested in the prior review. A missing prior field is not a zero baseline. Personal obligor only; property debt service is excluded.",
+      "prior_citations": [
+        {
+          "fact_id": "2bd30681d1df",
+          "filename": "approved_review_2024.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Guarantor personal coverage: Not tested",
+          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "validation": "valid"
+        }
+      ],
+      "draft_citations": [
+        {
+          "fact_id": "60c5b430a384",
+          "filename": "tax_return_extract.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Wages: $180,000.00",
+          "doc_digest": "70336cb26e63a29e2f85f627f7cd7e92a886b8ae5839073d544a34bcd0155186",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "30c549d8d074",
+          "filename": "partnership_extract.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Ordinary business income allocated: $90,000.00",
+          "doc_digest": "2e651ad8969f5aed5b921018e1aba14923e0203f3887add7943c950e8c79c03f",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "de6cfa5454cf",
+          "filename": "tax_return_extract.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Ordinary partnership income: $90,000.00",
+          "doc_digest": "70336cb26e63a29e2f85f627f7cd7e92a886b8ae5839073d544a34bcd0155186",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "029a1c5a8d51",
+          "filename": "partnership_extract.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Cash distribution DIST-A paid 2025-06-30: $40,000.00",
+          "doc_digest": "2e651ad8969f5aed5b921018e1aba14923e0203f3887add7943c950e8c79c03f",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "4c84c439cdb8",
+          "filename": "cash_activity.csv",
+          "page": null,
+          "row": 1,
+          "snippet": "2025-06-30,ACCT-1001,G-01,P-01,DIST-A,Partnership distribution received,40000.00",
+          "doc_digest": "9f1df6a1489c7c9318bb8e098d7834389784fedc570e76694f3048bc03f57f37",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "66d77c484e3c",
+          "filename": "tax_return_extract.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Total tax paid in cash: $35,000.00",
+          "doc_digest": "70336cb26e63a29e2f85f627f7cd7e92a886b8ae5839073d544a34bcd0155186",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "0c76afab0293",
+          "filename": "personal_budget.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Annual living costs: $65,000.00",
+          "doc_digest": "cca4c42084837d48ffef38f75df1dab6fd35b52575c50e5ce734312c9210296e",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "4da4e2f0416e",
+          "filename": "personal_budget.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Note: Living costs exclude taxes and debt service.",
+          "doc_digest": "cca4c42084837d48ffef38f75df1dab6fd35b52575c50e5ce734312c9210296e",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "27fcc348cae9",
+          "filename": "personal_obligations.csv",
+          "page": null,
+          "row": 1,
+          "snippet": "G-01,Residence mortgage,2025,48000.00",
+          "doc_digest": "156f80133ea25825c005107f204c3c6519571069f5e0c088898da1a74feb0b22",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "243e4903bb5d",
+          "filename": "personal_obligations.csv",
+          "page": null,
+          "row": 2,
+          "snippet": "G-01,Vehicle loan,2025,12000.00",
+          "doc_digest": "156f80133ea25825c005107f204c3c6519571069f5e0c088898da1a74feb0b22",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "230afc442105",
+          "filename": "personal_obligations.csv",
+          "page": null,
+          "row": 3,
+          "snippet": "G-01,Personal line of credit,2025,20000.00",
+          "doc_digest": "156f80133ea25825c005107f204c3c6519571069f5e0c088898da1a74feb0b22",
+          "validation": "valid"
+        }
+      ]
+    },
+    {
+      "key": "property_description",
+      "label": "Property description",
+      "unit": "text",
+      "prior": null,
+      "draft": null,
+      "absolute_change": null,
+      "prior_text": "Multi-tenant flex industrial park, six buildings (fictional).",
+      "draft_text": "Multi-tenant flex industrial park, six buildings (fictional).",
+      "status": "CARRIED FORWARD, NOT RE-EVIDENCED",
+      "change_reason": "Descriptive field preserved from the prior review. The current packet does not re-evidence it.",
+      "prior_citations": [
+        {
+          "fact_id": "eb060ec9a047",
+          "filename": "approved_review_2024.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Property description: Multi-tenant flex industrial park, six buildings (fictional).",
+          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "validation": "valid"
+        }
+      ],
+      "draft_citations": []
+    },
+    {
+      "key": "action_item_1",
+      "label": "Prior action item 1",
+      "unit": "text",
+      "prior": null,
+      "draft": null,
+      "absolute_change": null,
+      "prior_text": "Obtain updated rent roll at next review.",
+      "draft_text": "Obtain updated rent roll at next review.",
+      "status": "CARRIED FORWARD, REQUIRES RECONFIRMATION",
+      "change_reason": "Open item from the prior review. The current packet does not show it was completed.",
+      "prior_citations": [
+        {
+          "fact_id": "9dc8e59b360c",
+          "filename": "approved_review_2024.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Action item: Obtain updated rent roll at next review.",
+          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "validation": "valid"
+        }
+      ],
+      "draft_citations": []
+    },
+    {
+      "key": "action_item_2",
+      "label": "Prior action item 2",
+      "unit": "text",
+      "prior": null,
+      "draft": null,
+      "absolute_change": null,
+      "prior_text": "Confirm property insurance renewal.",
+      "draft_text": "Confirm property insurance renewal.",
+      "status": "CARRIED FORWARD, REQUIRES RECONFIRMATION",
+      "change_reason": "Open item from the prior review. The current packet does not show it was completed.",
+      "prior_citations": [
+        {
+          "fact_id": "60f739892758",
+          "filename": "approved_review_2024.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Action item: Confirm property insurance renewal.",
+          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "validation": "valid"
+        }
+      ],
+      "draft_citations": []
+    }
+  ],
+  "exceptions": [
+    {
+      "exc_id": "dscr_below_minimum",
+      "label": "Property DSCR below minimum",
+      "detail": "Property DSCR 1.20x is below the 1.25x fictional minimum.",
+      "state": "open",
+      "acknowledgment": null
+    },
+    {
+      "exc_id": "liquidity_verification_shortfall",
+      "label": "Guarantor liquidity verification shortfall",
+      "detail": "Documented accessible liquidity $180,000 is $320,000 short of the $500,000 threshold. $650,000 is unresolved.",
+      "state": "open",
+      "acknowledgment": null
+    }
+  ]
+}
