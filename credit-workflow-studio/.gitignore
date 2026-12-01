@@ -1,0 +1,23 @@
+# Local databases, analyst exports, session logs and secrets stay out of the repo.
+data/
+*.db
+*.sqlite*
+exports/
+logs/
+*.log
+.env
+.env.*
+.streamlit/secrets.toml
+.claude/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Never commit real loan material. Only the synthetic ZIPs in packages/ belong here.
+*.7z
+*.eml
+*.docx
+*.xlsx
