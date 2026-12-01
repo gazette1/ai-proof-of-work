@@ -7,12 +7,12 @@ Three interactive commercial credit demos with evidence behind every result. One
 | Demo | Question | Deep link |
 | --- | --- | --- |
 | Liquidity | Can the guarantor actually access the reported funds? | `?demo=liquidity` |
-| Cash flow | How much recurring cash is available for personal debt service? | `?demo=cash-flow` |
+| Cash flow | How much documented cash was available for personal debt service? | `?demo=cash-flow` |
 | Periodic review | What changed since the approved credit review? | `?demo=periodic-review` |
 
 **Extraction mode: rules-based.** This is a credit workflow demo with deterministic parsing of the bundled fixtures. No model reads the documents, no API key is needed, and the optional model adapter described in the brief was not built. Claude Code wrote the software; the running product does no inference.
 
-**Synthetic data.** Every party, account, document and amount is invented. The synthetic case is independent of any real transaction. Policies DEMO-LIQ-1, DEMO-CF-1 and DEMO-PR-1 are fictional teaching policies, not lender standards.
+**Synthetic data.** Every party, account, document and amount is invented. The liquidity case follows a pattern I met on a real commercial loan (a trust balance counted toward guarantor liquidity before its access terms were checked); no data, terms or parties from that loan are used. Policies DEMO-LIQ-1, DEMO-CF-1 and DEMO-PR-1 are fictional teaching policies, not lender standards.
 
 ![Periodic review comparison](docs/screenshots/07_periodic_compare.png)
 
@@ -50,15 +50,15 @@ ingest -> classify -> extract typed facts with evidence -> validate -> versioned
 | `studio/ingest.py` | Opens the ZIP in memory, checks each file against the SHA-256 manifest, reads PDF text (pdfplumber) and CSV records, classifies by title or header. Unknown or textless documents get an explicit unsupported state. |
 | `studio/evidence.py` | `Fact` (Pydantic): value, unit, subject, period, document digest, filename, page or row, exact snippet, provenance, validation status. |
 | `studio/extract.py` | Deterministic field extraction. Every snippet is re-checked against its cited page or record; a failed check blocks. |
-| `studio/liquidity.py` | DEMO-LIQ-1. Account treatment from the explicit statement note, never from a title. |
+| `studio/liquidity.py` | DEMO-LIQ-1. Account treatment from the explicit statement note, never from a title. An authorization counts only when its operative sentence is wording the policy knows and its signer is the trustee in the account title. |
 | `studio/cashflow.py` | DEMO-CF-1. Matches distributions to receipts by entity, period and event reference. |
-| `studio/review.py` | DEMO-PR-1. Recomputes every figure from the new period and diffs against the approved baseline. |
+| `studio/review.py` | DEMO-PR-1. Recomputes every figure from the new period and diffs against the approved baseline. Current documents must name the approved review's borrower and cover 12 complete months. The covenant is tested on the unrounded ratio. |
 | `studio/store.py` | SQLite history per session. Triggers reject UPDATE or DELETE of approved rows. Approval runs in one `BEGIN IMMEDIATE` transaction. |
 | `studio/pipeline.py` | The single data path used by CLI, app and tests. |
 | `app.py` | Streamlit UI. A source click opens the PDF page with the cited line highlighted (PyMuPDF) or the CSV record, beside the extracted value. |
 | `generate_packages.py` | Fixture generator. The app never imports it. The manifest holds hashes only, no calculated answers. |
 
-Money arithmetic uses `Decimal`. Missing input stays missing: it is shown as MISSING, BLOCKED or N/A and is never turned into zero. Money calculations, trust disposition, approval and database writes are plain Python.
+Money arithmetic uses `Decimal`. Ratios are shown rounded down to two decimals, so a displayed coverage figure is never better than the evidence. Missing input stays missing: it is shown as MISSING, BLOCKED or N/A and is never turned into zero. Money calculations, trust disposition, approval and database writes are plain Python.
 
 ## Supported inputs
 
@@ -77,8 +77,8 @@ Canonical results: liquidity $830,000 reported, $180,000 documented, $320,000 ev
 
 Observed on 2026-12-01, Windows 11, Python 3.13.14:
 
-- `python -m pytest -q`: **119 passed in 49s** (54 acceptance, 56 red-team, 9 fuzz, app and release checks).
-- Clean checkout: fresh clone, new virtual environment, `pip install -r requirements.txt`, then the full suite: **119 passed in 54s**.
+- `python -m pytest -q`: **135 passed in 49s** (54 acceptance, 56 red-team, 16 finance-control, 9 fuzz, app and release checks).
+- Clean checkout, run on the first release before the finance-control tests were added: fresh clone, new virtual environment, `pip install -r requirements.txt`, then the full suite: 119 passed in 54s. Not repeated since.
 - `python scripts/capture_screenshots.py` against the running app: walkthrough OK. It clicks through each deep link, fixture switch, evidence drawer, the analyst action, the refused and successful approval, version reopen and session reset, asserting on visible text at each step.
 - `python scripts/soak.py 5`: 200 further mutated packets across 5 seeds, 0 crashes, 0 invariant violations. All three workflows together: median 156 ms per cold run.
 - Time from deep link to first result on a warm local server: liquidity 1.6s, cash flow 1.8s, periodic review comparison 2.6s.
@@ -116,6 +116,20 @@ Dependencies in `requirements.txt` are pinned to the versions the tests ran agai
 | Markdown image, link or HTML in document or reviewer text | Rendered | Escaped |
 
 Held from the start: path traversal and nested archives, oversized archives, instruction-like text in a statement note, near-miss note wording, wrong beneficiary or future-dated authority, receipts for another owner, entity or year, SQL injection strings in reviewer fields, and concurrent approval (8 threads, one approval; competing drafts, exactly one wins).
+
+## Independent review
+
+On 2026-12-01 a model from a different vendor than the one that wrote the code read the full source as a hiring-bar judge. It did not run the code. Its five control findings were each reproduced as a failing test in `tests/test_finance_controls.py` (14 of 16 cases failed on the first release) and then fixed:
+
+| Finding | First release | Now |
+| --- | --- | --- |
+| Covenant tested on a rounded ratio | NOI $749,400 on $600,000 of debt service is 1.249; it rounded to 1.25 and passed a 1.25x minimum | Tested on the unrounded quotient; shown as 1.24x with the unrounded figure in the exception |
+| Current documents not tied to the borrower | An operating statement and debt schedule for B-02 that agreed with each other produced a DSCR inside the B-01 review | NOI, debt service and DSCR blocked; the same applies to facility terms for another borrower |
+| Twelve touched months accepted as a year | January 31 to December 1 passed the 12-month check | The period must run from the first day of a month to the last day of the twelfth |
+| Authorization judged on metadata only | A letter reading "Trustee declines to authorize any distribution" qualified $380,000 because account, amount and dates matched | The operative sentence must be wording the policy knows and the signer must be the trustee in the account title; anything else goes to an analyst |
+| "Recurring cash" in the cash-flow question | The policy matches receipts; it does not test recurrence | Question reworded to documented cash available |
+
+Not addressed here, also from that review: no model reads documents, no acquisition underwriting workflow, no Excel model, and fixtures written by the same generator the tests use.
 
 ## Production readiness
 
@@ -166,7 +180,7 @@ app.py                  Streamlit entry point
 studio/                 pipeline, policies, store, CLI
 generate_packages.py    fixture generator
 packages/               four synthetic ZIPs with manifests
-tests/                  119 tests: acceptance, red team, fuzz, app smoke, release checks
+tests/                  135 tests: acceptance, red team, finance controls, fuzz, app smoke, release checks
 scripts/                browser walkthrough, screenshot capture and soak (dev only)
 docs/screenshots/       real screenshots of the running app
 sample_outputs/         CLI exports from the canonical fixtures
