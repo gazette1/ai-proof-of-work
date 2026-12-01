@@ -49,6 +49,7 @@ def main() -> None:
         page.goto(BASE)
         see(page, "Can the guarantor actually access the reported funds?")
         see(page, "What changed since the approved credit review?")
+        see(page, "Is the asking price supported by the leases and the operating statement?")
         shot(page, "00_landing")
 
         # liquidity: deep link -> run -> total -> trustee note -> record action -> alternative
@@ -136,6 +137,45 @@ def main() -> None:
         see(page, "Press Compare with prior.")
         page.get_by_role("button", name="Compare with prior").click()
         expect(page.get_by_role("button", name="Approve review documenting open exceptions")).to_be_visible(timeout=20000)
+
+        # acquisition: held until the lease is reviewed -> amendment evidence -> accept -> decision -> correction
+        t = time.perf_counter()
+        page.goto(f"{BASE}/?demo=acquisition")
+        page.get_by_role("button", name="Run review").click()
+        see(page, "STATUS: HOLD")
+        see(page, "CACHED REPLAY of a live model run")
+        timings["acquisition: deep link to first result"] = time.perf_counter() - t
+        see(page, "NOT ABSTRACTED")
+        shot(page, "12_acquisition_hold", full=False)
+        page.get_by_role("button", name="Amendment", exact=True).nth(2).click()      # monthly base rent
+        see(page, "payable in equal monthly installments of $16,500.00")
+        shot(page, "13_acquisition_amendment_evidence", full=False)
+        close_dialog(page)
+        page.get_by_role("button", name="Accept every term that passed the citation checks").click()
+        see(page, "Recommendation for committee: REPRICE")
+        see(page, "$731,704")
+        see(page, "$11,256,983")
+        see(page, "TENANT STRESS")
+        see(page, "model, analyst reviewed (analyst-1)")
+        page.get_by_text("1. Decision summary").scroll_into_view_if_needed()
+        shot(page, "14_acquisition_decision")
+        page.get_by_text("5. Loan sizing at the asking price").scroll_into_view_if_needed()
+        shot(page, "16_acquisition_loan", full=False)
+        page.get_by_text("6. Returns, sensitivity and tenant stress").scroll_into_view_if_needed()
+        shot(page, "17_acquisition_returns", full=False)
+        # an attributed correction reruns the numbers
+        page.get_by_text("Review each governing term: accept or correct").click()
+        page.get_by_role("combobox", name="Term").click()
+        page.get_by_role("option", name="Monthly base rent").click()
+        page.get_by_label("Corrected value (dates YYYY-MM-DD, amounts as plain numbers)").fill("17000.00")
+        page.get_by_label("Reason").fill("Estoppel dated 2025-12-10 states 17,000.")
+        page.get_by_role("button", name="Record correction").click()
+        see(page, "$737,349")
+        page.get_by_text("1. Decision summary").scroll_into_view_if_needed()
+        shot(page, "15_acquisition_after_correction", full=False)
+        page.goto(f"{BASE}/?demo=acquisition&run=1&accept=1")
+        see(page, "Recommendation for committee: REPRICE")
+        see(page, "Download the Excel model")
         browser.close()
     for k, v in timings.items():
         print(f"{k}: {v:.1f}s")

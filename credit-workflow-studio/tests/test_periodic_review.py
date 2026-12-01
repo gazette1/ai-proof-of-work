@@ -81,9 +81,9 @@ def test_mutated_noi_flows_to_dscr_exception_and_narrative(build, store, sid):
         spec["opstmt"]["lines"][0] = ("income", "Base rent", "1250000.00")
     c = pipeline.run_periodic_review(build("03_periodic_review", mutate), store, sid).draft["content"]
     r = {x["key"]: x for x in c["rows"]}
-    assert r["noi"]["draft"] == "820000.00" and r["noi"]["change"] == "40000.00" and r["dscr"]["draft"] == "1.37"
+    assert r["noi"]["draft"] == "820000.00" and r["noi"]["change"] == "40000.00" and r["dscr"]["draft"] == "1.36"
     assert "dscr_below_minimum" not in {e["exc_id"] for e in c["exceptions"]}
-    assert "$820,000" in c["narrative"][0] and "higher than" in c["narrative"][0] and "1.37x" in c["narrative"][2]
+    assert "$820,000" in c["narrative"][0] and "higher than" in c["narrative"][0] and "1.36x" in c["narrative"][2]
 
 
 def test_prior_version_is_immutable(store, sid):

@@ -8,11 +8,37 @@ import tempfile
 import uuid
 from pathlib import Path
 
-from . import EXTRACTION_MODE, cashflow, liquidity, pipeline, review
+from . import EXTRACTION_MODE, acq_model, acquisition, cashflow, lease_ai, liquidity, pipeline, review
 from .evidence import ratio, usd
 from .store import Store
 
-DEMOS = ("liquidity", "cash-flow", "periodic-review")
+DEMOS = ("liquidity", "cash-flow", "periodic-review", "acquisition")
+
+
+def _acquisition(pkg: Path, out: Path | None, accept: bool) -> None:
+    ld = acquisition.load(pkg)
+    replay = lease_ai.load_recording(ld.packet)
+    accepted, facts = None, dict(ld.by_id)
+    print(f"Lease abstraction: {'replay of ' + replay.model + ', recorded ' + replay.recorded_at if replay.ok else replay.reason}")
+    if replay.ok and accept:
+        gov = lease_ai.resolve(replay.proposals)
+        accepted, notes = lease_ai.apply_decisions(gov, lease_ai.accept_all(gov, "analyst-1"))
+        for n in notes:
+            print(f"Open: {n}")
+    r = acquisition.run_acquisition(ld, {"100": accepted} if accepted else None)
+    if accepted:
+        facts.update({f.fact_id: f for f in accepted.facts.values()})
+    print(f"Policy {r.policy_version} | status {r.status} | recommendation {r.recommendation}")
+    for s in r.suites:
+        print(f"  Suite {s.suite:<4} rent roll {usd(s.rr_monthly):>10}  lease {usd(s.lease_monthly):>10}  "
+              f"{s.status} ({s.lease_source})")
+    for line in r.rationale + [f"Hold: {h}" for h in r.holds] + [f"Flag: {f}" for f in r.flags]:
+        print(line)
+    if out:
+        notes = ["Every governing Suite 100 term: accept by analyst-1"] if accepted else []
+        (out / "acquisition_ic_brief.md").write_text(acquisition.ic_brief(r, facts, notes), encoding="utf-8")
+        if r.status == "COMPLETE":
+            (out / "acquisition_model.xlsx").write_bytes(acq_model.build_workbook(r, ld))
 
 
 def _liquidity(pkg: Path, out: Path | None) -> None:
@@ -77,13 +103,18 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--demo", required=True, choices=DEMOS)
     r.add_argument("--package", type=Path, help="Fixture ZIP. Defaults to the bundled example.")
     r.add_argument("--out", type=Path, help="Folder for exports")
+    r.add_argument("--accept", action="store_true",
+                   help="Acquisition only: accept the model's cited lease terms as analyst-1")
     a = p.parse_args(argv)
-    pkg = a.package or pipeline.PACKAGES[a.demo]
+    pkg = a.package or (acquisition.PACKAGE if a.demo == "acquisition" else pipeline.PACKAGES[a.demo])
     if a.out:
         a.out.mkdir(parents=True, exist_ok=True)
     print(f"{EXTRACTION_MODE}\nPackage: {pkg}\n")
     try:
-        {"liquidity": _liquidity, "cash-flow": _cash_flow, "periodic-review": _periodic}[a.demo](pkg, a.out)
+        if a.demo == "acquisition":
+            _acquisition(pkg, a.out, a.accept)
+        else:
+            {"liquidity": _liquidity, "cash-flow": _cash_flow, "periodic-review": _periodic}[a.demo](pkg, a.out)
     except ValueError as exc:      # unreadable archive or outside fixture limits
         print(f"ERROR: {exc}")
         return 2

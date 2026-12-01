@@ -3,9 +3,10 @@
 Synthetic teaching example. All parties and amounts are fictional.
 
 - Status: DRAFT
-- Version: 1a6187982729 | Parent: 7b0306c3dc5c
-- Packet: 03_periodic_review.zip | hash 3b53cf74909610da65ec9eda5ba9a7b5b6629e1542f556bbc34f2ca9cb21daa2
-- Policy versions: cash_flow=DEMO-CF-1, liquidity=DEMO-LIQ-1, periodic_review=DEMO-PR-1
+- Version: 258c78204a75 | Parent: 750bc6b8bf0b
+- Borrower: B-01 | Loan: LOAN-7001
+- Packet: 03_periodic_review.zip | hash bf6c46ca22f2bed2beac47e2dbbff044c78b6a17f788235dd236ea64e9ada7d6
+- Policy versions: cash_flow=DEMO-CF-2, liquidity=DEMO-LIQ-1, periodic_review=DEMO-PR-1
 
 ## Comparison with the approved prior review
 

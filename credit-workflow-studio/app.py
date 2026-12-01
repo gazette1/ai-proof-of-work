@@ -1,8 +1,9 @@
 """Credit Workflow Studio: Streamlit entry point.  Run with: streamlit run app.py
 
-Deep links: ?demo=liquidity | ?demo=cash-flow | ?demo=periodic-review
+Deep links: ?demo=liquidity | ?demo=cash-flow | ?demo=periodic-review | ?demo=acquisition
 Optional: &run=1 runs the preselected example on load; &scenario=alternative
-(liquidity), &scenario=no-receipt (cash flow), &compare=1 (periodic review).
+(liquidity), &scenario=no-receipt (cash flow), &compare=1 (periodic review),
+&accept=1 (acquisition: accept the model's cited lease terms as analyst-1).
 """
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ import fitz  # PyMuPDF, used only to render the cited PDF page
 import pandas as pd
 import streamlit as st
 
-from studio import EXTRACTION_MODE, cashflow, liquidity, pipeline, review
+from studio import EXTRACTION_MODE, acq_model, acquisition, cashflow, lease_ai, liquidity, pipeline, review
 from studio.evidence import Fact, md_safe, ratio, usd
 from studio.store import ApprovalBlocked, StaleParent, Store, default_db_path, rotate_if_large
 
@@ -23,12 +24,15 @@ DEMOS = {
     "liquidity": ("Liquidity", "Can the guarantor actually access the reported funds?",
                   "A statement can show an asset without showing access to it. Follow a reported trust "
                   "balance to a precise documentation request."),
-    "cash-flow": ("Cash flow", "How much recurring cash is available for personal debt service?",
+    "cash-flow": ("Cash flow", "How much documented cash was available for personal debt service?",
                   "Follow a partnership distribution from a tax schedule into the cash-flow spread, "
                   "and see why two records of one payment count once."),
     "periodic-review": ("Periodic review", "What changed since the approved credit review?",
                         "Compare the current review with its approved predecessor, open the evidence behind "
                         "a coverage exception and record the reviewer's disposition."),
+    "acquisition": ("Acquisition", "Is the asking price supported by the leases and the operating statement?",
+                    "Reconcile a rent roll to its leases, normalize the T-12, size the loan from the term "
+                    "sheet and see what one lease amendment does to price and proceeds."),
 }
 ss = st.session_state
 
@@ -137,8 +141,8 @@ def run_gate(demo: str, package: str) -> bool:
 def page_home() -> None:
     st.title("Credit Workflow Studio")
     st.markdown("Commercial credit workflows with evidence behind every decision. "
-                "Three demos on invented parties, documents and amounts.")
-    cols = st.columns(3)
+                "Four demos on invented parties, documents and amounts.")
+    cols = st.columns(len(DEMOS))
     for col, (slug, (name, question, blurb)) in zip(cols, DEMOS.items()):
         with col, st.container(border=True):
             st.caption(name.upper())
@@ -149,7 +153,8 @@ def page_home() -> None:
             st.caption(f"Deep link: ?demo={slug}")
     st.divider()
     st.caption(f"{EXTRACTION_MODE} No credentials, uploads or paid inference are needed. "
-               "The synthetic case is independent of any real transaction.")
+               "The synthetic case is independent of any real transaction. The acquisition demo also "
+               "replays one recorded model run on a prose lease; it is labelled where it appears.")
 
 
 # ----------------------------------------------------------------- liquidity
@@ -284,6 +289,8 @@ def page_cash_flow() -> None:
         st.info("TEST SCENARIO. cash_activity.csv is withheld from the packet. The fixture ZIP is unchanged.")
     st.caption(f"Scope: guarantor {res.subject}, calendar year {res.period}. Policy {res.policy_version}, "
                "a fictional teaching policy.")
+    st.caption(T(cashflow.RECURRENCE_RULE + " A matched receipt shows the cash arrived; the character line and "
+                 "the prior-year amount are the evidence for counting it."))
 
     st.subheader("1. Spread")
     st.dataframe(pd.DataFrame([{
@@ -311,6 +318,8 @@ def page_cash_flow() -> None:
         st.warning(T(cashflow.bridge_text(res)))
     for h in res.holds:
         st.markdown(T(f"- HOLD: {h}"))
+    for x in res.disclosures:
+        st.markdown(T(f"- DISCLOSED, NOT COUNTED: {x}"))
     st.markdown("**Next actions**")
     for x in res.next_actions:
         st.markdown(T(f"- {x}"))
@@ -327,6 +336,14 @@ def page_cash_flow() -> None:
             for j, fid in enumerate(ln.fact_ids):
                 f = ld.by_id[fid]
                 src(f"{f.locator()}: {f.display()}", [fid], ld, f"cf-{ln.key}-{j}", f"{ln.label}: {f.filename}")
+            if ln.key.startswith("distribution:"):
+                st.markdown("**Recurrence test evidence (character and prior-year amount)**")
+                if not ln.recurrence_fact_ids:
+                    st.caption("No character or prior-year line was read for this distribution.")
+                for j, fid in enumerate(ln.recurrence_fact_ids):
+                    f = ld.by_id[fid]
+                    src(f"{f.locator()}: {f.display()}", [fid], ld, f"cf-rec-{ln.key}-{j}",
+                        f"{ln.label}: recurrence test, {f.filename}")
     st.download_button("Export line items (CSV)", cashflow.export_csv(res, ld.facts),
                        file_name="cash_flow_lines.csv", mime="text/csv")
 
@@ -354,6 +371,9 @@ def page_periodic() -> None:
         f"Current version {ver['label']} {'created' if run.draft_created else 'reused'} "
         f"(packet {content['packet_hash'][:12]}, parent {ver['parent_version']}). "
         "The prior review is a comparison baseline, not current evidence.")
+    st.caption(T(f"Borrower {content.get('borrower_id') or base['loan_id']}. "
+                 f"Loan {content.get('loan_ref') or 'not identified on the approved review'}. The debt schedule "
+                 "and facility terms must name this loan."))
 
     if qp.get("compare") == "1":
         ss["compare"] = True
@@ -473,6 +493,252 @@ def page_periodic() -> None:
                                    mime="application/json", key=f"js-{v['version_id']}")
 
 
+# --------------------------------------------------------------- acquisition
+
+ACQUISITION_MODE = ("Rules-based extraction of the structured documents. One prose lease and its amendment are "
+                    "read by a language model: a recorded live run is replayed, every quote is checked against "
+                    "the page, and an analyst accepts or corrects each term. All calculations are plain code.")
+
+
+@st.cache_resource
+def cached_acquisition() -> acquisition.Loaded:
+    return acquisition.load()
+
+
+def money0(v) -> str:
+    return "n/a" if v is None else f"${float(v):,.0f}"
+
+
+def page_acquisition() -> None:
+    st.title(DEMOS["acquisition"][1])
+    if not run_gate("acquisition", acquisition.PACKAGE.name):
+        return
+    ld = cached_acquisition()
+    show_issues(ld)
+    replay = lease_ai.load_recording(ld.packet)
+    gov = lease_ai.resolve(replay.proposals) if replay.ok else lease_ai.Governing(holds=[replay.reason])
+    model_facts = {p.fact.fact_id: p.fact for p in replay.proposals if p.fact}
+    decisions: dict[str, lease_ai.Decision] = ss.setdefault("acq_decisions", {})
+    if qp.get("accept") == "1" and not decisions and not gov.holds:
+        decisions.update({d.field: d for d in lease_ai.accept_all(gov, "analyst-1")})
+    accepted, open_notes = lease_ai.apply_decisions(gov, list(decisions.values()))
+    a = acquisition.Assumptions(**ss.get("acq_assumptions", {}))
+    res = acquisition.run_acquisition(ld, {"100": accepted} if accepted else None, a)
+    facts = {**ld.by_id, **model_facts, **({f.fact_id: f for f in accepted.facts.values()} if accepted else {})}
+
+    # ---- 1. decision first
+    st.subheader("1. Decision summary")
+    if res.status == "COMPLETE":
+        st.markdown(f"**Recommendation for committee: {res.recommendation}**")
+        m = st.columns(4)
+        m[0].metric("Seller in-place NOI", money0(res.om_noi))
+        m[1].metric("Underwritten NOI", money0(res.normalized_noi),
+                    delta=f"{float(res.normalized_noi - res.om_noi):,.0f} vs seller")
+        m[2].metric("Price at the target cap rate", money0(res.supportable_price),
+                    delta=f"{float(res.supportable_price - res.asking_price):,.0f} vs ask")
+        m[3].metric("Loan at the asking price", money0(res.underwritten.loan),
+                    delta=f"{-float(res.proceeds_lost):,.0f} vs seller NOI")
+        for line in res.rationale:
+            st.markdown(f"- {T(line)}")
+        st.markdown("**Conditions**")
+        for line in res.conditions:
+            st.markdown(f"- {T(line)}")
+    else:
+        st.warning(T(f"STATUS: {res.status}. {' '.join(res.rationale)}"))
+        for h in res.holds:
+            st.markdown(f"- {T(h)}")
+        if res.as_marketed:
+            st.caption(T(f"As marketed, on the seller's NOI of {money0(res.om_noi)}: loan "
+                         f"{money0(res.as_marketed.loan)}, limited by {res.as_marketed.binding}. "
+                         "Not underwritten."))
+    st.caption("This page frames a decision for an investment committee under a fictional teaching policy "
+               f"({res.policy_version}). It does not approve a purchase or a loan.")
+
+    # ---- 2. the prose lease: model proposal, checks, analyst decision
+    st.subheader("2. Suite 100 lease and amendment (model-assisted abstraction)")
+    if not replay.ok:
+        st.error(T(replay.reason))
+    else:
+        st.info(T(f"CACHED REPLAY of a live model run. Model {replay.model}, prompt {replay.prompt_version}, "
+                  f"recorded {replay.recorded_at}, {replay.latency_s}s, {replay.usage.get('input_tokens')} "
+                  f"input and {replay.usage.get('output_tokens')} output tokens, about ${replay.cost_usd}. "
+                  "No model is called when this page loads."))
+        st.caption(T(f"{sum(p.status == 'found' for p in replay.proposals)} terms passed the citation checks, "
+                     f"{sum(p.status == 'not_stated' for p in replay.proposals)} were reported as not stated, "
+                     f"{sum(p.status == 'rejected' for p in replay.proposals)} were rejected. A term is rejected "
+                     "when its quote is not on the cited page or its value is not in its quote."))
+        for h in gov.holds:
+            st.error(T(h))
+        if gov.changed:
+            st.markdown("**What the amendment changes.** The amendment is dated after the lease and says it "
+                        "controls, so its terms govern. That rule is applied in code, not by the model.")
+            for i, c in enumerate(gov.changed):
+                c1, c2, c3, c4, c5 = st.columns([2.2, 2.2, 3.2, 1.3, 1.3])
+                c1.markdown(f"**{c['label']}**")
+                c2.markdown(T(f"Lease: {c['lease']}"))
+                c3.markdown(T(f"Amendment: {c['amendment']}"))
+                with c4:
+                    src("Lease", [c["lease_fact"]], ld, f"acq-chl-{i}", extra=model_facts)
+                with c5:
+                    src("Amendment", [c["amendment_fact"]], ld, f"acq-cha-{i}", extra=model_facts)
+        with st.expander("Review each governing term: accept or correct", expanded=accepted is None):
+            reviewer = st.text_input("Reviewer alias", value="analyst-1", key="acq-reviewer", max_chars=40)
+            if st.button("Accept every term that passed the citation checks", key="acq-accept-all",
+                         disabled=bool(gov.holds)):
+                decisions.update({d.field: d for d in lease_ai.accept_all(gov, reviewer.strip() or "analyst-1")})
+                st.rerun()
+            for field, f in gov.facts.items():
+                d = decisions.get(field)
+                c1, c2, c3, c4 = st.columns([2.4, 3.4, 2.6, 1.4])
+                c1.markdown(f"**{lease_ai.LABELS[field]}**")
+                shown = accepted.facts[field].display() if accepted and field in accepted.facts else f.display()
+                c2.markdown(T(shown))
+                c3.caption(T("No decision" if d is None else f"Accepted by {d.reviewer}" if d.action == "accept"
+                             else f"Corrected by {d.reviewer} to {d.value}: {d.reason}"))
+                with c4:
+                    src("Source", [f.fact_id], ld, f"acq-term-{field}", extra=model_facts)
+            st.markdown("**Correct a term.** A correction is attributed, keeps the model's proposal on record "
+                        "and reruns every figure on this page.")
+            k1, k2, k3 = st.columns([2, 2, 3])
+            field = k1.selectbox("Term", list(gov.facts), format_func=lambda k: lease_ai.LABELS[k],
+                                 key="acq-fix-field") if gov.facts else None
+            value = k2.text_input("Corrected value (dates YYYY-MM-DD, amounts as plain numbers)",
+                                  key="acq-fix-value", max_chars=80)
+            reason = k3.text_input("Reason", key="acq-fix-reason", max_chars=200)
+            if st.button("Record correction", key="acq-fix", disabled=field is None):
+                d = lease_ai.Decision(field=field, action="correct", reviewer=reviewer.strip(), value=value,
+                                      reason=reason)
+                _, notes = lease_ai.apply_decisions(lease_ai.Governing(facts={field: gov.facts[field]}), [d])
+                if any("correction needs" in n or "no analyst decision" in n for n in notes):
+                    st.error("A correction needs a reviewer alias, a readable value and a reason.")
+                else:
+                    decisions[field] = d
+                    st.rerun()
+            if open_notes and not gov.holds:
+                st.caption(T("Open: " + " ".join(open_notes[:4]) + (" ..." if len(open_notes) > 4 else "")))
+        with st.expander("Terms the model reported as not stated, and rejected proposals"):
+            rows = [{"Document": p.filename, "Term": lease_ai.LABELS.get(p.field, p.field), "Result": p.status,
+                     "Note": p.note} for p in replay.proposals if p.status != "found"]
+            st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+
+    # ---- 3. rent roll against leases
+    st.subheader("3. Rent roll against the leases")
+    for r in res.suites:
+        with st.container(border=True):
+            c = st.columns([0.8, 2.6, 1, 1.5, 1.5, 1.4, 1.4, 1.6])
+            c[0].markdown(f"**{r.suite}**")
+            c[1].markdown(T(r.tenant))
+            c[2].markdown(f"{float(r.sf or 0):,.0f} SF")
+            c[3].markdown(T(f"Rent roll {usd(r.rr_monthly)}/mo"))
+            c[4].markdown(T(f"Lease {usd(r.lease_monthly)}/mo" if r.lease_monthly is not None else "Lease: none"))
+            c[5].markdown(T(f"RR end {r.rr_end or ''}"))
+            c[6].markdown(T(f"Lease end {r.lease_end or ''}"))
+            c[7].markdown(f"**{r.status}**")
+            if r.differences:
+                st.caption(T(" ".join(r.differences)))
+            if r.status != "VACANT":
+                b = st.columns(max(len(r.evidence), 1) + 2)
+                for i, (label, fid) in enumerate(r.evidence.items()):
+                    with b[i]:
+                        short = {"Lease area": "Area", "Lease rent per SF": "Rent / SF", "Lease monthly rent": "Monthly",
+                                 "Lease expiration": "Expiry", "Termination right": "Termination",
+                                 "Rent abatement": "Abatement"}.get(label, label)
+                        src(short, [fid], ld, f"acq-rr-{r.suite}-{i}", title=label, extra=facts)
+                st.caption(T(f"Lease source: {r.lease_source}"))
+    with st.expander("Document tie-outs"):
+        st.dataframe(pd.DataFrame(res.checks), width="stretch", hide_index=True)
+
+    if res.status != "COMPLETE":
+        return
+
+    # ---- 4. bridge
+    st.subheader("4. Seller NOI to underwritten NOI")
+    rows = [{"Step": "Seller in-place NOI", "Amount": usd(res.om_noi), "Basis": "Offering memorandum"}]
+    rows += [{"Step": s.label, "Amount": usd(s.amount), "Basis": s.reason} for s in res.bridge]
+    rows.append({"Step": "Underwritten NOI", "Amount": usd(res.normalized_noi), "Basis": "Year 1"})
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+    b = st.columns(4)
+    with b[0]:
+        src("Seller NOI source", [res.term_evidence.get("OM in-place NOI", "")], ld, "acq-om")
+    for i, s in enumerate([s for s in res.bridge if s.fact_ids][:3], 1):
+        with b[i]:
+            src(f"Sources: {s.label[:30]}", s.fact_ids, ld, f"acq-br-{i}", extra=facts)
+
+    # ---- 5. loan
+    st.subheader("5. Loan sizing at the asking price")
+    u, m = res.underwritten, res.as_marketed
+    pc = acquisition.pct
+    st.dataframe(pd.DataFrame({
+        "": ["NOI", "Net cash flow after reserves", "Loan by maximum loan to price", "Loan by minimum DSCR",
+             "Loan by minimum debt yield", "Loan", "Binding test", "Loan to price", "DSCR"],
+        "Seller NOI": [usd(m.noi), usd(m.ncf), usd(m.by_ltv), usd(m.by_dscr), usd(m.by_debt_yield), usd(m.loan),
+                       m.binding, pc(m.ltv, 1), f"{m.dscr}x"],
+        "Underwritten": [usd(u.noi), usd(u.ncf), usd(u.by_ltv), usd(u.by_dscr), usd(u.by_debt_yield), usd(u.loan),
+                         u.binding, pc(u.ltv, 1), f"{u.dscr}x"]}), width="stretch", hide_index=True)
+    src("Term sheet sources", [v for k, v in res.term_evidence.items()
+                               if k not in ("Asking price", "OM in-place NOI", "OM stated cap rate",
+                                            "Rentable area")], ld, "acq-ts")
+
+    # ---- 6. returns, sensitivity, stress
+    st.subheader("6. Returns, sensitivity and tenant stress")
+    x, y = res.returns_at_ask, res.returns_at_supportable
+    st.dataframe(pd.DataFrame({
+        "": ["Price", "Loan", "Equity", "Going-in cap rate", "Year-1 cash on cash", "Average cash on cash",
+             "Unlevered IRR", "Levered IRR", "Equity multiple"],
+        "At the asking price": [money0(x.price), money0(x.loan), money0(x.equity), pc(x.going_in_cap),
+                                pc(x.year1_cash_on_cash), pc(x.avg_cash_on_cash), pc(x.unlevered_irr),
+                                pc(x.levered_irr), f"{x.equity_multiple:.2f}x"],
+        "At the supportable price": [money0(y.price), money0(y.loan), money0(y.equity), pc(y.going_in_cap),
+                                     pc(y.year1_cash_on_cash), pc(y.avg_cash_on_cash), pc(y.unlevered_irr),
+                                     pc(y.levered_irr), f"{y.equity_multiple:.2f}x"]}),
+        width="stretch", hide_index=True)
+    sens = res.sensitivity
+    grid = pd.DataFrame([[pc(v, 1) for v in row] for row in sens["levered_irr"]],
+                        index=[money0(p) for p in sens["prices"]],
+                        columns=[f"Exit cap {pc(c)}" for c in sens["exit_caps"]])
+    grid.index.name = "Purchase price"
+    st.markdown("**Levered IRR by purchase price and exit cap rate**")
+    st.dataframe(grid, width="stretch")
+    if res.stress:
+        z = res.stress
+        st.error(T(f"TENANT STRESS: if Suite {z['suite']} uses its termination right on {z['termination_date']}, "
+                   f"year-{z['year']} DSCR on the sized loan falls from {z['base_dscr']:.2f}x to "
+                   f"{z['stressed_dscr']:.2f}x with the space vacant. The suite is "
+                   f"{pc(z['share_of_area'], 1)} of the area and {pc(z['share_of_base_rent'], 1)} of base rent."))
+    st.markdown("**Risks and flags**")
+    for f in res.flags:
+        st.markdown(f"- {T(f)}")
+
+    # ---- assumptions (recalculate)
+    with st.expander("Buyer assumptions (change one and every figure above reruns)"):
+        cur = a.model_dump()
+        c = st.columns(3)
+        spec = [("vacancy_pct", "Vacancy and credit loss %", 0.0, 25.0, 0.5),
+                ("mgmt_fee_pct", "Management fee %", 0.0, 10.0, 0.5),
+                ("target_cap", "Target going-in cap %", 3.0, 12.0, 0.25),
+                ("exit_cap", "Exit cap %", 3.0, 12.0, 0.25),
+                ("rent_growth", "Rent growth %", 0.0, 10.0, 0.5),
+                ("expense_growth", "Expense growth %", 0.0, 10.0, 0.5)]
+        new = {k: c[i % 3].number_input(label, lo, hi, float(cur[k]) * 100, step, key=f"acq-as-{k}")
+               for i, (k, label, lo, hi, step) in enumerate(spec)}
+        if st.button("Recalculate", key="acq-recalc"):
+            ss["acq_assumptions"] = {k: str(round(v / 100, 6)) for k, v in new.items()}
+            st.rerun()
+        if ss.get("acq_assumptions"):
+            st.caption("These are not the policy defaults.")
+
+    # ---- deliverables
+    st.subheader("7. Deliverables")
+    notes = [f"{lease_ai.LABELS[d.field]}: {d.action} by {d.reviewer}"
+             + (f" (value {d.value}; {d.reason})" if d.action == "correct" else "") for d in decisions.values()]
+    d1, d2 = st.columns(2)
+    d1.download_button("Download the Excel model (formulas, blue inputs)", acq_model.build_workbook(res, ld),
+                       file_name="calder_park_acquisition_model.xlsx",
+                       mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", key="acq-xlsx")
+    d2.download_button("Download the IC brief (Markdown, cited)", acquisition.ic_brief(res, facts, notes),
+                       file_name="calder_park_ic_brief.md", mime="text/markdown", key="acq-brief")
+
+
 # ---------------------------------------------------------------------- shell
 
 demo = qp.get("demo", "home")
@@ -485,7 +751,7 @@ with st.sidebar:
                      type="primary" if slug == demo else "secondary"):
             go(slug)
     st.divider()
-    st.caption(f"MODE: {EXTRACTION_MODE}")
+    st.caption(f"MODE: {ACQUISITION_MODE if demo == 'acquisition' else EXTRACTION_MODE}")
     st.caption("SYNTHETIC DATA. All parties, accounts and amounts are fictional.")
     st.caption(f"Session {ss.sid[:8]}. Reviewer actions are stored per session and are disposable. "
                "No visitor identifiers are stored.")
@@ -493,5 +759,5 @@ with st.sidebar:
         ss.clear()
         go(demo if demo in DEMOS else None)
 
-{"liquidity": page_liquidity, "cash-flow": page_cash_flow,
- "periodic-review": page_periodic}.get(demo, page_home)()
+{"liquidity": page_liquidity, "cash-flow": page_cash_flow, "periodic-review": page_periodic,
+ "acquisition": page_acquisition}.get(demo, page_home)()

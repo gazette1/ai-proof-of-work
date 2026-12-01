@@ -7,7 +7,7 @@ Fictional teaching policy.
 from __future__ import annotations
 
 import re
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 from pydantic import BaseModel, Field
@@ -48,7 +48,9 @@ class ReviewException(BaseModel):
 class ReviewDraft(BaseModel):
     kind: str = "review"
     policy_versions: dict[str, str] = Field(default_factory=lambda: dict(POLICY_VERSIONS))
-    loan_id: str
+    loan_id: str                          # history key in the store; holds the borrower id
+    borrower_id: str = ""
+    loan_ref: str | None = None           # the loan named on the approved review
     period: str
     prior_period: str
     packet_name: str
@@ -93,9 +95,15 @@ def build_baseline(packet: Packet, facts: list[Fact]) -> dict | None:
                            "amount": str(f.amount) if f.amount is not None else None,
                            "fact_id": f.fact_id}
     by, on, borrower = fs.one("approved_by"), fs.one("approved_on"), fs.one("borrower_id")
+    loan = fs.one("loan_ref")              # two Loan lines identify no loan; neither wins
+    borrower_id = borrower.text if borrower else "UNKNOWN"
     return {
         "kind": "baseline",
-        "loan_id": borrower.text if borrower else "UNKNOWN",
+        # "loan_id" is the store's history key and keeps its original value, the borrower id, so
+        # stored sessions and the store schema are untouched. The loan itself is "loan_ref".
+        "loan_id": borrower_id,
+        "borrower_id": borrower_id,
+        "loan_ref": loan.text if loan else None,
         "period": period.text,
         "approved_by": by.text if by else None,
         "approved_on": on.day.isoformat() if on else None,
@@ -114,6 +122,7 @@ def baseline_markdown(b: dict) -> str:
            f"Source: {b['source_filename']} ({b['source_digest'][:12]}).", "",
            "| Measure | Approved value |", "| --- | ---: |"]
     out += [f"| {v['label']} | {v['display']} |" for v in b["fields"].values()]
+    out.insert(4, f"Borrower {b.get('borrower_id', b['loan_id'])}. Loan {b.get('loan_ref') or 'not identified'}.")
     out += ["", "## Action items", ""] + [f"- {a['text']}" for a in b["action_items"]]
     return "\n".join(out)
 
@@ -121,6 +130,11 @@ def baseline_markdown(b: dict) -> str:
 # -------------------------------------------------------------------- draft
 
 def _months(start: date, end: date) -> list[str]:
+    """Calendar months from start to end, or none unless the range is whole months:
+    it must begin on the first of a month and end on the last day of one. Touching
+    twelve months (Jan 31 to Dec 1) is not a twelve-month period."""
+    if start.day != 1 or (end + timedelta(days=1)).day != 1:
+        return []
     out, y, m = [], start.year, start.month
     while (y, m) <= (end.year, end.month):
         out.append(f"{y}-{m:02d}")
@@ -159,15 +173,48 @@ def build_draft(packet: Packet, facts: list[Fact], evidence_issues: list[Issue],
         if len(months) == 12:
             t12_months, end_year = months, e[:4]
         else:
-            blocking.append("The operating statement does not cover a valid 12-month period. "
-                            "Request a trailing-12-month statement.")
+            blocking.append("The operating statement does not cover 12 complete months (first day of a month "
+                            "through the last day of the twelfth). Request a trailing-12-month statement.")
     period = f"FY{end_year}" if end_year else "UNKNOWN"
-    d = ReviewDraft(loan_id=baseline["loan_id"], period=period, prior_period=baseline["period"],
+    borrower = baseline.get("borrower_id", baseline["loan_id"])
+    loan = baseline.get("loan_ref")
+    d = ReviewDraft(loan_id=baseline["loan_id"], borrower_id=borrower, loan_ref=loan, period=period, prior_period=baseline["period"],
                     packet_name=packet.name, packet_hash=packet.packet_hash)
     prior_year = re.fullmatch(r"FY(\d{4})", baseline["period"] or "")
     if end_year and prior_year and int(end_year) <= int(prior_year.group(1)):
         blocking.append(f"New evidence is for {period}, which is not later than the approved "
                         f"{baseline['period']} review. A periodic review needs a later reporting period.")
+
+    # --- borrower binding: current documents must belong to the borrower of the approved review.
+    # Agreeing with each other is not enough.
+    term_borrowers = {f.text for f in fs.find("borrower_id", "facility_terms")}
+    if borrower == "UNKNOWN":
+        blocking.append("The approved review does not identify its borrower, so current documents cannot be "
+                        "tied to it.")
+    wrong_terms = bool(term_borrowers) and term_borrowers != {borrower}
+    if wrong_terms:
+        blocking.append(f"The facility terms name borrower {', '.join(sorted(term_borrowers))}; the approved "
+                        f"review is for {borrower}. Request the terms for this facility.")
+    wrong_ops = bool(ops) and op_obligors != {borrower}
+    pay_obligors = {f.subject for f in pays}
+    wrong_pays = bool(pays) and pay_obligors != {borrower}
+
+    # --- loan binding: the right borrower is not enough. The schedule must carry exactly one loan id
+    # and it must be the loan on the approved review; the facility terms must not name another loan.
+    def ids(values) -> str:
+        return ", ".join(sorted(v or "(blank)" for v in values))
+
+    pay_loans = {f.text or "" for f in pays}
+    term_loans = {f.text for f in fs.find("loan_ref", "facility_terms")}
+    if not loan:
+        blocking.append("The approved review does not identify its loan (it needs exactly one Loan line), so "
+                        "the debt schedule and facility terms cannot be tied to it. Debt service and DSCR are "
+                        "blocked.")
+    wrong_loan = bool(pays) and pay_loans != {loan}
+    wrong_terms_loan = bool(loan) and bool(term_loans) and term_loans != {loan}
+    if wrong_terms_loan:
+        blocking.append(f"The facility terms name loan {ids(term_loans)}; the approved review is for loan "
+                        f"{loan}. Request the terms for this loan.")
 
     # --- NOI
     p_amt, p_txt, p_ids = _prior(baseline, "noi")
@@ -176,6 +223,10 @@ def build_draft(packet: Packet, facts: list[Fact], evidence_issues: list[Issue],
     bad_cat = [f for f in ops if f.attrs.get("category") not in ("income", "expense")]
     if not ops:
         blocking.append("Operating statement missing. NOI cannot be computed. Request the T-12 statement.")
+        row.status, row.draft_text = "BLOCKED", "Not computed"
+    elif wrong_ops:
+        blocking.append(f"The operating statement is for {', '.join(sorted(op_obligors))}; this review is for "
+                        f"borrower {borrower}. NOI is blocked. Request this borrower's statement.")
         row.status, row.draft_text = "BLOCKED", "Not computed"
     elif len(op_periods) != 1 or len(op_obligors) != 1 or bad_cat or any(f.amount < 0 for f in ops):
         blocking.append("Operating statement mixes periods or obligors, or has unknown categories or "
@@ -198,8 +249,21 @@ def build_draft(packet: Packet, facts: list[Fact], evidence_issues: list[Issue],
     row = DiffRow(key="debt_service", label="Annual property debt service", unit="USD",
                   prior=p_amt, prior_text=p_txt, prior_fact_ids=p_ids)
     pay_months = sorted(f.period for f in pays)
-    pay_obligors = {f.subject for f in pays}
-    if any(f.amount < 0 for f in pays):
+    if wrong_pays:
+        blocking.append(f"The debt schedule is for {', '.join(sorted(pay_obligors))}; this review is for "
+                        f"borrower {borrower}. Debt service is blocked. Request this borrower's schedule.")
+        row.status, row.draft_text = "BLOCKED", "Not computed"
+    elif wrong_loan:
+        if loan and len(pay_loans) > 1:
+            blocking.append(f"The debt schedule mixes more than one loan ({ids(pay_loans)}); the approved "
+                            f"review is for loan {loan}. Debt service and DSCR are blocked. Request a "
+                            "schedule for this loan only.")
+        elif loan:
+            blocking.append(f"The debt schedule is for loan {ids(pay_loans)}; the approved review is for "
+                            f"loan {loan}. Debt service and DSCR are blocked. Request this loan's schedule.")
+        row.status, row.draft_text = "BLOCKED", "Not computed"
+        row.reason = "The debt schedule is not tied to the loan on the approved review."
+    elif any(f.amount < 0 for f in pays):
         blocking.append("The debt schedule has a negative payment. Debt service is blocked.")
         row.status, row.draft_text = "BLOCKED", "Not computed"
     elif not pays:
@@ -223,6 +287,12 @@ def build_draft(packet: Packet, facts: list[Fact], evidence_issues: list[Issue],
     dscr = None
     if noi is None or ds is None:
         row.status, row.draft_text = "BLOCKED", "Blocked: an input is missing"
+    elif wrong_terms:
+        row.status, row.draft_text = "BLOCKED", "Blocked: facility terms are for another borrower"
+        row.reason = "The covenant minimum comes from the facility terms, which name a different borrower."
+    elif wrong_terms_loan:
+        row.status, row.draft_text = "BLOCKED", "Blocked: facility terms are for another loan"
+        row.reason = "The covenant minimum comes from the facility terms, which name a different loan."
     elif not t12_months:
         row.status, row.draft_text = "BLOCKED", "Blocked: no valid 12-month period"
         row.reason = "The operating statement period is not a valid 12 months, so no annual ratio is stated."
@@ -237,6 +307,7 @@ def build_draft(packet: Packet, facts: list[Fact], evidence_issues: list[Issue],
         blocking.append("Property debt service is zero. DSCR is undefined.")
         row.status, row.draft_text = "BLOCKED", "N/A"
     else:
+        exact = noi / ds                     # the covenant is tested on this, never on the displayed value
         dscr = divide(noi, ds)
         row.draft, row.draft_text = dscr, f"{usd(noi)} / {usd(ds)} = {ratio(dscr)}"
         row.draft_fact_ids = d.row("noi").draft_fact_ids + d.row("debt_service").draft_fact_ids
@@ -244,12 +315,14 @@ def build_draft(packet: Packet, facts: list[Fact], evidence_issues: list[Issue],
         row.reason = f"NOI and debt service cover the same 12 months ({t12_months[0]} to {t12_months[-1]}) and obligor."
         if min_dscr is None:
             blocking.append("Minimum property DSCR was not found in the facility terms. The covenant test cannot run.")
-        elif dscr < min_dscr.amount:
+        elif exact < min_dscr.amount:
             row.draft_fact_ids.append(min_dscr.fact_id)
             row.status = "CHANGED; EXCEPTION"
             d.exceptions.append(ReviewException(
                 exc_id="dscr_below_minimum", label="Property DSCR below minimum",
-                detail=f"Property DSCR {ratio(dscr)} is below the {ratio(min_dscr.amount)} fictional minimum.",
+                detail=f"Property DSCR {ratio(dscr)} is below the {ratio(min_dscr.amount)} fictional minimum."
+                       + ("" if exact == dscr else f" Tested on the unrounded ratio, {exact:.4f}; "
+                                                   f"{ratio(dscr)} is that figure rounded down."),
                 fact_ids=row.draft_fact_ids))
     d.rows.append(row)
 
@@ -364,7 +437,7 @@ def _narrative(d: ReviewDraft, liq, min_dscr) -> list[str]:
         s = f"Property DSCR is {ratio(r.draft)}"
         if r.change is not None:
             s += f", a change of {ratio(r.change)} from {ratio(r.prior)}"
-        if min_dscr and r.draft < min_dscr.amount:
+        if min_dscr and any(e.exc_id == "dscr_below_minimum" for e in d.exceptions):
             s += f", and is below the {ratio(min_dscr.amount)} fictional minimum. This exception is open"
         out.append(s + ".")
     elif r.status == "BLOCKED":
@@ -407,6 +480,8 @@ def review_markdown(content: dict, actions: list[dict], meta: dict) -> str:
         "Synthetic teaching example. All parties and amounts are fictional.", "",
         f"- Status: {'APPROVED REVIEW DOCUMENTING OPEN EXCEPTIONS' if approved and content['exceptions'] else meta.get('status', 'draft').upper()}",
         f"- Version: {meta.get('version_id')} | Parent: {meta.get('parent_version')}",
+        f"- Borrower: {content.get('borrower_id') or content.get('loan_id')} | "
+        f"Loan: {content.get('loan_ref') or 'not identified'}",
         f"- Packet: {content['packet_name']} | hash {content['packet_hash']}",
         f"- Policy versions: {', '.join(f'{k}={v}' for k, v in sorted(content['policy_versions'].items()))}",
     ]
@@ -449,6 +524,7 @@ def diff_json(content: dict, actions: list[dict], meta: dict) -> dict:
         "version": meta.get("version_id"), "parent_version": meta.get("parent_version"),
         "status": meta.get("status"), "reviewer_alias": meta.get("reviewer_alias"),
         "approved_at": meta.get("approved_at"), "reason": meta.get("reason"),
+        "borrower_id": content.get("borrower_id") or content.get("loan_id"), "loan_ref": content.get("loan_ref"),
         "period": content["period"], "prior_period": content["prior_period"],
         "packet_hash": content["packet_hash"], "policy_versions": content["policy_versions"],
         "blocking_errors": content["blocking_errors"],

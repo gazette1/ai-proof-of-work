@@ -18,6 +18,7 @@ PDF_FIELDS: dict[str, dict[str, tuple[str, str]]] = {
     "facility_terms": {
         "Borrower": ("borrower", PARTY),
         "Guarantor": ("guarantor", PARTY),
+        "Loan": ("loan_ref", TEXT),
         "Liquidity test date": ("test_date", DATE),
         "Minimum guarantor liquidity": ("min_liquidity", MONEY),
         "Liquidity policy": ("liquidity_policy", TEXT),
@@ -34,10 +35,12 @@ PDF_FIELDS: dict[str, dict[str, tuple[str, str]]] = {
     },
     "trustee_authorization": {
         "Account alias": ("account_alias", TEXT),
+        "Trustee": ("trustee", TEXT),
         "Beneficiary": ("beneficiary", TEXT),
         "Authorized amount": ("authorized_amount", MONEY),
         "Authorization date": ("authorization_date", DATE),
         "Valid through": ("valid_through", DATE),
+        "Authorization text": ("authorization_text", TEXT),
     },
     "tax_return": {
         "Taxpayer": ("taxpayer", PARTY),
@@ -51,6 +54,7 @@ PDF_FIELDS: dict[str, dict[str, tuple[str, str]]] = {
         "Partner": ("partner", PARTY),
         "Tax year": ("tax_year", TEXT),
         "Ordinary business income allocated": ("ordinary_income", MONEY),
+        "Prior-year operating distributions": ("prior_year_distributions", MONEY),
     },
     "personal_budget": {
         "Subject": ("subject", PARTY),
@@ -65,6 +69,7 @@ PDF_FIELDS: dict[str, dict[str, tuple[str, str]]] = {
         "Approved on": ("approved_on", DATE),
         "Borrower": ("borrower", PARTY),
         "Guarantor": ("guarantor", PARTY),
+        "Loan": ("loan_ref", TEXT),
         "Property description": ("property_description", TEXT),
         "Property NOI": ("prior_noi", MONEY),
         "Annual property debt service": ("prior_debt_service", MONEY),
@@ -91,6 +96,7 @@ MAX_AMOUNT = Decimal("1e13")
 KV = re.compile(r"^([A-Za-z][A-Za-z0-9 \-]{1,60}?):\s*(.+)$")
 PARTY_RE = re.compile(r"^(.*\S)\s+\(([A-Z]-\d+)\)$")
 DIST_RE = re.compile(r"^Cash distribution (\S+) paid (\d{4}-\d{2}-\d{2})$")
+CHAR_RE = re.compile(r"^Distribution (\S+) character$")
 
 
 def parse_money(s: str) -> Decimal | None:
@@ -154,6 +160,11 @@ def _extract_pdf(doc: SourceDoc) -> list[Fact]:
                 drafts.append({**base, "field": "distribution", **_typed(MONEY, raw),
                                "attrs": {"event_ref": dm.group(1)},
                                "day": parse_date(dm.group(2))})
+                continue
+            cm = CHAR_RE.match(label) if doc.doc_type == "partnership_extract" else None
+            if cm:
+                drafts.append({**base, "field": "distribution_character", "unit": "text", "text": raw,
+                               "attrs": {"event_ref": cm.group(1)}})
                 continue
             if label not in fields:
                 continue
@@ -249,6 +260,8 @@ def extract_facts(packet: Packet) -> tuple[list[Fact], list[Issue]]:
     for doc in packet.docs:
         if doc.doc_type == "unsupported" or doc.digest in seen:
             continue
+        if doc.kind == "pdf" and doc.doc_type not in PDF_FIELDS:
+            continue          # acquisition documents are read by studio/acquisition.py
         seen.add(doc.digest)
         facts += _extract_pdf(doc) if doc.kind == "pdf" else _extract_csv(doc)
     return facts, validate_evidence(packet, facts)

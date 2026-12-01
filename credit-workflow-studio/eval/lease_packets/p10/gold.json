@@ -1,0 +1,201 @@
+{
+  "id": "p10",
+  "description": "Triple net retail lease followed by a three-page amendment and restatement (keyed as kind amendment) that expands and redesignates the premises, restates the original commencement date, extends the term, sets a dated rent step schedule, and replaces a no-termination clause with a conditional termination option.",
+  "traps": [
+    "amendment_and_restatement_kind_is_ambiguous_keyed_as_amendment",
+    "rent_step_schedule_current_rent_depends_on_date",
+    "termination_right_with_conditions_fixed_date_notice_and_dollar_fee",
+    "restated_lease_recites_original_area_and_lease_date_distractors",
+    "original_commencement_date_restated_in_amendment",
+    "two_suites_combined_and_designated_suite_140",
+    "rent_effective_date_differs_from_document_date",
+    "original_lease_says_no_termination_right_restatement_grants_one",
+    "deposit_stated_as_new_total"
+  ],
+  "documents": [
+    {
+      "file": "01_lease.txt",
+      "kind": "lease",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2018-05-09",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Marigold Veterinary Partners, PLLC (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "140",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "found",
+          "value": "3850",
+          "page": 1
+        },
+        "commencement_date": {
+          "status": "found",
+          "value": "2018-08-01",
+          "page": 1
+        },
+        "expiration_date": {
+          "status": "found",
+          "value": "2028-07-31",
+          "page": 1
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "24.00",
+          "page": 1
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "7700.00",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "not_stated"
+        },
+        "pro_rata_share": {
+          "status": "found",
+          "value": "5.00",
+          "page": 2
+        },
+        "expense_recovery": {
+          "status": "found",
+          "value": "NNN",
+          "page": 2
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "not_stated"
+        },
+        "termination_option": {
+          "status": "found",
+          "value": "none",
+          "page": 2
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "not_stated"
+        },
+        "termination_fee": {
+          "status": "not_stated"
+        },
+        "security_deposit": {
+          "status": "found",
+          "value": "15400.00",
+          "page": 2
+        },
+        "amendment_controls": {
+          "status": "not_stated"
+        }
+      }
+    },
+    {
+      "file": "02_amendment.txt",
+      "kind": "amendment",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2024-03-15",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Marigold Veterinary Partners, PLLC (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "140",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "found",
+          "value": "6100",
+          "page": 1
+        },
+        "commencement_date": {
+          "status": "found",
+          "value": "2018-08-01",
+          "page": 1
+        },
+        "expiration_date": {
+          "status": "found",
+          "value": "2034-07-31",
+          "page": 1
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "26.00",
+          "page": 2
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "13216.67",
+          "page": 2
+        },
+        "rent_effective_date": {
+          "status": "found",
+          "value": "2024-06-01",
+          "page": 2
+        },
+        "pro_rata_share": {
+          "status": "found",
+          "value": "7.92",
+          "page": 2
+        },
+        "expense_recovery": {
+          "status": "found",
+          "value": "NNN",
+          "page": 2
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "not_stated"
+        },
+        "termination_option": {
+          "status": "found",
+          "value": "Tenant may terminate effective July 31, 2030 on not less than nine months prior written notice, provided no Event of Default exists, neither Tenant nor an affiliate opens or operates a veterinary practice within five miles during the following twelve months, and Tenant pays a termination fee of $85,000.00.",
+          "page": 3
+        },
+        "termination_effective_date": {
+          "status": "found",
+          "value": "2030-07-31",
+          "page": 3
+        },
+        "termination_notice": {
+          "status": "found",
+          "value": "9 months prior written notice",
+          "page": 3
+        },
+        "termination_fee": {
+          "status": "found",
+          "value": "85000.00 termination fee, paid with the notice",
+          "page": 3
+        },
+        "security_deposit": {
+          "status": "found",
+          "value": "26433.34",
+          "page": 2
+        },
+        "amendment_controls": {
+          "status": "found",
+          "value": "yes",
+          "page": 1
+        }
+      }
+    }
+  ]
+}

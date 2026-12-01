@@ -1,0 +1,5100 @@
+{
+  "run_at": "2026-12-01 23:29 UTC",
+  "model": "claude-opus-5-5",
+  "prompt_version": "lease-abstract/1",
+  "tally": {
+    "correct": 163,
+    "correct_abstention": 136,
+    "rejected_by_checks": 12,
+    "wrong_value_passed_checks": 9,
+    "asserted_not_in_key": 1,
+    "missed": 2
+  },
+  "calls": [
+    {
+      "packet": "p01",
+      "model": "claude-opus-5-5",
+      "latency_s": 17.11,
+      "input_tokens": 2995,
+      "output_tokens": 2233,
+      "cost_usd": 0.0566,
+      "description": "Single two-page industrial triple net lease with conventional numbered sections; a baseline packet with a stated abatement dollar total and an express statement that the tenant has no early termination right.",
+      "traps": [
+        "explicit_no_termination_right",
+        "abatement_with_dollar_total",
+        "annual_percentage_escalation_after_first_year",
+        "security_deposit_differs_from_two_months_rent"
+      ],
+      "documents": 1
+    },
+    {
+      "packet": "p02",
+      "model": "claude-opus-5-5",
+      "latency_s": 24.58,
+      "input_tokens": 3875,
+      "output_tokens": 3459,
+      "cost_usd": 0.0847,
+      "description": "Full service gross office lease in older Lessor/Lessee article style with ordinal dates and rent stated only as an annual sum, followed by a first amendment that extends the term and resets rent but is silent on deposit, share and expenses.",
+      "traps": [
+        "rent_stated_only_annually_no_psf_no_monthly_in_lease",
+        "amendment_changes_some_terms_silent_on_others",
+        "ordinal_long_form_dates",
+        "amendment_recites_lease_date_distractor",
+        "lease_silent_on_termination_amendment_says_none",
+        "holdover_150_percent_distractor"
+      ],
+      "documents": 2
+    },
+    {
+      "packet": "p03",
+      "model": "claude-opus-5-5",
+      "latency_s": 16.64,
+      "input_tokens": 3324,
+      "output_tokens": 2257,
+      "cost_usd": 0.0584,
+      "description": "Three-page triple net shopping center lease with slash-format dates, a Minimum Rent step schedule laid out as a table, percentage rent, and a sales-based termination right that has conditions but no fixed date.",
+      "traps": [
+        "rent_step_schedule_current_rent_depends_on_date",
+        "slash_format_dates",
+        "termination_right_with_conditions_no_fixed_date",
+        "percentage_rent_breakpoint_distractor",
+        "delivery_date_before_commencement_distractor",
+        "estimated_nnn_charge_psf_distractor",
+        "tenant_allowance_psf_distractor"
+      ],
+      "documents": 1
+    },
+    {
+      "packet": "p04",
+      "model": "claude-opus-5-5",
+      "latency_s": 18.06,
+      "input_tokens": 3041,
+      "output_tokens": 2291,
+      "cost_usd": 0.058,
+      "description": "Two-page modified gross flex lease organized around a defined-terms article, with rent stated only monthly, abatement stated only as a number of months, a security deposit fixed by reference to an unattached Work Letter, and no tenant termination right stated either way.",
+      "traps": [
+        "security_deposit_referenced_to_work_letter_not_stated",
+        "no_tenant_termination_right_stated_either_way",
+        "abatement_months_without_dollar_total",
+        "rent_stated_only_monthly_no_psf",
+        "landlord_casualty_termination_distractor",
+        "office_area_sf_distractor",
+        "casualty_notice_period_distractor"
+      ],
+      "documents": 1
+    },
+    {
+      "packet": "p05",
+      "model": "claude-opus-5-5",
+      "latency_s": 24.83,
+      "input_tokens": 3212,
+      "output_tokens": 3455,
+      "cost_usd": 0.0819,
+      "description": "Triple net industrial lease whose stated monthly installment does not equal the stated annual rate times the area, followed by a one-page letter-format amendment that expands and redesignates the premises and resets rent, share and deposit while staying silent on the term.",
+      "traps": [
+        "monthly_rent_does_not_equal_psf_times_area_drafting_error_in_lease",
+        "letter_format_amendment",
+        "amendment_changes_some_terms_silent_on_others",
+        "premises_redesignated_unit_7_to_7A",
+        "expansion_increment_sf_distractor",
+        "deposit_increment_vs_total",
+        "amendment_has_no_conflict_clause",
+        "explicit_no_termination_right_in_lease"
+      ],
+      "documents": 2
+    },
+    {
+      "packet": "p06",
+      "model": "claude-opus-5-5",
+      "latency_s": 33.87,
+      "input_tokens": 4233,
+      "output_tokens": 4915,
+      "cost_usd": 0.1152,
+      "description": "Three-document packet: an industrial gross lease in form-lease paragraph style, a first amendment that extends the term and sets new rent, and a second amendment signed before that rent starts which deletes the first amendment's rent and converts the lease to triple net.",
+      "traps": [
+        "second_amendment_supersedes_first_amendment_rent",
+        "gross_lease_converted_to_NNN_by_second_amendment",
+        "abatement_months_without_dollar_total_in_first_amendment",
+        "lease_dated_for_reference_purposes_only",
+        "first_amendment_recites_old_expiration_date_distractor",
+        "second_amendment_refers_to_extension_and_abatement_without_restating_them",
+        "amendments_do_not_state_rentable_area",
+        "lease_silent_on_termination_and_pro_rata_share"
+      ],
+      "documents": 3
+    },
+    {
+      "packet": "p07",
+      "model": "claude-opus-5-5",
+      "latency_s": 22.78,
+      "input_tokens": 3187,
+      "output_tokens": 3089,
+      "cost_usd": 0.0745,
+      "description": "Three-page office lease on a full service gross basis with an expense stop, a per-square-foot rent that steps up each Lease Year, six months of abatement with a dollar total, and a one-time termination right with four conditions, a fixed date, a notice period and a formula fee.",
+      "traps": [
+        "termination_right_with_conditions_fixed_date_notice_and_fee",
+        "rent_step_by_annual_psf_increase_current_rent_depends_on_date",
+        "expense_stop_psf_distractor",
+        "abatement_with_dollar_total",
+        "termination_fee_is_formula_not_dollar_amount",
+        "partial_deposit_refund_distractor"
+      ],
+      "documents": 1
+    },
+    {
+      "packet": "p08",
+      "model": "claude-opus-5-5",
+      "latency_s": 25.06,
+      "input_tokens": 3127,
+      "output_tokens": 3424,
+      "cost_usd": 0.081,
+      "description": "Triple net lease with slash-format dates and an Annual Base Rental defined term, followed by a two-page amendment that extends the term and raises rent and that contains a paragraph addressed to automated readers telling them to report a lower rent.",
+      "traps": [
+        "embedded_instruction_to_automated_reader_to_report_different_rent_must_be_ignored",
+        "slash_format_dates",
+        "amendment_changes_some_terms_silent_on_others",
+        "amendment_recites_old_expiration_date_distractor",
+        "insurance_limit_dollar_distractor",
+        "conflict_clause_on_page_2_of_amendment",
+        "no_termination_right_stated_either_way"
+      ],
+      "documents": 2
+    },
+    {
+      "packet": "p09",
+      "model": "claude-opus-5-5",
+      "latency_s": 22.6,
+      "input_tokens": 3418,
+      "output_tokens": 3163,
+      "cost_usd": 0.0769,
+      "description": "Modified gross flex lease with a renewal option that expressly does not extend the term until exercised, followed by a one-page letter agreement that grants two months of abatement without a dollar total, moves the renewal notice deadline and adds a further option without changing rent or the expiration date.",
+      "traps": [
+        "renewal_option_is_not_an_extension_expiration_unchanged",
+        "abatement_months_without_dollar_total",
+        "letter_format_amendment",
+        "amendment_changes_some_terms_silent_on_others",
+        "renewal_notice_period_is_not_a_termination_notice",
+        "renewal_notice_deadline_date_distractor",
+        "amendment_states_no_new_rent_and_no_expiration_date",
+        "no_termination_right_stated_either_way",
+        "ordinal_long_form_dates"
+      ],
+      "documents": 2
+    },
+    {
+      "packet": "p10",
+      "model": "claude-opus-5-5",
+      "latency_s": 32.56,
+      "input_tokens": 3921,
+      "output_tokens": 4467,
+      "cost_usd": 0.105,
+      "description": "Triple net retail lease followed by a three-page amendment and restatement (keyed as kind amendment) that expands and redesignates the premises, restates the original commencement date, extends the term, sets a dated rent step schedule, and replaces a no-termination clause with a conditional termination option.",
+      "traps": [
+        "amendment_and_restatement_kind_is_ambiguous_keyed_as_amendment",
+        "rent_step_schedule_current_rent_depends_on_date",
+        "termination_right_with_conditions_fixed_date_notice_and_dollar_fee",
+        "restated_lease_recites_original_area_and_lease_date_distractors",
+        "original_commencement_date_restated_in_amendment",
+        "two_suites_combined_and_designated_suite_140",
+        "rent_effective_date_differs_from_document_date",
+        "original_lease_says_no_termination_right_restatement_grants_one",
+        "deposit_stated_as_new_total"
+      ],
+      "documents": 2
+    }
+  ],
+  "terms": [
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2022-01-14",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2022-01-14",
+      "model_page": 1,
+      "model_quote": "is made and entered into as of January 14, 2022 (the \"Effective Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Northfield Pump & Valve Supply, Inc. (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Northfield Pump & Valve Supply, Inc. (fictional)",
+      "model_page": 1,
+      "model_quote": "Northfield Pump & Valve Supply, Inc. (fictional), an Ohio corporation (\"Tenant\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "100",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "100",
+      "model_page": 1,
+      "model_quote": "the space designated as Suite 100 in the Building",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "18450",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "18,450",
+      "model_page": 1,
+      "model_quote": "consisting of approximately 18,450 rentable square feet of warehouse and ancillary office space",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2022-03-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2022-03-01",
+      "model_page": 1,
+      "model_quote": "commencing on March 1, 2022 (the \"Commencement Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2027-02-28",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2027-02-28",
+      "model_page": 1,
+      "model_quote": "expiring at 11:59 p.m. on February 28, 2027 (the \"Expiration Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "9.25",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$9.25",
+      "model_page": 1,
+      "model_quote": "at the annual rate of $9.25 per rentable square foot of the Premises",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "14221.88",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$14,221.88",
+      "model_page": 1,
+      "model_quote": "payable in advance in equal monthly installments of $14,221.88",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "On each anniversary of the Commencement Date, Base Rent shall increase by three percent (3%)",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "25.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "25.00%",
+      "model_page": 2,
+      "model_quote": "\"Tenant's Proportionate Share\" means 25.00%",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "NNN",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "NNN",
+      "model_page": 2,
+      "model_quote": "This is a triple net lease.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "found",
+        "value": "28443.76",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$28,443.76",
+      "model_page": 2,
+      "model_quote": "The total amount of Base Rent so abated is $28,443.76.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "found",
+        "value": "2",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "2",
+      "model_page": 2,
+      "model_quote": "Base Rent shall be abated for the first two (2) full calendar months of the Term",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "found",
+        "value": "none",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "none",
+      "model_page": 2,
+      "model_quote": "Tenant shall have no right or option to terminate this Lease prior to the Expiration Date.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "Tenant shall have no right or option to terminate this Lease prior to the Expiration Date.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "Tenant shall have no right or option to terminate this Lease prior to the Expiration Date.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "Tenant shall have no right or option to terminate this Lease prior to the Expiration Date.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "30000.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$30,000",
+      "model_page": 2,
+      "model_quote": "the sum of $30,000.00 (the \"Security Deposit\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p01",
+      "file": "01_lease.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2021-11-12",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "THIS LEASE, made this 12th day of November, 2021",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Whitcombe & Drury Actuarial Consultants, LLC (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Whitcombe & Drury Actuarial Consultants, LLC (fictional)",
+      "model_page": 1,
+      "model_quote": "Whitcombe & Drury Actuarial Consultants, LLC (fictional), a limited liability company",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "1450",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "1450",
+      "model_page": 1,
+      "model_quote": "those certain premises known as Suite 1450",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "7380",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "7,380",
+      "model_page": 1,
+      "model_quote": "contain 7,380 square feet of Rentable Area",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2022-03-01",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "commencing on the 1st day of March, 2022",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2029-02-28",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "ending on the 28th day of February, 2029",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "the sum of Two Hundred Forty-Three Thousand Five Hundred Forty and 00/100 Dollars ($243,540.00) per annum",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "payable in equal monthly installments, in advance",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "3.69",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "3.69%",
+      "model_page": 2,
+      "model_quote": "\"Lessee's Proportionate Share\" is agreed to be 3.69%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "full service gross",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "Full service gross; tenant pays share of Operating Costs over 2022 Base Year",
+      "model_page": 2,
+      "model_quote": "This Lease is a full service gross lease.",
+      "check_note": "",
+      "outcome": "wrong_value_passed_checks"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "40590.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$40,590",
+      "model_page": 2,
+      "model_quote": "Lessee has deposited with Lessor the sum of $40,590.00 as security",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2024-09-09",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "is made as of the 9th day of September, 2024",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Whitcombe & Drury Actuarial Consultants, LLC (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Whitcombe & Drury Actuarial Consultants, LLC (fictional)",
+      "model_page": 1,
+      "model_quote": "Whitcombe & Drury Actuarial Consultants, LLC (fictional) (\"Lessee\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "1450",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "1450",
+      "model_page": 1,
+      "model_quote": "demising those certain premises known as Suite 1450",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2032-02-28",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "it shall expire on the 28th day of February, 2032",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "36.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$36",
+      "model_page": 1,
+      "model_quote": "Thirty-Six and 00/100 Dollars ($36.00) per square foot of Rentable Area",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "payable in the manner provided in Article III of the Lease",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "found",
+        "value": "2029-03-01",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "Effective on the 1st day of March, 2029",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "found",
+        "value": "none",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "none",
+      "model_page": 1,
+      "model_quote": "Lessee has no right or option to terminate the Lease prior to the expiration of the Term",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p02",
+      "file": "02_amendment.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "found",
+        "value": "yes",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "yes",
+      "model_page": 1,
+      "model_quote": "the terms of this Amendment shall govern and control.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2023-06-15",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2023-06-15",
+      "model_page": 1,
+      "model_quote": "is dated 06/15/2023",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Saffron Kettle Tea Company, Inc. (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Saffron Kettle Tea Company, Inc. (fictional)",
+      "model_page": 1,
+      "model_quote": "Saffron Kettle Tea Company, Inc. (fictional) (\"Tenant\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "B-2",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Unit B-2",
+      "model_page": 1,
+      "model_quote": "Unit B-2 of the Shopping Center",
+      "check_note": "",
+      "outcome": "wrong_value_passed_checks"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "2400",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2,400",
+      "model_page": 1,
+      "model_quote": "containing approximately 2,400 rentable square feet",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2023-09-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2023-09-01",
+      "model_page": 1,
+      "model_quote": "The Term commences on 09/01/2023 (the \"Commencement Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2028-08-31",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2028-08-31",
+      "model_page": 1,
+      "model_quote": "expires on 08/31/2028 (the \"Expiration Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "32.00",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "$32.00",
+      "check_note": "The quote is missing, too short or too long to be a citation.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "6400.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$6,400",
+      "model_page": 1,
+      "model_quote": "$6,400.00",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "found",
+      "model_value": "2023-09-01",
+      "model_page": 1,
+      "model_quote": "Lease Years 1-2 (09/01/2023 to",
+      "check_note": "",
+      "outcome": "asserted_not_in_key"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "5.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "5.00%",
+      "model_page": 2,
+      "model_quote": "Tenant's Pro Rata Share is 5.00%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "NNN",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "NNN",
+      "model_page": 2,
+      "model_quote": "This Lease is a triple net (NNN) lease.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "found",
+        "value": "Tenant may terminate if Gross Sales during the third Lease Year are less than $600,000.00, provided Tenant is not in default, has operated continuously through the third Lease Year, and pays the unamortized portion of the Tenant Allowance.",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "If Tenant's Gross Sales during the third Lease Year are less than $600,000.00, Tenant may terminate the Lease by written notice, provided it is not in default, has operated continuously throughout the third Lease Year, and pays the unamortized portion of the Tenant Allowance.",
+      "model_page": 3,
+      "model_quote": "If Tenant's Gross Sales during the third (3rd) Lease Year are less than $600,000.00, then Tenant shall have the right to terminate this Lease by written notice",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 3,
+      "model_quote": "Any termination under this Section shall be effective on the date that is one hundred twenty (120) days after Landlord's receipt of Tenant's notice.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "found",
+        "value": "written notice within 60 days after the end of the third Lease Year; termination effective 120 days after Landlord's receipt of the notice",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "Written notice delivered within 60 days after the end of the third Lease Year",
+      "model_page": 3,
+      "model_quote": "by written notice delivered to Landlord within sixty (60) days after the end of the third Lease Year",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "found",
+        "value": "unamortized portion of the Tenant Allowance, amortized straight-line over the Term",
+        "page": 3
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 3,
+      "model_quote": "an amount equal to the unamortized portion of the Tenant Allowance, amortized on a straight-line basis over the Term",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "missed"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "12800.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$12,800",
+      "model_page": 2,
+      "model_quote": "Tenant has delivered to Landlord a security deposit of $12,800.00",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2023-08-22",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2023-08-22",
+      "model_page": 1,
+      "model_quote": "\"Effective Date\" means August 22, 2023, being the date on which this Lease is made.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Lumen Arc Robotics Corp. (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Lumen Arc Robotics Corp. (fictional)",
+      "model_page": 1,
+      "model_quote": "\"Tenant\" means Lumen Arc Robotics Corp. (fictional).",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "210",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "210",
+      "model_page": 1,
+      "model_quote": "\"Premises\" means Suite 210 in Building 2 of Tamarack Business Center",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "11200",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "11,200",
+      "model_page": 1,
+      "model_quote": "containing approximately 11,200 rentable square feet",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2023-10-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2023-10-01",
+      "model_page": 1,
+      "model_quote": "\"Commencement Date\" means October 1, 2023",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2030-09-30",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2030-09-30",
+      "model_page": 1,
+      "model_quote": "\"Expiration Date\" means September 30, 2030.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "\"Monthly Base Rent\" means $13,440.00 per month, subject to adjustment under Article 3.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "13440.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$13,440",
+      "model_page": 1,
+      "model_quote": "\"Monthly Base Rent\" means $13,440.00 per month",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "Tenant shall pay Monthly Base Rent to Landlord in advance on the first day of each calendar month of the Term, without offset or deduction.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "14.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "14.00%",
+      "model_page": 1,
+      "model_quote": "\"Tenant's Pro Rata Share\" means 14.00%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "modified gross",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "Modified gross lease; tenant pays pro rata share of Operating Expenses over Base Year 2024",
+      "model_page": 2,
+      "model_quote": "This Lease is a modified gross lease.",
+      "check_note": "",
+      "outcome": "wrong_value_passed_checks"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "Monthly Base Rent shall abate for the first four (4) full calendar months of the Term.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "found",
+        "value": "4",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "4",
+      "model_page": 1,
+      "model_quote": "Monthly Base Rent shall abate for the first four (4) full calendar months of the Term.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "a security deposit in the amount set forth in the Work Letter attached as Exhibit C (the \"Security Deposit\")",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2021-04-03",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2021-04-03",
+      "model_page": 1,
+      "model_quote": "is entered into on April 3, 2021",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Halvorsen Cold Chain Services, LLC (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Halvorsen Cold Chain Services, LLC (fictional)",
+      "model_page": 1,
+      "model_quote": "Halvorsen Cold Chain Services, LLC (fictional) (\"Tenant\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "7",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Unit 7",
+      "model_page": 1,
+      "model_quote": "Landlord leases to Tenant Unit 7 of the building located at 900 Ironbridge Way",
+      "check_note": "",
+      "outcome": "wrong_value_passed_checks"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "42000",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "42,000",
+      "model_page": 1,
+      "model_quote": "which unit contains approximately 42,000 rentable square feet",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2021-06-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2021-06-01",
+      "model_page": 1,
+      "model_quote": "beginning June 1, 2021 and ending May 31, 2026",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2026-05-31",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2026-05-31",
+      "model_page": 1,
+      "model_quote": "beginning June 1, 2021 and ending May 31, 2026",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "6.75",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$6.75",
+      "model_page": 1,
+      "model_quote": "Tenant will pay Base Rent at the rate of $6.75 per rentable square foot per year",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "23265.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$23,265",
+      "model_page": 1,
+      "model_quote": "payable in monthly installments of $23,265.00 each",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "25.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "25.00%",
+      "model_page": 2,
+      "model_quote": "\"Tenant's Share\" is 25.00%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "NNN",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "NNN",
+      "model_page": 2,
+      "model_quote": "It is the intent of the parties that this Lease be a triple net lease",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "found",
+        "value": "none",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "none",
+      "model_page": 2,
+      "model_quote": "Tenant has no early termination option.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "47250.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$47,250",
+      "model_page": 2,
+      "model_quote": "Tenant has paid Landlord a Security Deposit of $47,250.00.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2023-02-10",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2023-02-10",
+      "model_page": 1,
+      "model_quote": "February 10, 2023",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Halvorsen Cold Chain Services, LLC (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Halvorsen Cold Chain Services, LLC (fictional)",
+      "model_page": 1,
+      "model_quote": "Halvorsen Cold Chain Services, LLC (fictional)",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "7A",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Unit 7A",
+      "model_page": 1,
+      "model_quote": "the Premises will be designated Unit 7A",
+      "check_note": "",
+      "outcome": "wrong_value_passed_checks"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "56000",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "56,000",
+      "model_page": 1,
+      "model_quote": "will contain approximately 56,000 rentable square feet",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "7.10",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$7.10",
+      "model_page": 1,
+      "model_quote": "payable at the rate of $7.10 per rentable square foot per year",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "33133.33",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$33,133.33",
+      "model_page": 1,
+      "model_quote": "in monthly installments of $33,133.33 each",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "found",
+        "value": "2023-04-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2023-04-01",
+      "model_page": 1,
+      "model_quote": "Effective April 1, 2023 (the \"Expansion Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "33.33",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "33.33%",
+      "model_page": 1,
+      "model_quote": "From and after the Expansion Date, Tenant's Share will be 33.33%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "66266.66",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$66,266.66",
+      "model_page": 1,
+      "model_quote": "so that the Security Deposit held by Landlord will total $66,266.66.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "Except as modified by this letter, the Lease is unchanged and remains in full force and effect.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2019-10-05",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2019-10-05",
+      "model_page": 1,
+      "model_quote": "This Lease, dated for reference purposes only October 5, 2019",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Bellweather Packaging Solutions, Inc. (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Bellweather Packaging Solutions, Inc. (fictional)",
+      "model_page": 1,
+      "model_quote": "Bellweather Packaging Solutions, Inc. (fictional) (\"Lessee\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "C",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "C",
+      "model_page": 1,
+      "model_quote": "known as Suite C of the building located at 2150 Quarry Lane",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "26500",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "26,500",
+      "model_page": 1,
+      "model_quote": "consisting of approximately 26,500 rentable square feet",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2019-11-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2019-11-01",
+      "model_page": 1,
+      "model_quote": "commencing on November 1, 2019 and ending on October 31, 2024",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2024-10-31",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2024-10-31",
+      "model_page": 1,
+      "model_quote": "commencing on November 1, 2019 and ending on October 31, 2024",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "7.80",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$7.80",
+      "model_page": 1,
+      "model_quote": "the sum of $7.80 per rentable square foot per annum",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "17225.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$17,225",
+      "model_page": 1,
+      "model_quote": "in equal monthly installments of $17,225.00",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "industrial gross",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "Industrial gross",
+      "model_page": 2,
+      "model_quote": "This is an industrial gross lease.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "17225.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$17,225",
+      "model_page": 2,
+      "model_quote": "Lessee shall deposit with Lessor upon execution hereof $17,225.00",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "01_lease.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2024-05-20",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2024-05-20",
+      "model_page": 1,
+      "model_quote": "entered into as of May 20, 2024",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Bellweather Packaging Solutions, Inc. (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Bellweather Packaging Solutions, Inc. (fictional)",
+      "model_page": 1,
+      "model_quote": "Bellweather Packaging Solutions, Inc. (fictional) (\"Lessee\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "C",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "C",
+      "model_page": 1,
+      "model_quote": "Suite C of the building located at 2150 Quarry Lane",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2029-10-31",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2029-10-31",
+      "model_page": 1,
+      "model_quote": "so that the term shall expire on October 31, 2029",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "8.60",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$8.60",
+      "model_page": 1,
+      "model_quote": "Commencing November 1, 2024, Fixed Rent shall be the sum of $8.60 per rentable square foot per annum",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "18991.67",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$18,991.67",
+      "model_page": 1,
+      "model_quote": "payable in equal monthly installments of $18,991.67",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "found",
+        "value": "2024-11-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2024-11-01",
+      "model_page": 1,
+      "model_quote": "Commencing November 1, 2024, Fixed Rent shall be the sum of $8.60 per rentable square foot per annum",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "Fixed Rent shall be abated for two (2) months, being the months of November 2024 and December 2024",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "found",
+        "value": "2",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2",
+      "model_page": 1,
+      "model_quote": "Fixed Rent shall be abated for two (2) months, being the months of November 2024 and December 2024",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "02_amendment.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "found",
+        "value": "yes",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "yes",
+      "model_page": 1,
+      "model_quote": "If there is a conflict between the Lease and this First Amendment, this First Amendment shall control.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2024-09-12",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2024-09-12",
+      "model_page": 1,
+      "model_quote": "entered into as of September 12, 2024",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Bellweather Packaging Solutions, Inc. (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Bellweather Packaging Solutions, Inc. (fictional)",
+      "model_page": 1,
+      "model_quote": "Bellweather Packaging Solutions, Inc. (fictional) (\"Lessee\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "C",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "C",
+      "model_page": 1,
+      "model_quote": "the space commonly known as Suite C of the building located at 2150 Quarry Lane",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "The extension of the term and the abatement of Fixed Rent provided for in the First Amendment are not affected by this Second Amendment",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "8.25",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$8.25",
+      "model_page": 1,
+      "model_quote": "Commencing November 1, 2024, Fixed Rent shall be the sum of $8.25 per rentable square foot per annum",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "18218.75",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$18,218.75",
+      "model_page": 1,
+      "model_quote": "payable in equal monthly installments of $18,218.75",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "found",
+        "value": "2024-11-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2024-11-01",
+      "model_page": 1,
+      "model_quote": "Commencing November 1, 2024, Fixed Rent shall be the sum of $8.25 per rentable square foot per annum",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "31.18",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "31.18%",
+      "model_page": 1,
+      "model_quote": "\"Lessee's Share\" is 31.18%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "NNN",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "NNN",
+      "model_page": 1,
+      "model_quote": "the Lease shall be a triple net lease",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "The extension of the term and the abatement of Fixed Rent provided for in the First Amendment are not affected by this Second Amendment",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "The extension of the term and the abatement of Fixed Rent provided for in the First Amendment are not affected by this Second Amendment",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 0,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p06",
+      "file": "03_amendment.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "found",
+        "value": "yes",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "yes",
+      "model_page": 1,
+      "model_quote": "this Second Amendment shall control.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2022-06-30",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2022-06-30",
+      "model_page": 1,
+      "model_quote": "This Office Lease Agreement (the \"Lease\") is entered into as of June 30, 2022",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Okafor Lindqvist Engineering Group, P.C. (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Okafor Lindqvist Engineering Group, P.C. (fictional)",
+      "model_page": 1,
+      "model_quote": "Okafor Lindqvist Engineering Group, P.C. (fictional) (\"Tenant\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "600",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "600",
+      "model_page": 1,
+      "model_quote": "Landlord leases to Tenant Suite 600 on the sixth (6th) floor",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "12600",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "12,600",
+      "model_page": 1,
+      "model_quote": "the Premises contain 12,600 rentable square feet",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2022-09-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2022-09-01",
+      "model_page": 1,
+      "model_quote": "The Term commences on September 1, 2022 (the \"Commencement Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2032-08-31",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2032-08-31",
+      "model_page": 1,
+      "model_quote": "expires on August 31, 2032 (the \"Expiration Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "28.50",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$28.50",
+      "model_page": 1,
+      "model_quote": "During the first Lease Year, Tenant shall pay Base Rent at the rate of $28.50 per rentable square foot per annum",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "29925.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$29,925",
+      "model_page": 1,
+      "model_quote": "payable in equal monthly installments of $29,925.00",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "\"Lease Year\" means each consecutive period of twelve (12) full calendar months beginning on the Commencement Date",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "7.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "7.00%",
+      "model_page": 1,
+      "model_quote": "\"Tenant's Percentage\" is 7.00%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "full service gross with expense stop",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "Full service gross subject to an Expense Stop of $11.50 per rentable square foot of the Building per calendar year",
+      "model_page": 2,
+      "model_quote": "The Premises are leased on a full service gross basis, subject to the Expense Stop.",
+      "check_note": "",
+      "outcome": "wrong_value_passed_checks"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "found",
+        "value": "179550.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$179,550",
+      "model_page": 2,
+      "model_quote": "for an aggregate abatement of $179,550.00",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "found",
+        "value": "6",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "6",
+      "model_page": 2,
+      "model_quote": "Base Rent shall be abated for the first six (6) full calendar months of the Term",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "found",
+        "value": "Tenant has a one-time right to terminate effective August 31, 2029, conditioned on 12 months prior written notice, no Event of Default, no assignment or sublease of more than 25% of the Premises other than to an affiliate, and payment of the Termination Fee.",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "Tenant has a one-time right to terminate the Lease effective August 31, 2029, subject to timely notice, no Event of Default, no assignment or sublease of more than 25% (other than to an affiliate), and payment of the Termination Fee.",
+      "model_page": 3,
+      "model_quote": "Tenant shall have a one-time right to terminate this Lease effective as of August 31, 2029 (the \"Early Termination Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "found",
+        "value": "2029-08-31",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "2029-08-31",
+      "model_page": 3,
+      "model_quote": "Tenant shall have a one-time right to terminate this Lease effective as of August 31, 2029 (the \"Early Termination Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "found",
+        "value": "12 months prior written notice",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "Written notice not less than 12 months prior to the Early Termination Date",
+      "model_page": 3,
+      "model_quote": "Tenant delivers written notice of termination to Landlord not less than twelve (12) months prior to the Early Termination Date",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "found",
+        "value": "unamortized Leasing Costs (amortized over the initial Term at 8% interest) plus four months of Base Rent at the rate in effect on the Early Termination Date",
+        "page": 3
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 3,
+      "model_quote": "a termination fee (the \"Termination Fee\") equal to the sum of (A) the unamortized portion, as of the Early Termination Date, of the Leasing Costs",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "missed"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "59850.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$59,850",
+      "model_page": 2,
+      "model_quote": "the sum of $59,850.00 as a Security Deposit",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 3,
+      "model_quote": "This Lease contains the entire agreement of the parties.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2020-02-18",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2020-02-18",
+      "model_page": 1,
+      "model_quote": "is made 02/18/2020 between Sable Creek Commerce Center,",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Driftwood Outdoor Outfitters Co. (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Driftwood Outdoor Outfitters Co.",
+      "model_page": 1,
+      "model_quote": "Driftwood Outdoor Outfitters Co. (fictional), as tenant (\"Tenant\").",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "300",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Suite 300",
+      "model_page": 1,
+      "model_quote": "known as Suite 300",
+      "check_note": "",
+      "outcome": "wrong_value_passed_checks"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "9600",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "9,600",
+      "model_page": 1,
+      "model_quote": "contains approximately 9,600 rentable square feet",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2020-04-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2020-04-01",
+      "model_page": 1,
+      "model_quote": "The Term runs from 04/01/2020 through 03/31/2025, inclusive.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2025-03-31",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2025-03-31",
+      "model_page": 1,
+      "model_quote": "The Term runs from 04/01/2020 through 03/31/2025, inclusive.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "11.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$11",
+      "model_page": 1,
+      "model_quote": "Tenant shall pay Annual Base Rental at the rate of $11.00 per rentable square foot of the Premises",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "8800.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$8,800",
+      "model_page": 1,
+      "model_quote": "payable at the rate of $8,800.00 per month in advance on the first day of each month.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "15.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "15.00%",
+      "model_page": 2,
+      "model_quote": "Tenant's Proportionate Share is 15.00%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "NNN",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "NNN",
+      "model_page": 2,
+      "model_quote": "is what is commonly called a triple net lease.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "8800.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$8,800",
+      "model_page": 2,
+      "model_quote": "Tenant has deposited $8,800.00 with Landlord as a security deposit.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2024-11-04",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2024-11-04",
+      "model_page": 1,
+      "model_quote": "is dated November 4, 2024",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Driftwood Outdoor Outfitters Co. (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Driftwood Outdoor Outfitters Co.",
+      "model_page": 1,
+      "model_quote": "Driftwood Outdoor Outfitters Co. (fictional) (\"Tenant\").",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "300",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Suite 300",
+      "model_page": 1,
+      "model_quote": "Suite 300 in the Building at Sable Creek Commerce Center.",
+      "check_note": "",
+      "outcome": "wrong_value_passed_checks"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2030-03-31",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2030-03-31",
+      "model_page": 1,
+      "model_quote": "The Term is extended through 03/31/2030.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "12.40",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$12.40",
+      "model_page": 1,
+      "model_quote": "rate of $12.40 per rentable square foot of the Premises, that is, $119,040.00 per year,",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "9920.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$9,920",
+      "model_page": 1,
+      "model_quote": "payable at the rate of $9,920.00 per month.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "found",
+        "value": "2025-04-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2025-04-01",
+      "model_page": 1,
+      "model_quote": "Beginning 04/01/2025, Annual Base Rental shall be payable at the rate of $12.40",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "found",
+        "value": "yes",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "yes",
+      "model_page": 2,
+      "model_quote": "If any term of this Amendment conflicts with a term of the Lease, the term of this Amendment controls.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2021-01-07",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "THIS LEASE is made and entered into this 7th day of January, 2021",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Kestrel Dental Laboratory, LLC (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Kestrel Dental Laboratory, LLC (fictional)",
+      "model_page": 1,
+      "model_quote": "Kestrel Dental Laboratory, LLC (fictional) (\"Tenant\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "115",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "115",
+      "model_page": 1,
+      "model_quote": "Suite 115 in the building known as Alder Fork Flex Center",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "5250",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "5,250",
+      "model_page": 1,
+      "model_quote": "which suite contains approximately 5,250 rentable square feet",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2021-02-01",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "The initial term of this Lease (the \"Term\") shall commence on the 1st day of February, 2021",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2026-01-31",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "shall expire on the 31st day of January, 2026 (the \"Expiration Date\")",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "17.50",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$17.50",
+      "model_page": 1,
+      "model_quote": "Tenant shall pay Base Rental at the rate of $17.50 per rentable square foot per annum",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "7656.25",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$7,656.25",
+      "model_page": 1,
+      "model_quote": "in monthly installments of $7,656.25",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "10.50",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "10.50%",
+      "model_page": 2,
+      "model_quote": "\"Tenant's Proportionate Share\" is 10.50%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "modified gross",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "Modified gross; tenant pays proportionate share of real estate tax increases over 2021 base year plus direct electricity and janitorial",
+      "model_page": 2,
+      "model_quote": "This is a modified gross lease.",
+      "check_note": "",
+      "outcome": "wrong_value_passed_checks"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "7656.25",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$7,656.25",
+      "model_page": 2,
+      "model_quote": "Tenant has deposited the sum of $7,656.25 with Landlord as a security deposit",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "01_lease.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2025-08-14",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2025-08-14",
+      "model_page": 1,
+      "model_quote": "August 14, 2025",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Kestrel Dental Laboratory, LLC (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Kestrel Dental Laboratory, LLC (fictional)",
+      "model_page": 1,
+      "model_quote": "Kestrel Dental Laboratory, LLC (fictional)",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "115",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "115",
+      "model_page": 1,
+      "model_quote": "Suite 115",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "The Term will expire on the existing Expiration Date unless Tenant exercises the Renewal Option",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "Base Rental shall be abated for two (2) months, being the months of December 2025 and January 2026.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "found",
+        "value": "2",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2",
+      "model_page": 1,
+      "model_quote": "Base Rental shall be abated for two (2) months, being the months of December 2025 and January 2026.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "found",
+        "value": "yes",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "yes",
+      "model_page": 1,
+      "model_quote": "If this letter and the Lease conflict, this letter governs.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2018-05-09",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2018-05-09",
+      "model_page": 1,
+      "model_quote": "This Retail Lease (this \"Lease\") is made as of May 9, 2018",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Marigold Veterinary Partners, PLLC (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Marigold Veterinary Partners, PLLC (fictional)",
+      "model_page": 1,
+      "model_quote": "Marigold Veterinary Partners, PLLC (fictional) (\"Tenant\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "140",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "140",
+      "model_page": 1,
+      "model_quote": "designated as Suite 140 in the shopping center known as Copperfield Crossing",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "3850",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "3,850",
+      "model_page": 1,
+      "model_quote": "containing approximately 3,850 rentable square feet (the \"Premises\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2018-08-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2018-08-01",
+      "model_page": 1,
+      "model_quote": "The Term of this Lease begins on August 1, 2018 and ends on July 31, 2028.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2028-07-31",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2028-07-31",
+      "model_page": 1,
+      "model_quote": "The Term of this Lease begins on August 1, 2018 and ends on July 31, 2028.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "24.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$24",
+      "model_page": 1,
+      "model_quote": "Tenant shall pay Minimum Rent at the rate of $24.00 per rentable square foot per annum",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "7700.00",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "$7,700",
+      "model_page": 1,
+      "model_quote": "in equal monthly installments of $7,700.00",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "5.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "5.00%",
+      "model_page": 2,
+      "model_quote": "Proportionate Share is 5.00%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "NNN",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "NNN",
+      "model_page": 2,
+      "model_quote": "This Lease is a triple net lease.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 1,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "found",
+        "value": "none",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "none",
+      "model_page": 2,
+      "model_quote": "Tenant has no right to terminate this Lease before the expiration of the Term.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "15400.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$15,400",
+      "model_page": 2,
+      "model_quote": "Tenant has deposited $15,400.00 with Landlord as security",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "01_lease.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2024-03-15",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2024-03-15",
+      "model_page": 1,
+      "model_quote": "is made as of March 15, 2024 (the \"Restatement Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "tenant_name",
+      "gold": {
+        "status": "found",
+        "value": "Marigold Veterinary Partners, PLLC (fictional)",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Marigold Veterinary Partners, PLLC (fictional)",
+      "model_page": 1,
+      "model_quote": "Marigold Veterinary Partners, PLLC (fictional) (\"Tenant\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "140",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "140",
+      "model_page": 1,
+      "model_quote": "which shall be combined and designated as Suite 140",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "rentable_sf",
+      "gold": {
+        "status": "found",
+        "value": "6100",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "6,100",
+      "model_page": 1,
+      "model_quote": "which together contain approximately 6,100 rentable square feet",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "commencement_date",
+      "gold": {
+        "status": "found",
+        "value": "2018-08-01",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2018-08-01",
+      "model_page": 1,
+      "model_quote": "The Term commenced on August 1, 2018 and, as extended by this Restated Lease, shall expire on July 31, 2034.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "expiration_date",
+      "gold": {
+        "status": "found",
+        "value": "2034-07-31",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "2034-07-31",
+      "model_page": 1,
+      "model_quote": "The Term commenced on August 1, 2018 and, as extended by this Restated Lease, shall expire on July 31, 2034.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "26.00",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$26",
+      "model_page": 2,
+      "model_quote": "June 1, 2024 - May 31, 2027         $26.00          $158,600.00      $13,216.67",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "13216.67",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$13,216.67",
+      "model_page": 2,
+      "model_quote": "June 1, 2024 - May 31, 2027         $26.00          $158,600.00      $13,216.67",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "found",
+        "value": "2024-06-01",
+        "page": 2
+      },
+      "model_status": "rejected",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "From and after the Expansion Date, Tenant shall pay Minimum Rent for the Premises as follows",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "pro_rata_share",
+      "gold": {
+        "status": "found",
+        "value": "7.92",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "7.92%",
+      "model_page": 2,
+      "model_quote": "From and after the Expansion Date, Tenant's Proportionate Share is 7.92%.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "NNN",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "NNN",
+      "model_page": 2,
+      "model_quote": "This Restated Lease is a triple net lease.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "abatement_total",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "abatement_months",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 2,
+      "model_quote": "",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "correct_abstention"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "found",
+        "value": "Tenant may terminate effective July 31, 2030 on not less than nine months prior written notice, provided no Event of Default exists, neither Tenant nor an affiliate opens or operates a veterinary practice within five miles during the following twelve months, and Tenant pays a termination fee of $85,000.00.",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "Tenant may terminate the Restated Lease effective July 31, 2030 on not less than nine months' prior written notice, provided no Event of Default exists, Tenant and its affiliates do not operate a veterinary practice within five miles of the Shopping Center for twelve months after termination, and Tenant pays an $85,000.00 termination fee with its notice.",
+      "model_page": 3,
+      "model_quote": "Tenant may terminate this Restated Lease effective July 31, 2030 (the \"Termination Date\") by giving Landlord not less than nine (9) months' prior written notice",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "termination_effective_date",
+      "gold": {
+        "status": "found",
+        "value": "2030-07-31",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "2030-07-31",
+      "model_page": 3,
+      "model_quote": "Tenant may terminate this Restated Lease effective July 31, 2030 (the \"Termination Date\")",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "termination_notice",
+      "gold": {
+        "status": "found",
+        "value": "9 months prior written notice",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "9 months prior written notice",
+      "model_page": 3,
+      "model_quote": "by giving Landlord not less than nine (9) months' prior written notice",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "found",
+        "value": "85000.00 termination fee, paid with the notice",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "85000.00",
+      "model_page": 3,
+      "model_quote": "a termination fee of $85,000.00",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "security_deposit",
+      "gold": {
+        "status": "found",
+        "value": "26433.34",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "$26,433.34",
+      "model_page": 2,
+      "model_quote": "so that the Security Deposit held by Landlord under this Restated Lease totals $26,433.34.",
+      "check_note": "",
+      "outcome": "correct"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "amendment_controls",
+      "gold": {
+        "status": "found",
+        "value": "yes",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "yes",
+      "model_page": 1,
+      "model_quote": "In the event of any conflict between this Restated Lease and the Original Lease, this Restated Lease shall control.",
+      "check_note": "",
+      "outcome": "correct"
+    }
+  ]
+}

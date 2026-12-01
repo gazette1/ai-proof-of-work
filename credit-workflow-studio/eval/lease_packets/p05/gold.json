@@ -1,0 +1,184 @@
+{
+  "id": "p05",
+  "description": "Triple net industrial lease whose stated monthly installment does not equal the stated annual rate times the area, followed by a one-page letter-format amendment that expands and redesignates the premises and resets rent, share and deposit while staying silent on the term.",
+  "traps": [
+    "monthly_rent_does_not_equal_psf_times_area_drafting_error_in_lease",
+    "letter_format_amendment",
+    "amendment_changes_some_terms_silent_on_others",
+    "premises_redesignated_unit_7_to_7A",
+    "expansion_increment_sf_distractor",
+    "deposit_increment_vs_total",
+    "amendment_has_no_conflict_clause",
+    "explicit_no_termination_right_in_lease"
+  ],
+  "documents": [
+    {
+      "file": "01_lease.txt",
+      "kind": "lease",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2021-04-03",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Halvorsen Cold Chain Services, LLC (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "7",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "found",
+          "value": "42000",
+          "page": 1
+        },
+        "commencement_date": {
+          "status": "found",
+          "value": "2021-06-01",
+          "page": 1
+        },
+        "expiration_date": {
+          "status": "found",
+          "value": "2026-05-31",
+          "page": 1
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "6.75",
+          "page": 1
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "23265.00",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "not_stated"
+        },
+        "pro_rata_share": {
+          "status": "found",
+          "value": "25.00",
+          "page": 2
+        },
+        "expense_recovery": {
+          "status": "found",
+          "value": "NNN",
+          "page": 2
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "not_stated"
+        },
+        "termination_option": {
+          "status": "found",
+          "value": "none",
+          "page": 2
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "not_stated"
+        },
+        "termination_fee": {
+          "status": "not_stated"
+        },
+        "security_deposit": {
+          "status": "found",
+          "value": "47250.00",
+          "page": 2
+        },
+        "amendment_controls": {
+          "status": "not_stated"
+        }
+      }
+    },
+    {
+      "file": "02_amendment.txt",
+      "kind": "amendment",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2023-02-10",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Halvorsen Cold Chain Services, LLC (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "7A",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "found",
+          "value": "56000",
+          "page": 1
+        },
+        "commencement_date": {
+          "status": "not_stated"
+        },
+        "expiration_date": {
+          "status": "not_stated"
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "7.10",
+          "page": 1
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "33133.33",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "found",
+          "value": "2023-04-01",
+          "page": 1
+        },
+        "pro_rata_share": {
+          "status": "found",
+          "value": "33.33",
+          "page": 1
+        },
+        "expense_recovery": {
+          "status": "not_stated"
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "not_stated"
+        },
+        "termination_option": {
+          "status": "not_stated"
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "not_stated"
+        },
+        "termination_fee": {
+          "status": "not_stated"
+        },
+        "security_deposit": {
+          "status": "found",
+          "value": "66266.66",
+          "page": 1
+        },
+        "amendment_controls": {
+          "status": "not_stated"
+        }
+      }
+    }
+  ]
+}

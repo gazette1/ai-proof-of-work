@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import hashlib
 from datetime import date
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_DOWN, Decimal
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -24,7 +24,10 @@ def ratio(v: Decimal | None) -> str:
 
 
 def divide(n: Decimal, d: Decimal) -> Decimal:
-    return (n / d).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    """A ratio for display, rounded down to two decimals. A coverage ratio is never
+    rounded up, so the shown figure cannot look better than the evidence. Tests
+    against a minimum use the unrounded quotient, not this value."""
+    return (n / d).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
 
 
 class Issue(BaseModel):
@@ -41,7 +44,7 @@ class Fact(BaseModel):
     field: str
     subject: str
     period: str | None = None
-    unit: Literal["USD", "ratio", "date", "text"]
+    unit: Literal["USD", "ratio", "date", "text", "number", "pct"]
     amount: Decimal | None = None
     text: str | None = None
     day: date | None = None
@@ -63,6 +66,10 @@ class Fact(BaseModel):
             return ratio(self.amount) if self.amount is not None else f"unparsed: {self.text}"
         if self.unit == "date":
             return self.day.isoformat() if self.day else f"unparsed: {self.text}"
+        if self.unit == "number":
+            return f"{self.amount:,.0f}" if self.amount is not None else f"unparsed: {self.text}"
+        if self.unit == "pct":       # stored as a fraction: 0.065 is 6.50%
+            return f"{self.amount * 100:.2f}%" if self.amount is not None else f"unparsed: {self.text}"
         return self.text or ""
 
     def locator(self) -> str:

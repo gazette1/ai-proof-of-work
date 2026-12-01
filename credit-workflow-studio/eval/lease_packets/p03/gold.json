@@ -1,0 +1,106 @@
+{
+  "id": "p03",
+  "description": "Three-page triple net shopping center lease with slash-format dates, a Minimum Rent step schedule laid out as a table, percentage rent, and a sales-based termination right that has conditions but no fixed date.",
+  "traps": [
+    "rent_step_schedule_current_rent_depends_on_date",
+    "slash_format_dates",
+    "termination_right_with_conditions_no_fixed_date",
+    "percentage_rent_breakpoint_distractor",
+    "delivery_date_before_commencement_distractor",
+    "estimated_nnn_charge_psf_distractor",
+    "tenant_allowance_psf_distractor"
+  ],
+  "documents": [
+    {
+      "file": "01_lease.txt",
+      "kind": "lease",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2023-06-15",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Saffron Kettle Tea Company, Inc. (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "B-2",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "found",
+          "value": "2400",
+          "page": 1
+        },
+        "commencement_date": {
+          "status": "found",
+          "value": "2023-09-01",
+          "page": 1
+        },
+        "expiration_date": {
+          "status": "found",
+          "value": "2028-08-31",
+          "page": 1
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "32.00",
+          "page": 1
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "6400.00",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "not_stated"
+        },
+        "pro_rata_share": {
+          "status": "found",
+          "value": "5.00",
+          "page": 2
+        },
+        "expense_recovery": {
+          "status": "found",
+          "value": "NNN",
+          "page": 2
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "not_stated"
+        },
+        "termination_option": {
+          "status": "found",
+          "value": "Tenant may terminate if Gross Sales during the third Lease Year are less than $600,000.00, provided Tenant is not in default, has operated continuously through the third Lease Year, and pays the unamortized portion of the Tenant Allowance.",
+          "page": 3
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "found",
+          "value": "written notice within 60 days after the end of the third Lease Year; termination effective 120 days after Landlord's receipt of the notice",
+          "page": 3
+        },
+        "termination_fee": {
+          "status": "found",
+          "value": "unamortized portion of the Tenant Allowance, amortized straight-line over the Term",
+          "page": 3
+        },
+        "security_deposit": {
+          "status": "found",
+          "value": "12800.00",
+          "page": 2
+        },
+        "amendment_controls": {
+          "status": "not_stated"
+        }
+      }
+    }
+  ]
+}

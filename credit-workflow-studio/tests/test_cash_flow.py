@@ -11,7 +11,7 @@ RECEIPT = {"date": "2025-06-30", "account_alias": "ACCT-1001", "owner_id": "G-01
 
 def test_baseline_bridge():
     ld, r = pipeline.run_cash_flow(pipeline.PACKAGES["cash-flow"])
-    assert r.status == "COMPLETE" and r.policy_version == "DEMO-CF-1"
+    assert r.status == "COMPLETE" and r.policy_version == "DEMO-CF-2"
     assert (r.gross_inflow, r.available, r.debt_service) == (D(220000), D(120000), D(80000))
     assert r.coverage == D("1.50") and r.surplus == D(40000)
     assert r.line("passthrough").included is None and r.line("passthrough").observed == D(90000)
@@ -32,6 +32,7 @@ def test_duplicate_receipt_record_counts_once(build):
 def test_two_independent_equal_distributions_both_count(build):
     def mutate(spec):
         spec["k1"]["distributions"].append({"ref": "DIST-B", "date": "2025-11-30", "amount": "40000"})
+        spec["k1"]["prior_year_distributions"] = "80000"   # DEMO-CF-2 caps at the prior-year level
         spec["receipts"].append({**RECEIPT, "date": "2025-11-30", "event_ref": "DIST-B"})
     _, r = pipeline.run_cash_flow(build("02_cash_flow", mutate))
     assert r.gross_inflow == D(260000) and r.available == D(160000) and r.coverage == D("2.00")
@@ -116,18 +117,19 @@ def test_override_is_a_separate_field_with_reason_and_reviewer():
     r = cashflow.run_cash_flow(ld.facts, overrides=[ov])
     ln = r.line("living")
     assert ln.observed == D(65000) and ln.override == ov and ln.included == D(-70000)
-    assert r.available == D(115000) and r.coverage == D("1.44")
+    assert r.available == D(115000) and r.coverage == D("1.43")
     assert "rev-9" in cashflow.export_csv(r, ld.facts)
 
 
-def test_alternate_policy_needs_its_own_version():
+@pytest.mark.parametrize("version", ["DEMO-CF-1", "DEMO-CF-3"])     # the retired policy and an unwritten one
+def test_alternate_policy_needs_its_own_version(version):
     ld = pipeline.load(pipeline.PACKAGES["cash-flow"])
     with pytest.raises(ValueError, match="own version"):
-        cashflow.run_cash_flow(ld.facts, policy_version="DEMO-CF-2")
+        cashflow.run_cash_flow(ld.facts, policy_version=version)
 
 
 def test_csv_export_has_status_rule_version_and_citations():
     ld, r = pipeline.run_cash_flow(pipeline.PACKAGES["cash-flow"])
     out = cashflow.export_csv(r, ld.facts)
     assert out.splitlines()[0].startswith("line,period,observed,included_in_bridge,treatment,status,rule_version")
-    assert "DEMO-CF-1" in out and "cash_activity.csv, row 1" in out and "partnership_extract.pdf, page 1" in out
+    assert "DEMO-CF-2" in out and "cash_activity.csv, row 1" in out and "partnership_extract.pdf, page 1" in out

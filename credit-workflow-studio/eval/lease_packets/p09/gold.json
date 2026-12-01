@@ -1,0 +1,175 @@
+{
+  "id": "p09",
+  "description": "Modified gross flex lease with a renewal option that expressly does not extend the term until exercised, followed by a one-page letter agreement that grants two months of abatement without a dollar total, moves the renewal notice deadline and adds a further option without changing rent or the expiration date.",
+  "traps": [
+    "renewal_option_is_not_an_extension_expiration_unchanged",
+    "abatement_months_without_dollar_total",
+    "letter_format_amendment",
+    "amendment_changes_some_terms_silent_on_others",
+    "renewal_notice_period_is_not_a_termination_notice",
+    "renewal_notice_deadline_date_distractor",
+    "amendment_states_no_new_rent_and_no_expiration_date",
+    "no_termination_right_stated_either_way",
+    "ordinal_long_form_dates"
+  ],
+  "documents": [
+    {
+      "file": "01_lease.txt",
+      "kind": "lease",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2021-01-07",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Kestrel Dental Laboratory, LLC (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "115",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "found",
+          "value": "5250",
+          "page": 1
+        },
+        "commencement_date": {
+          "status": "found",
+          "value": "2021-02-01",
+          "page": 1
+        },
+        "expiration_date": {
+          "status": "found",
+          "value": "2026-01-31",
+          "page": 1
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "17.50",
+          "page": 1
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "7656.25",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "not_stated"
+        },
+        "pro_rata_share": {
+          "status": "found",
+          "value": "10.50",
+          "page": 2
+        },
+        "expense_recovery": {
+          "status": "found",
+          "value": "modified gross",
+          "page": 2
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "not_stated"
+        },
+        "termination_option": {
+          "status": "not_stated"
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "not_stated"
+        },
+        "termination_fee": {
+          "status": "not_stated"
+        },
+        "security_deposit": {
+          "status": "found",
+          "value": "7656.25",
+          "page": 2
+        },
+        "amendment_controls": {
+          "status": "not_stated"
+        }
+      }
+    },
+    {
+      "file": "02_amendment.txt",
+      "kind": "amendment",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2025-08-14",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Kestrel Dental Laboratory, LLC (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "115",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "not_stated"
+        },
+        "commencement_date": {
+          "status": "not_stated"
+        },
+        "expiration_date": {
+          "status": "not_stated"
+        },
+        "base_rent_psf": {
+          "status": "not_stated"
+        },
+        "monthly_base_rent": {
+          "status": "not_stated"
+        },
+        "rent_effective_date": {
+          "status": "not_stated"
+        },
+        "pro_rata_share": {
+          "status": "not_stated"
+        },
+        "expense_recovery": {
+          "status": "not_stated"
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "found",
+          "value": "2",
+          "page": 1
+        },
+        "termination_option": {
+          "status": "not_stated"
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "not_stated"
+        },
+        "termination_fee": {
+          "status": "not_stated"
+        },
+        "security_deposit": {
+          "status": "not_stated"
+        },
+        "amendment_controls": {
+          "status": "found",
+          "value": "yes",
+          "page": 1
+        }
+      }
+    }
+  ]
+}

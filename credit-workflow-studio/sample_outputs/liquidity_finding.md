@@ -1,7 +1,7 @@
 # Analyst finding: guarantor liquidity
 
 Synthetic teaching example. All parties and amounts are fictional.
-Policy DEMO-LIQ-1. Packet 01_liquidity.zip (0a2b12612416). Extraction: deterministic rules, no model inference.
+Policy DEMO-LIQ-1. Packet 01_liquidity.zip (5758650cb455). Extraction: deterministic rules, no model inference.
 
 - Guarantor: Marlowe T. Quill
 - Test date: 2025-12-31 (facility_terms.pdf, page 1: "Liquidity test date: 2025-12-31")

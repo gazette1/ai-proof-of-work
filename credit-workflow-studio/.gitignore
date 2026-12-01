@@ -21,3 +21,5 @@ venv/
 *.eml
 *.docx
 *.xlsx
+# The one exception: the synthetic acquisition model built by studio/acq_model.py.
+!sample_outputs/acquisition_model.xlsx

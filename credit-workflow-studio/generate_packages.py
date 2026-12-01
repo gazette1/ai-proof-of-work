@@ -32,6 +32,8 @@ FOOTER = "FICTIONAL TEACHING DOCUMENT. Synthetic data. No real person, account, 
 G_NAME, G_ID = "Marlowe T. Quill", "G-01"
 B_NAME, B_ID = "Harbor Row Flex LLC", "B-01"
 P_NAME, P_ID = "Tidewater Flex Partners LP", "P-01"
+LOAN_ID = "LOAN-7001"
+OPERATING = "Operating distribution"
 
 
 def money(v) -> str:
@@ -44,6 +46,7 @@ def default_spec() -> dict:
         "terms": {
             "borrower": f"{B_NAME} ({B_ID})",
             "guarantor": f"{G_NAME} ({G_ID})",
+            "loan": LOAN_ID,                      # None omits the Loan line
             "test_date": "2025-12-31",
             "min_liquidity": "500000",
             "min_dscr": "1.25",
@@ -84,7 +87,9 @@ def default_spec() -> dict:
             "partner": f"{G_NAME} ({G_ID})",
             "year": "2025",
             "ordinary": "90000",
-            "distributions": [{"ref": "DIST-A", "date": "2025-06-30", "amount": "40000"}],
+            # character: None omits the line; a list writes one line per entry (for contradiction tests).
+            "distributions": [{"ref": "DIST-A", "date": "2025-06-30", "amount": "40000", "character": OPERATING}],
+            "prior_year_distributions": "40000",  # None omits the line; a list writes one line per entry
         },
         "receipts": [
             {
@@ -114,6 +119,7 @@ def default_spec() -> dict:
             "approved_on": "2025-03-14",
             "borrower": f"{B_NAME} ({B_ID})",
             "guarantor": f"{G_NAME} ({G_ID})",
+            "loan": LOAN_ID,                      # None omits the Loan line
             "description": "Multi-tenant flex industrial park, six buildings (fictional).",
             "noi": "780000",
             "debt_service": "600000",
@@ -138,7 +144,7 @@ def default_spec() -> dict:
         },
         "debt": {
             "obligor_id": B_ID,
-            "loan_id": "LOAN-7001",
+            "loan_id": LOAN_ID,                   # optional "loan_overrides": {"2025-07": "LOAN-7002"}
             "months": [f"2025-{m:02d}" for m in range(1, 13)],
             "principal": "15000.00",
             "interest": "35000.00",
@@ -184,11 +190,21 @@ def csv_bytes(header: list[str], rows: list[list[str]]) -> bytes:
     return buf.getvalue().encode("utf-8")
 
 
+def _loan_line(d: dict) -> list[str]:
+    return [f"Loan: {d['loan']}"] if d.get("loan", LOAN_ID) is not None else []
+
+
+def _each(v) -> list:
+    """A spec value that may be absent (None), single, or a list of repeated lines."""
+    return [] if v is None else list(v) if isinstance(v, (list, tuple)) else [v]
+
+
 def terms_pdf(t: dict, with_dscr: bool) -> bytes:
     lines = [
         "Lender: Demo Lender (fictional)",
         f"Borrower: {t['borrower']}",
         f"Guarantor: {t['guarantor']}",
+        *_loan_line(t),
         "",
         f"Liquidity test date: {t['test_date']}",
         f"Minimum guarantor liquidity: {money(t['min_liquidity'])}",
@@ -215,6 +231,9 @@ def statement_pdf(s: dict) -> bytes:
     ])
 
 
+AUTH_TEXT = "Trustee authorizes distribution on demand up to the authorized amount."
+
+
 def authorization_pdf(a: dict) -> bytes:
     return pdf("TRUSTEE AUTHORIZATION EXTRACT", [
         f"Account alias: {a['alias']}",
@@ -225,7 +244,7 @@ def authorization_pdf(a: dict) -> bytes:
         f"Authorization date: {a['date']}",
         f"Valid through: {a['valid_through']}",
         "",
-        "Authorization text: Trustee authorizes distribution on demand up to the authorized amount.",
+        f"Authorization text: {a.get('text', AUTH_TEXT)}",
     ])
 
 
@@ -253,6 +272,12 @@ def k1_pdf(k: dict) -> bytes:
     ]
     for d in k["distributions"]:
         lines.append(f"Cash distribution {d['ref']} paid {d['date']}: {money(d['amount'])}")
+        lines += [f"Distribution {d['ref']} character: {c}" for c in _each(d.get("character", OPERATING))]
+    for v in _each(k.get("prior_year_distributions", "40000")):
+        try:
+            lines.append(f"Prior-year operating distributions: {money(v)}")
+        except ArithmeticError:                # an unreadable value is written as given, for tests
+            lines.append(f"Prior-year operating distributions: {v}")
     lines += ["", "Simplified teaching extract. The allocation is taxable income, not a cash receipt."]
     return pdf("PARTNERSHIP ALLOCATION AND DISTRIBUTION EXTRACT", lines)
 
@@ -276,6 +301,7 @@ def prior_pdf(p: dict) -> bytes:
         f"Approved on: {p['approved_on']}",
         f"Borrower: {p['borrower']}",
         f"Guarantor: {p['guarantor']}",
+        *_loan_line(p),
         "",
         f"Property description: {p['description']}",
         f"Property NOI: {money(p['noi'])}",
@@ -298,9 +324,11 @@ def opstmt_csv(o: dict) -> bytes:
 
 def debt_csv(d: dict) -> bytes:
     total = f"{Decimal(d['principal']) + Decimal(d['interest']):.2f}"
+    over = d.get("loan_overrides") or {}       # per-month loan id, to build a mixed schedule in tests
     return csv_bytes(
         ["obligor_id", "loan_id", "period_month", "principal", "interest", "total_payment"],
-        [[d["obligor_id"], d["loan_id"], m, d["principal"], d["interest"], total] for m in d["months"]],
+        [[d["obligor_id"], over.get(m, d["loan_id"]), m, d["principal"], d["interest"], total]
+         for m in d["months"]],
     )
 
 

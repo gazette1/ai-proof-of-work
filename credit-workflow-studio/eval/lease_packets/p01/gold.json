@@ -1,0 +1,103 @@
+{
+  "id": "p01",
+  "description": "Single two-page industrial triple net lease with conventional numbered sections; a baseline packet with a stated abatement dollar total and an express statement that the tenant has no early termination right.",
+  "traps": [
+    "explicit_no_termination_right",
+    "abatement_with_dollar_total",
+    "annual_percentage_escalation_after_first_year",
+    "security_deposit_differs_from_two_months_rent"
+  ],
+  "documents": [
+    {
+      "file": "01_lease.txt",
+      "kind": "lease",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2022-01-14",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Northfield Pump & Valve Supply, Inc. (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "100",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "found",
+          "value": "18450",
+          "page": 1
+        },
+        "commencement_date": {
+          "status": "found",
+          "value": "2022-03-01",
+          "page": 1
+        },
+        "expiration_date": {
+          "status": "found",
+          "value": "2027-02-28",
+          "page": 1
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "9.25",
+          "page": 1
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "14221.88",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "not_stated"
+        },
+        "pro_rata_share": {
+          "status": "found",
+          "value": "25.00",
+          "page": 2
+        },
+        "expense_recovery": {
+          "status": "found",
+          "value": "NNN",
+          "page": 2
+        },
+        "abatement_total": {
+          "status": "found",
+          "value": "28443.76",
+          "page": 2
+        },
+        "abatement_months": {
+          "status": "found",
+          "value": "2",
+          "page": 2
+        },
+        "termination_option": {
+          "status": "found",
+          "value": "none",
+          "page": 2
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "not_stated"
+        },
+        "termination_fee": {
+          "status": "not_stated"
+        },
+        "security_deposit": {
+          "status": "found",
+          "value": "30000.00",
+          "page": 2
+        },
+        "amendment_controls": {
+          "status": "not_stated"
+        }
+      }
+    }
+  ]
+}

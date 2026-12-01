@@ -1,0 +1,325 @@
+{
+  "recorded_at": "2026-12-01 23:07 UTC",
+  "mode": "live",
+  "model": "claude-opus-5-5",
+  "prompt_version": "lease-abstract/1",
+  "latency_s": 29.25,
+  "usage": {
+    "input_tokens": 2788,
+    "output_tokens": 3943
+  },
+  "cost_usd": 0.09,
+  "request_id": "req_011ChbqzK6YrFLGfCPmBM6yR",
+  "doc_digests": {
+    "lease_suite_100.pdf": "3188ff327c3f22e6c93442f474634b12ebc8bc8bfa9e5a90bfc47d29f3ec830a",
+    "lease_suite_100_first_amendment.pdf": "d236172094814f657a7db9ccecac36c539acff5dbf112dd8af87864dd89a9908"
+  },
+  "output": {
+    "terms": [
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "document_date",
+        "status": "found",
+        "value": "2021-02-03",
+        "page": 1,
+        "quote": "is made as of February 3, 2021"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "tenant_name",
+        "status": "found",
+        "value": "Northgate Fastener Supply (fictional)",
+        "page": 1,
+        "quote": "and Northgate Fastener Supply (fictional), as tenant (\"Tenant\")"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "suite",
+        "status": "found",
+        "value": "100",
+        "page": 1,
+        "quote": "Suite 100 in Calder Park Industrial (fictional)"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "rentable_sf",
+        "status": "found",
+        "value": "24000",
+        "page": 1,
+        "quote": "containing approximately 24,000 rentable square feet"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "commencement_date",
+        "status": "found",
+        "value": "2021-03-01",
+        "page": 1,
+        "quote": "The term of this Lease shall commence on March 1, 2021 (the \"Commencement Date\")"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "expiration_date",
+        "status": "found",
+        "value": "2026-02-28",
+        "page": 1,
+        "quote": "shall expire on February 28, 2026 (the \"Expiration Date\")"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "base_rent_psf",
+        "status": "found",
+        "value": "9.00",
+        "page": 1,
+        "quote": "Tenant shall pay base rent at the rate of $9.00 per rentable square foot of the Premises per annum"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "monthly_base_rent",
+        "status": "found",
+        "value": "18000.00",
+        "page": 1,
+        "quote": "payable in advance in equal monthly installments of $18,000.00"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "rent_effective_date",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "pro_rata_share",
+        "status": "found",
+        "value": "25.00",
+        "page": 1,
+        "quote": "Tenant's proportionate share, agreed to be 25.00%"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "expense_recovery",
+        "status": "found",
+        "value": "NNN",
+        "page": 1,
+        "quote": "This is a triple net lease."
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "abatement_total",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "abatement_months",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "termination_option",
+        "status": "found",
+        "value": "none",
+        "page": 1,
+        "quote": "Tenant shall have no right to terminate this Lease prior to the Expiration Date"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "termination_effective_date",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "termination_notice",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "termination_fee",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "security_deposit",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": "a security deposit in the amount set forth in a separate letter agreement between Landlord and Tenant of even date herewith"
+      },
+      {
+        "filename": "lease_suite_100.pdf",
+        "field": "amendment_controls",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "document_date",
+        "status": "found",
+        "value": "2025-11-14",
+        "page": 1,
+        "quote": "is made as of November 14, 2025"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "tenant_name",
+        "status": "found",
+        "value": "Northgate Fastener Supply (fictional)",
+        "page": 1,
+        "quote": "Northgate Fastener Supply (fictional) (\"Tenant\")"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "suite",
+        "status": "found",
+        "value": "100",
+        "page": 1,
+        "quote": "Suite 100 in Calder Park Industrial (fictional)"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "rentable_sf",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "commencement_date",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "expiration_date",
+        "status": "found",
+        "value": "2030-12-31",
+        "page": 1,
+        "quote": "the Expiration Date shall be December 31, 2030"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "base_rent_psf",
+        "status": "found",
+        "value": "8.25",
+        "page": 1,
+        "quote": "Base Rent shall be $8.25 per rentable square foot of the Premises per annum"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "monthly_base_rent",
+        "status": "found",
+        "value": "16500.00",
+        "page": 1,
+        "quote": "payable in equal monthly installments of $16,500.00"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "rent_effective_date",
+        "status": "found",
+        "value": "2026-01-01",
+        "page": 1,
+        "quote": "Commencing on January 1, 2026 (the \"Effective Date\")"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "pro_rata_share",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": "Tenant shall continue to pay its proportionate share of operating expenses during the abatement period."
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "expense_recovery",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "abatement_total",
+        "status": "found",
+        "value": "49500.00",
+        "page": 1,
+        "quote": "for a total abatement of $49,500.00"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "abatement_months",
+        "status": "found",
+        "value": "3",
+        "page": 1,
+        "quote": "Base Rent shall be abated in full for the months of January 2026, February 2026 and March 2026"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "termination_option",
+        "status": "found",
+        "value": "Tenant has a one-time right to terminate the Lease effective December 31, 2027 on not less than six months prior written notice and payment of a termination fee equal to three months of the Base Rent then in effect.",
+        "page": 1,
+        "quote": "Tenant shall have a one-time right to terminate the Lease effective December 31, 2027"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "termination_effective_date",
+        "status": "found",
+        "value": "2027-12-31",
+        "page": 1,
+        "quote": "terminate the Lease effective December 31, 2027"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "termination_notice",
+        "status": "found",
+        "value": "6 months prior written notice",
+        "page": 1,
+        "quote": "not less than six (6) months prior written notice"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "termination_fee",
+        "status": "found",
+        "value": "3 months of the Base Rent then in effect",
+        "page": 1,
+        "quote": "paying a termination fee equal to three (3) months of the Base Rent then in effect"
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "security_deposit",
+        "status": "not_stated",
+        "value": "",
+        "page": 1,
+        "quote": ""
+      },
+      {
+        "filename": "lease_suite_100_first_amendment.pdf",
+        "field": "amendment_controls",
+        "status": "found",
+        "value": "yes",
+        "page": 1,
+        "quote": "the terms of this Amendment shall control"
+      }
+    ]
+  }
+}

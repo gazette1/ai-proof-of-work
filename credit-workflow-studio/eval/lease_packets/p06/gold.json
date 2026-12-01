@@ -1,0 +1,261 @@
+{
+  "id": "p06",
+  "description": "Three-document packet: an industrial gross lease in form-lease paragraph style, a first amendment that extends the term and sets new rent, and a second amendment signed before that rent starts which deletes the first amendment's rent and converts the lease to triple net.",
+  "traps": [
+    "second_amendment_supersedes_first_amendment_rent",
+    "gross_lease_converted_to_NNN_by_second_amendment",
+    "abatement_months_without_dollar_total_in_first_amendment",
+    "lease_dated_for_reference_purposes_only",
+    "first_amendment_recites_old_expiration_date_distractor",
+    "second_amendment_refers_to_extension_and_abatement_without_restating_them",
+    "amendments_do_not_state_rentable_area",
+    "lease_silent_on_termination_and_pro_rata_share"
+  ],
+  "documents": [
+    {
+      "file": "01_lease.txt",
+      "kind": "lease",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2019-10-05",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Bellweather Packaging Solutions, Inc. (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "C",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "found",
+          "value": "26500",
+          "page": 1
+        },
+        "commencement_date": {
+          "status": "found",
+          "value": "2019-11-01",
+          "page": 1
+        },
+        "expiration_date": {
+          "status": "found",
+          "value": "2024-10-31",
+          "page": 1
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "7.80",
+          "page": 1
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "17225.00",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "not_stated"
+        },
+        "pro_rata_share": {
+          "status": "not_stated"
+        },
+        "expense_recovery": {
+          "status": "found",
+          "value": "industrial gross",
+          "page": 2
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "not_stated"
+        },
+        "termination_option": {
+          "status": "not_stated"
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "not_stated"
+        },
+        "termination_fee": {
+          "status": "not_stated"
+        },
+        "security_deposit": {
+          "status": "found",
+          "value": "17225.00",
+          "page": 2
+        },
+        "amendment_controls": {
+          "status": "not_stated"
+        }
+      }
+    },
+    {
+      "file": "02_amendment.txt",
+      "kind": "amendment",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2024-05-20",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Bellweather Packaging Solutions, Inc. (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "C",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "not_stated"
+        },
+        "commencement_date": {
+          "status": "not_stated"
+        },
+        "expiration_date": {
+          "status": "found",
+          "value": "2029-10-31",
+          "page": 1
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "8.60",
+          "page": 1
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "18991.67",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "found",
+          "value": "2024-11-01",
+          "page": 1
+        },
+        "pro_rata_share": {
+          "status": "not_stated"
+        },
+        "expense_recovery": {
+          "status": "not_stated"
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "found",
+          "value": "2",
+          "page": 1
+        },
+        "termination_option": {
+          "status": "not_stated"
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "not_stated"
+        },
+        "termination_fee": {
+          "status": "not_stated"
+        },
+        "security_deposit": {
+          "status": "not_stated"
+        },
+        "amendment_controls": {
+          "status": "found",
+          "value": "yes",
+          "page": 1
+        }
+      }
+    },
+    {
+      "file": "03_amendment.txt",
+      "kind": "amendment",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2024-09-12",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Bellweather Packaging Solutions, Inc. (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "C",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "not_stated"
+        },
+        "commencement_date": {
+          "status": "not_stated"
+        },
+        "expiration_date": {
+          "status": "not_stated"
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "8.25",
+          "page": 1
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "18218.75",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "found",
+          "value": "2024-11-01",
+          "page": 1
+        },
+        "pro_rata_share": {
+          "status": "found",
+          "value": "31.18",
+          "page": 1
+        },
+        "expense_recovery": {
+          "status": "found",
+          "value": "NNN",
+          "page": 1
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "not_stated"
+        },
+        "termination_option": {
+          "status": "not_stated"
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "not_stated"
+        },
+        "termination_fee": {
+          "status": "not_stated"
+        },
+        "security_deposit": {
+          "status": "not_stated"
+        },
+        "amendment_controls": {
+          "status": "found",
+          "value": "yes",
+          "page": 1
+        }
+      }
+    }
+  ]
+}

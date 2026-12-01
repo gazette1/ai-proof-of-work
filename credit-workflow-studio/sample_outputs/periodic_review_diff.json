@@ -1,15 +1,17 @@
 {
-  "version": "1a6187982729",
-  "parent_version": "7b0306c3dc5c",
+  "version": "258c78204a75",
+  "parent_version": "750bc6b8bf0b",
   "status": "draft",
   "reviewer_alias": null,
   "approved_at": null,
   "reason": null,
+  "borrower_id": "B-01",
+  "loan_ref": "LOAN-7001",
   "period": "FY2025",
   "prior_period": "FY2024",
-  "packet_hash": "3b53cf74909610da65ec9eda5ba9a7b5b6629e1542f556bbc34f2ca9cb21daa2",
+  "packet_hash": "bf6c46ca22f2bed2beac47e2dbbff044c78b6a17f788235dd236ea64e9ada7d6",
   "policy_versions": {
-    "cash_flow": "DEMO-CF-1",
+    "cash_flow": "DEMO-CF-2",
     "liquidity": "DEMO-LIQ-1",
     "periodic_review": "DEMO-PR-1"
   },
@@ -28,12 +30,12 @@
       "change_reason": "Recomputed from the FY2025 T-12 operating statement. The evidence does not state a cause for the change.",
       "prior_citations": [
         {
-          "fact_id": "4f4907e8cf50",
+          "fact_id": "6df0d1c8e192",
           "filename": "approved_review_2024.pdf",
           "page": 1,
           "row": null,
           "snippet": "Property NOI: $780,000.00",
-          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "doc_digest": "11c08267715953168ce15136a4c0d14166030ef5819263c8db6fac964829a243",
           "validation": "valid"
         }
       ],
@@ -116,12 +118,12 @@
       "change_reason": "Summed from 12 payments on the current debt schedule (2025-01 to 2025-12). Not carried forward from the prior review.",
       "prior_citations": [
         {
-          "fact_id": "60ced9a99961",
+          "fact_id": "78956888de40",
           "filename": "approved_review_2024.pdf",
           "page": 1,
           "row": null,
           "snippet": "Annual property debt service: $600,000.00",
-          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "doc_digest": "11c08267715953168ce15136a4c0d14166030ef5819263c8db6fac964829a243",
           "validation": "valid"
         }
       ],
@@ -249,12 +251,12 @@
       "change_reason": "NOI and debt service cover the same 12 months (2025-01 to 2025-12) and obligor.",
       "prior_citations": [
         {
-          "fact_id": "1f7092b4cd71",
+          "fact_id": "02e2f852334c",
           "filename": "approved_review_2024.pdf",
           "page": 1,
           "row": null,
           "snippet": "Property DSCR: 1.30x",
-          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "doc_digest": "11c08267715953168ce15136a4c0d14166030ef5819263c8db6fac964829a243",
           "validation": "valid"
         }
       ],
@@ -431,12 +433,12 @@
           "validation": "valid"
         },
         {
-          "fact_id": "bd88ab05bf7e",
+          "fact_id": "196171219fb5",
           "filename": "facility_terms.pdf",
           "page": 1,
           "row": null,
           "snippet": "Minimum property DSCR: 1.25x",
-          "doc_digest": "3e87a60ab537414867cb2102db209bfc2dd02070fc4c12d6b71efcb82562cb63",
+          "doc_digest": "172a3523df227364048d9c872174e18f3f1e1bdd8d10e238c4b106f49e95cc1b",
           "validation": "valid"
         }
       ]
@@ -454,41 +456,41 @@
       "change_reason": "Documented amount under DEMO-LIQ-1 from the current statements. A lower documented amount reflects current evidence. It is not proof of asset depletion.",
       "prior_citations": [
         {
-          "fact_id": "d71787559728",
+          "fact_id": "49473a8455a3",
           "filename": "approved_review_2024.pdf",
           "page": 1,
           "row": null,
           "snippet": "Documented guarantor liquidity: $550,000.00",
-          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "doc_digest": "11c08267715953168ce15136a4c0d14166030ef5819263c8db6fac964829a243",
           "validation": "valid"
         }
       ],
       "draft_citations": [
         {
-          "fact_id": "f397f3f01c1c",
+          "fact_id": "2582381c48b9",
           "filename": "facility_terms.pdf",
           "page": 1,
           "row": null,
           "snippet": "Liquidity test date: 2025-12-31",
-          "doc_digest": "3e87a60ab537414867cb2102db209bfc2dd02070fc4c12d6b71efcb82562cb63",
+          "doc_digest": "172a3523df227364048d9c872174e18f3f1e1bdd8d10e238c4b106f49e95cc1b",
           "validation": "valid"
         },
         {
-          "fact_id": "dd7554a4d89a",
+          "fact_id": "76fba204edc2",
           "filename": "facility_terms.pdf",
           "page": 1,
           "row": null,
           "snippet": "Minimum guarantor liquidity: $500,000.00",
-          "doc_digest": "3e87a60ab537414867cb2102db209bfc2dd02070fc4c12d6b71efcb82562cb63",
+          "doc_digest": "172a3523df227364048d9c872174e18f3f1e1bdd8d10e238c4b106f49e95cc1b",
           "validation": "valid"
         },
         {
-          "fact_id": "afc4e9aaddb6",
+          "fact_id": "5bb0eb0d91be",
           "filename": "facility_terms.pdf",
           "page": 1,
           "row": null,
           "snippet": "Guarantor: Marlowe T. Quill (G-01)",
-          "doc_digest": "3e87a60ab537414867cb2102db209bfc2dd02070fc4c12d6b71efcb82562cb63",
+          "doc_digest": "172a3523df227364048d9c872174e18f3f1e1bdd8d10e238c4b106f49e95cc1b",
           "validation": "valid"
         },
         {
@@ -596,12 +598,12 @@
       "change_reason": "Not tested in the prior review. A missing prior field is not a zero baseline. Personal obligor only; property debt service is excluded.",
       "prior_citations": [
         {
-          "fact_id": "2bd30681d1df",
+          "fact_id": "e2c56cc6a210",
           "filename": "approved_review_2024.pdf",
           "page": 1,
           "row": null,
           "snippet": "Guarantor personal coverage: Not tested",
-          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "doc_digest": "11c08267715953168ce15136a4c0d14166030ef5819263c8db6fac964829a243",
           "validation": "valid"
         }
       ],
@@ -616,12 +618,12 @@
           "validation": "valid"
         },
         {
-          "fact_id": "30c549d8d074",
+          "fact_id": "ef778c1b6c91",
           "filename": "partnership_extract.pdf",
           "page": 1,
           "row": null,
           "snippet": "Ordinary business income allocated: $90,000.00",
-          "doc_digest": "2e651ad8969f5aed5b921018e1aba14923e0203f3887add7943c950e8c79c03f",
+          "doc_digest": "a61de562367ce547692461125a6d5073d8f1cb0b9fb3a4eaae5bdbc0702a7062",
           "validation": "valid"
         },
         {
@@ -634,12 +636,12 @@
           "validation": "valid"
         },
         {
-          "fact_id": "029a1c5a8d51",
+          "fact_id": "0f3232090888",
           "filename": "partnership_extract.pdf",
           "page": 1,
           "row": null,
           "snippet": "Cash distribution DIST-A paid 2025-06-30: $40,000.00",
-          "doc_digest": "2e651ad8969f5aed5b921018e1aba14923e0203f3887add7943c950e8c79c03f",
+          "doc_digest": "a61de562367ce547692461125a6d5073d8f1cb0b9fb3a4eaae5bdbc0702a7062",
           "validation": "valid"
         },
         {
@@ -649,6 +651,24 @@
           "row": 1,
           "snippet": "2025-06-30,ACCT-1001,G-01,P-01,DIST-A,Partnership distribution received,40000.00",
           "doc_digest": "9f1df6a1489c7c9318bb8e098d7834389784fedc570e76694f3048bc03f57f37",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "71b5bf401325",
+          "filename": "partnership_extract.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Distribution DIST-A character: Operating distribution",
+          "doc_digest": "a61de562367ce547692461125a6d5073d8f1cb0b9fb3a4eaae5bdbc0702a7062",
+          "validation": "valid"
+        },
+        {
+          "fact_id": "8dfbeb890cd2",
+          "filename": "partnership_extract.pdf",
+          "page": 1,
+          "row": null,
+          "snippet": "Prior-year operating distributions: $40,000.00",
+          "doc_digest": "a61de562367ce547692461125a6d5073d8f1cb0b9fb3a4eaae5bdbc0702a7062",
           "validation": "valid"
         },
         {
@@ -720,12 +740,12 @@
       "change_reason": "Descriptive field preserved from the prior review. The current packet does not re-evidence it.",
       "prior_citations": [
         {
-          "fact_id": "eb060ec9a047",
+          "fact_id": "ab845c98316b",
           "filename": "approved_review_2024.pdf",
           "page": 1,
           "row": null,
           "snippet": "Property description: Multi-tenant flex industrial park, six buildings (fictional).",
-          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "doc_digest": "11c08267715953168ce15136a4c0d14166030ef5819263c8db6fac964829a243",
           "validation": "valid"
         }
       ],
@@ -744,12 +764,12 @@
       "change_reason": "Open item from the prior review. The current packet does not show it was completed.",
       "prior_citations": [
         {
-          "fact_id": "9dc8e59b360c",
+          "fact_id": "5f675abf0d9c",
           "filename": "approved_review_2024.pdf",
           "page": 1,
           "row": null,
           "snippet": "Action item: Obtain updated rent roll at next review.",
-          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "doc_digest": "11c08267715953168ce15136a4c0d14166030ef5819263c8db6fac964829a243",
           "validation": "valid"
         }
       ],
@@ -768,12 +788,12 @@
       "change_reason": "Open item from the prior review. The current packet does not show it was completed.",
       "prior_citations": [
         {
-          "fact_id": "60f739892758",
+          "fact_id": "6013c6b7a5ee",
           "filename": "approved_review_2024.pdf",
           "page": 1,
           "row": null,
           "snippet": "Action item: Confirm property insurance renewal.",
-          "doc_digest": "0c11b1ec5738657cf574335338883bf5f5f5dc905d7aff50ce39a2a68bf668a4",
+          "doc_digest": "11c08267715953168ce15136a4c0d14166030ef5819263c8db6fac964829a243",
           "validation": "valid"
         }
       ],

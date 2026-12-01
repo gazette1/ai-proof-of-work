@@ -23,6 +23,12 @@ NOTE_RULES = {
     "No restrictions on withdrawal.": "unrestricted",
     "Distributions require trustee approval.": "trustee_approval",
 }
+# The same holds for an authorization: metadata (account, amount, dates) is not
+# enough. The operative sentence must be the wording this policy knows, and the
+# signer must be the trustee named in the account's registered title.
+AUTH_TEXT_RULES = {
+    "Trustee authorizes distribution on demand up to the authorized amount.": "on_demand_up_to_amount",
+}
 QUALIFIES, PARTIAL, NOT_DOCUMENTED, REVIEW = (
     "QUALIFIES", "PARTIALLY DOCUMENTED", "NOT DOCUMENTED AS ACCESSIBLE", "ANALYST REVIEW")
 
@@ -80,6 +86,8 @@ def _group(fs: FactSet, digest: str) -> tuple[dict[str, Fact], list[str]]:
 
 
 def _authorizations(fs: FactSet) -> list[dict[str, Fact]]:
+    """One field map per authorization. A field stated more than once is dropped by
+    _group, so the authorization then fails the completeness check below."""
     digests = dict.fromkeys(f.doc_digest for f in fs.facts if f.doc_type == "trustee_authorization")
     return [_group(fs, d)[0] for d in digests]
 
@@ -213,15 +221,25 @@ def _dispose(row: AccountRow, g: dict[str, Fact], auths: list[dict[str, Fact]],
         row.reasons.append("More than one authorization references this account. Conflicting authority is a review item.")
         return
     a = matching[0]
-    need = ("authorized_amount", "authorization_date", "valid_through", "beneficiary")
+    need = ("authorized_amount", "authorization_date", "valid_through", "beneficiary",
+            "trustee", "authorization_text")
     if any(n not in a for n in need):
-        row.reasons.append("The authorization is missing amount, dates or beneficiary.")
+        row.reasons.append("The authorization is missing, or states more than once, one of: amount, dates, "
+                           "beneficiary, trustee or authorization text.")
         return
     for label, n in (("Authorized amount", "authorized_amount"), ("Authorization date", "authorization_date"),
-                     ("Authorization valid through", "valid_through")):
+                     ("Authorization valid through", "valid_through"),
+                     ("Authorization text", "authorization_text"), ("Authorization trustee", "trustee")):
         row.evidence[label] = a[n].fact_id
         used.append(a[n].fact_id)
-    if a["beneficiary"].text != res.guarantor:
+    if AUTH_TEXT_RULES.get(a["authorization_text"].text) is None:
+        row.reasons.append(f"Unfamiliar authorization language: \"{a['authorization_text'].text}\". "
+                           "Matching account, amount and dates do not establish what the trustee authorized. "
+                           "Routed to an analyst.")
+    elif not (row.owner or "").endswith(", " + a["trustee"].text):
+        row.reasons.append(f"The authorization is signed by \"{a['trustee'].text}\", who is not the trustee named "
+                           f"in the registered owner \"{row.owner}\".")
+    elif a["beneficiary"].text != res.guarantor:
         row.reasons.append("The authorization names a different beneficiary than the guarantor.")
     elif not (a["authorization_date"].day <= res.test_date <= a["valid_through"].day):
         row.reasons.append(

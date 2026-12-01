@@ -1,0 +1,111 @@
+{
+  "id": "p07",
+  "description": "Three-page office lease on a full service gross basis with an expense stop, a per-square-foot rent that steps up each Lease Year, six months of abatement with a dollar total, and a one-time termination right with four conditions, a fixed date, a notice period and a formula fee.",
+  "traps": [
+    "termination_right_with_conditions_fixed_date_notice_and_fee",
+    "rent_step_by_annual_psf_increase_current_rent_depends_on_date",
+    "expense_stop_psf_distractor",
+    "abatement_with_dollar_total",
+    "termination_fee_is_formula_not_dollar_amount",
+    "partial_deposit_refund_distractor"
+  ],
+  "documents": [
+    {
+      "file": "01_lease.txt",
+      "kind": "lease",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2022-06-30",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Okafor Lindqvist Engineering Group, P.C. (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "600",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "found",
+          "value": "12600",
+          "page": 1
+        },
+        "commencement_date": {
+          "status": "found",
+          "value": "2022-09-01",
+          "page": 1
+        },
+        "expiration_date": {
+          "status": "found",
+          "value": "2032-08-31",
+          "page": 1
+        },
+        "base_rent_psf": {
+          "status": "found",
+          "value": "28.50",
+          "page": 1
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "29925.00",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "not_stated"
+        },
+        "pro_rata_share": {
+          "status": "found",
+          "value": "7.00",
+          "page": 1
+        },
+        "expense_recovery": {
+          "status": "found",
+          "value": "full service gross with expense stop",
+          "page": 2
+        },
+        "abatement_total": {
+          "status": "found",
+          "value": "179550.00",
+          "page": 2
+        },
+        "abatement_months": {
+          "status": "found",
+          "value": "6",
+          "page": 2
+        },
+        "termination_option": {
+          "status": "found",
+          "value": "Tenant has a one-time right to terminate effective August 31, 2029, conditioned on 12 months prior written notice, no Event of Default, no assignment or sublease of more than 25% of the Premises other than to an affiliate, and payment of the Termination Fee.",
+          "page": 3
+        },
+        "termination_effective_date": {
+          "status": "found",
+          "value": "2029-08-31",
+          "page": 3
+        },
+        "termination_notice": {
+          "status": "found",
+          "value": "12 months prior written notice",
+          "page": 3
+        },
+        "termination_fee": {
+          "status": "found",
+          "value": "unamortized Leasing Costs (amortized over the initial Term at 8% interest) plus four months of Base Rent at the rate in effect on the Early Termination Date",
+          "page": 3
+        },
+        "security_deposit": {
+          "status": "found",
+          "value": "59850.00",
+          "page": 2
+        },
+        "amendment_controls": {
+          "status": "not_stated"
+        }
+      }
+    }
+  ]
+}

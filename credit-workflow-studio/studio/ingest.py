@@ -28,12 +28,23 @@ TITLE_TYPES = {
     "PARTNERSHIP ALLOCATION AND DISTRIBUTION EXTRACT": "partnership_extract",
     "PERSONAL BUDGET STATEMENT": "personal_budget",
     "APPROVED CREDIT REVIEW": "approved_review",
+    # acquisition demo
+    "OFFERING MEMORANDUM SUMMARY": "offering_memorandum",
+    "BASIC LEASE PROVISIONS": "lease_provisions",
+    "FINANCING TERM SHEET": "financing_term_sheet",
+    # Prose documents. They are recognised by title so they can be routed, but the
+    # rules parser does not read them (see studio/lease_ai.py).
+    "INDUSTRIAL LEASE AGREEMENT": "lease_prose",
+    "FIRST AMENDMENT TO LEASE": "lease_amendment_prose",
 }
 CSV_TYPES = {
     ("date", "account_alias", "owner_id", "counterparty_id", "event_ref", "description", "amount"): "cash_activity",
     ("obligor_id", "obligation", "year", "annual_debt_service"): "personal_obligations",
     ("obligor_id", "period_start", "period_end", "category", "line_item", "amount"): "operating_statement",
     ("obligor_id", "loan_id", "period_month", "principal", "interest", "total_payment"): "debt_schedule",
+    ("as_of", "suite", "tenant", "sf", "lease_start", "lease_end", "annual_base_rent_psf",
+     "monthly_base_rent", "recovery_type"): "rent_roll",
+    ("month", "category", "line_item", "amount"): "t12_monthly",
 }
 
 

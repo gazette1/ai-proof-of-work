@@ -1,16 +1,29 @@
 # Portfolio cards
 
-**Headline:** Commercial credit workflows with evidence behind every decision.
+**Headline:** Commercial real estate credit and acquisition workflows with evidence behind every decision.
 
 Links marked PLACEHOLDER do not exist yet.
 
 - GitHub: https://github.com/gazette1/ai-proof-of-work/tree/main/credit-workflow-studio
 - Live demo: PLACEHOLDER (not hosted yet; see "Host the demo" in the README)
-- 90-second narrated walkthrough: PLACEHOLDER (not recorded)
+- Captioned walkthrough, 98 seconds, no narration: [docs/walkthrough.gif](docs/walkthrough.gif)
+- Narrated walkthrough: PLACEHOLDER (not recorded)
 
-All examples are synthetic. Extraction is rules-based; no model reads the documents.
+All examples are synthetic. Extraction is rules-based, with one exception: in the acquisition demo a language model reads one prose lease and its amendment. That run is recorded and replayed, every quote is checked against the page, and an analyst accepts or corrects each term.
 
 ---
+
+## Acquisition
+
+A rent roll can be right on its date and wrong for the next twelve months. Follow one lease amendment from the page it is written on to the price and the loan.
+
+- **Business question:** Is the asking price supported by the leases and the operating statement?
+- **Result:** Seller NOI $858,000, underwritten NOI $731,704. At the $13.2MM ask the going-in cap rate is 5.54% against a 6.50% target; the price that meets the target is $11.26MM. The term sheet's DSCR test limits the loan to $7.57MM, $1.01MM less than the seller's NOI would support. If the largest tenant uses its new termination right, year-3 DSCR is 0.86x.
+- **Deliverables:** an Excel model built from formulas (blue inputs, bridge, debt sizing, five-year cash flow, returns, price and exit-cap grid) and a cited investment committee brief.
+- **Limitation:** One synthetic deal. The lease is two pages. The projection renews every lease with no downtime or leasing cost. The model run is a recording; the app calls no model.
+- **Route:** `?demo=acquisition` | **Source:** `studio/acquisition.py`, `studio/lease_ai.py`, `studio/acq_model.py`, `tests/test_acquisition.py`
+
+![Acquisition decision](docs/screenshots/14_acquisition_decision.png)
 
 ## Liquidity
 
@@ -27,8 +40,8 @@ A bank statement can show an asset without establishing access to it. Follow the
 
 Follow a partnership distribution from a tax schedule into the guarantor's cash-flow spread. See how the workflow prevents two documents from turning one payment into two.
 
-- **Business question:** How much recurring cash is available for personal debt service?
-- **Result:** $120,000 available against $80,000 of personal debt service, 1.50x. The $90,000 taxable allocation is disclosed and excluded; the $40,000 distribution appears in two records and counts once.
+- **Business question:** How much documented cash was available for personal debt service?
+- **Result:** $120,000 available against $80,000 of personal debt service, 1.50x. The $90,000 taxable allocation is disclosed and excluded; the $40,000 distribution appears in two records, counts once, and passes the recurrence test (operating distribution, no more than the prior year's).
 - **Limitation:** A simplified teaching policy and extract, not a complete tax return parser.
 - **Route:** `?demo=cash-flow` | **Source:** `studio/cashflow.py`, `tests/test_cash_flow.py`
 

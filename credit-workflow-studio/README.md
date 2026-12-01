@@ -2,19 +2,33 @@
 
 Part of [ai-proof-of-work](../README.md). This folder was moved here from its own repository on 2026-12-01 with its history kept.
 
-Three interactive commercial credit demos with evidence behind every result. One Python repository, one Streamlit app, synthetic data throughout.
+Four interactive commercial real estate workflows with evidence behind every result: one acquisition screen and three credit reviews. One Python repository, one Streamlit app, synthetic data throughout.
+
+![Captioned walkthrough](docs/walkthrough.gif)
+
+Captioned walkthrough, 98 seconds, real screenshots, no narration.
+
+**The acquisition case in three sentences.** A seller markets a small-bay industrial property at $13.2MM on $858,000 of NOI, and the rent roll and T-12 tie to that figure. An amendment signed after the offering memorandum cut the largest tenant's rent, gave it three months free and added a termination right; a one-time fee and a missing management fee do the rest, so underwritten NOI is $731,704. The price that meets a 6.50% target is $11.26MM, the lender's DSCR test cuts proceeds by $1.01MM, and the output is a formula-bearing Excel model and a cited committee brief.
 
 | Demo | Question | Deep link |
 | --- | --- | --- |
+| Acquisition | Is the asking price supported by the leases and the operating statement? | `?demo=acquisition` |
 | Liquidity | Can the guarantor actually access the reported funds? | `?demo=liquidity` |
 | Cash flow | How much documented cash was available for personal debt service? | `?demo=cash-flow` |
 | Periodic review | What changed since the approved credit review? | `?demo=periodic-review` |
 
-**Extraction mode: rules-based.** This is a credit workflow demo with deterministic parsing of the bundled fixtures. No model reads the documents, no API key is needed, and the optional model adapter described in the brief was not built. Claude Code wrote the software; the running product does no inference.
+**Design decisions I made, and why.**
 
-**Synthetic data.** Every party, account, document and amount is invented. The liquidity case follows a pattern I met on a real commercial loan (a trust balance counted toward guarantor liquidity before its access terms were checked); no data, terms or parties from that loan are used. Policies DEMO-LIQ-1, DEMO-CF-1 and DEMO-PR-1 are fictional teaching policies, not lender standards.
+- A model may propose; it may not decide. In the acquisition demo a language model reads one prose lease and its amendment. Every term it proposes must quote the page, the number must be in the quote, "not stated" is a valid answer, and an analyst accepts or corrects each term before it reaches a figure. Which document governs is a rule in code.
+- Held is a result. With the lease unread, the page shows the seller's case and refuses to underwrite. It does not fall back to the rent roll.
+- Calculations are plain code. Normalization, loan sizing, returns and the covenant test never pass through a model. The Excel model is formulas, and a test evaluates those formulas against the engine.
+- Tests are written against the failure, not the fixture. The red team, the independent review and the lease evaluation below each started from a failure found by someone or something other than the code's author.
 
-![Periodic review comparison](docs/screenshots/07_periodic_compare.png)
+**Extraction mode.** The three credit demos use deterministic parsing of the bundled fixtures; no model reads those documents. The acquisition demo adds one model-assisted step on two documents. The app replays a recorded live run (model, prompt version, latency, tokens and cost are shown) and calls no model itself, so no API key is needed to run anything here. Claude Code wrote the software under my direction.
+
+**Synthetic data.** Every party, account, document and amount is invented. The liquidity case follows a pattern I met on a real commercial loan (a trust balance counted toward guarantor liquidity before its access terms were checked); no data, terms or parties from that loan are used. Policies DEMO-ACQ-1, DEMO-LIQ-1, DEMO-CF-2 and DEMO-PR-1 are fictional teaching policies, not lender or investor standards.
+
+![Acquisition decision](docs/screenshots/14_acquisition_decision.png)
 
 ## Setup and run
 
@@ -33,11 +47,13 @@ python -m studio run --demo liquidity
 python -m studio run --demo liquidity --package packages/04_liquidity_alternative.zip
 python -m studio run --demo cash-flow
 python -m studio run --demo periodic-review --out sample_outputs
+python -m studio run --demo acquisition                    # held: the prose lease has not been reviewed
+python -m studio run --demo acquisition --accept --out sample_outputs
 ```
 
-Rebuild the fixtures (byte-for-byte reproducible): `python generate_packages.py`
+Rebuild the fixtures (byte-for-byte reproducible): `python generate_packages.py` and `python generate_acquisition.py`
 
-Optional query parameters for a running app: `&run=1` runs the preselected example on load, `&scenario=alternative` (liquidity), `&scenario=no-receipt` (cash flow), `&compare=1` (periodic review).
+Optional query parameters for a running app: `&run=1` runs the preselected example on load, `&scenario=alternative` (liquidity), `&scenario=no-receipt` (cash flow), `&compare=1` (periodic review), `&accept=1` (acquisition: accept the model's cited lease terms as analyst-1).
 
 ## Architecture
 
@@ -51,18 +67,22 @@ ingest -> classify -> extract typed facts with evidence -> validate -> versioned
 | `studio/evidence.py` | `Fact` (Pydantic): value, unit, subject, period, document digest, filename, page or row, exact snippet, provenance, validation status. |
 | `studio/extract.py` | Deterministic field extraction. Every snippet is re-checked against its cited page or record; a failed check blocks. |
 | `studio/liquidity.py` | DEMO-LIQ-1. Account treatment from the explicit statement note, never from a title. An authorization counts only when its operative sentence is wording the policy knows and its signer is the trustee in the account title. |
-| `studio/cashflow.py` | DEMO-CF-1. Matches distributions to receipts by entity, period and event reference. |
-| `studio/review.py` | DEMO-PR-1. Recomputes every figure from the new period and diffs against the approved baseline. Current documents must name the approved review's borrower and cover 12 complete months. The covenant is tested on the unrounded ratio. |
+| `studio/cashflow.py` | DEMO-CF-2. Matches distributions to receipts by entity, period and event reference, then tests recurrence: only an operating distribution counts, capped at the prior year's amount. |
+| `studio/review.py` | DEMO-PR-1. Recomputes every figure from the new period and diffs against the approved baseline. Current documents must name the approved review's borrower and loan and cover 12 complete months. The covenant is tested on the unrounded ratio. |
 | `studio/store.py` | SQLite history per session. Triggers reject UPDATE or DELETE of approved rows. Approval runs in one `BEGIN IMMEDIATE` transaction. |
-| `studio/pipeline.py` | The single data path used by CLI, app and tests. |
+| `studio/pipeline.py` | The single data path used by CLI, app and tests for the three credit demos. |
+| `studio/acquisition.py` | DEMO-ACQ-1. Rent roll against leases, T-12 normalization and bridge, loan sizing by three tests, returns, price and exit-cap sensitivity, tenant stress, recommendation, cited IC brief. |
+| `studio/lease_ai.py` | Prompt, output schema, citation and value checks, governing-document rule, analyst accept and correct. Makes no network call; replays `recordings/`. |
+| `studio/acq_model.py` | Writes the Excel model: blue inputs with sources, every other cell a formula. |
 | `app.py` | Streamlit UI. A source click opens the PDF page with the cited line highlighted (PyMuPDF) or the CSV record, beside the extracted value. |
-| `generate_packages.py` | Fixture generator. The app never imports it. The manifest holds hashes only, no calculated answers. |
+| `generate_packages.py`, `generate_acquisition.py` | Fixture generators. The app never imports them. Manifests hold hashes only, no calculated answers. |
+| `scripts/record_lease_abstract.py`, `scripts/eval_lease_abstract.py` | The only code that calls a model. Dev tools; they need the `anthropic` package and a credential. |
 
 Money arithmetic uses `Decimal`. Ratios are shown rounded down to two decimals, so a displayed coverage figure is never better than the evidence. Missing input stays missing: it is shown as MISSING, BLOCKED or N/A and is never turned into zero. Money calculations, trust disposition, approval and database writes are plain Python.
 
 ## Supported inputs
 
-Text-based PDFs and CSVs in the four bundled packages only:
+Text-based PDFs and CSVs in the five bundled packages only:
 
 | ZIP | Use | Distinguishing evidence |
 | --- | --- | --- |
@@ -70,23 +90,27 @@ Text-based PDFs and CSVs in the four bundled packages only:
 | `02_cash_flow.zip` | Personal cash flow | Same distribution on two sources; taxable allocation shown separately |
 | `03_periodic_review.zip` | Combined case | Liquidity and cash-flow documents, approved FY2024 review, T-12 operating statement, debt schedule |
 | `04_liquidity_alternative.zip` | Counterfactual | A synthetic authorization supports $380,000 of the $650,000 trust balance |
+| `05_acquisition.zip` | Acquisition screen | Offering memorandum, rent roll, monthly T-12, four leases with a basic-provisions page, one prose lease and prose amendment, financing term sheet |
 
-Canonical results: liquidity $830,000 reported, $180,000 documented, $320,000 evidence shortfall against $500,000 (alternative: $560,000 documented, $60,000 above threshold, $270,000 unverified). Cash flow: $220,000 inflow, $120,000 available, 1.50x coverage, $40,000 surplus. Periodic review: NOI $780,000 to $720,000, DSCR 1.30x to 1.20x against a 1.25x fictional minimum, personal coverage 1.50x newly tested.
+Canonical results: liquidity $830,000 reported, $180,000 documented, $320,000 evidence shortfall against $500,000 (alternative: $560,000 documented, $60,000 above threshold, $270,000 unverified). Cash flow: $220,000 inflow, $120,000 available, 1.50x coverage, $40,000 surplus. Periodic review: NOI $780,000 to $720,000, DSCR 1.30x to 1.20x against a 1.25x fictional minimum, personal coverage 1.50x newly tested. Acquisition: seller NOI $858,000, underwritten NOI $731,703.90, supportable price $11,256,983.08, loan $7,565,682.53 limited by DSCR against $8,580,000 on the seller's NOI, levered IRR -0.8% at the ask and 8.0% at the supportable price, stressed year-3 DSCR 0.86x.
 
 ## Test results
 
 Observed on 2026-12-01, Windows 11, Python 3.13.14:
 
-- `python -m pytest -q`: **135 passed in 49s** (54 acceptance, 56 red-team, 16 finance-control, 9 fuzz, app and release checks).
-- Clean checkout, run on the first release before the finance-control tests were added: fresh clone, new virtual environment, `pip install -r requirements.txt`, then the full suite: 119 passed in 54s. Not repeated since.
-- `python scripts/capture_screenshots.py` against the running app: walkthrough OK. It clicks through each deep link, fixture switch, evidence drawer, the analyst action, the refused and successful approval, version reopen and session reset, asserting on visible text at each step.
-- `python scripts/soak.py 5`: 200 further mutated packets across 5 seeds, 0 crashes, 0 invariant violations. All three workflows together: median 156 ms per cold run.
-- Time from deep link to first result on a warm local server: liquidity 1.6s, cash flow 1.8s, periodic review comparison 2.6s.
+- `python -m pytest -q`: **218 passed in 58s**. By file: acquisition 56, red team 56, liquidity, cash flow and periodic review acceptance 47 between them, loan and recurrence 26, finance controls 16, fuzz, app and release checks 9, ingest and evidence 8. Counts include parametrized cases.
+- Clean install, 2026-12-01: a fresh copy of every file with all of them staged, a new virtual environment, `pip install -r requirements.txt`, then the full suite: **218 passed in 63s**. The `anthropic` package was not installed in that environment, so the app and the tests run without it.
+- `python scripts/capture_screenshots.py` against the running app: walkthrough OK. It clicks through each deep link, fixture switch, evidence drawer, the analyst action, the refused and successful approval, version reopen, session reset, and on the acquisition page the hold, the amendment evidence, acceptance, an attributed correction and the recalculated result, asserting on visible text at each step.
+- `python scripts/soak.py 2`: 80 further mutated packets across 2 seeds, 0 crashes, 0 invariant violations.
+- Time from deep link to first result on a warm local server: liquidity 2.3s, cash flow 2.3s, periodic review comparison 2.3s, acquisition 2.3s.
+- The Excel model's formulas are evaluated in the tests by a small evaluator written for the purpose (`tests/xl_eval.py`) and agree with the engine to the cent. The workbook has not been opened in Excel itself on the build machine, which has no Excel installed.
+- Lease abstraction on independently written documents: see [docs/EVALUATION.md](docs/EVALUATION.md). 311 of 323 terms matched the answer key on the second run; no wrong number or date passed the citation checks in either run.
 
 Acceptance coverage by brief:
 
 - Liquidity: original and alternative totals, unrelated-account authorization, expired authority, authorization above balance, conflicting authorizations, duplicate statement digest, unknown note language, trust-titled account with an unrestricted note, stale statement date, missing terms.
 - Cash flow: baseline, duplicate receipt, two independent equal distributions, wrong taxpayer, conflicting receipt, missing receipt, unmatched receipt, missing taxes or obligations, zero denominator, other-obligor debt, mutation, overrides, alternate policy version.
+- Acquisition: held without accepted lease terms, canonical bridge and loan sizing, T-12 with missing months, one-time and recurring other income, management fee already in the T-12, tampered document, rejected citations (wrong quote, page, document or value), duplicate term, amendment without a date or control clause, recording for other document bytes, partial acceptance, attributed correction, workbook formulas against the engine, a changed workbook input against the engine.
 - Periodic review: prior immutability, duplicate import, stale concurrent approval, missing schedule, mismatched period and obligor, open exception surviving approval, idempotent approval, reversal as a new version, narrative and number consistency, newly tested versus zero baseline.
 
 Dependencies in `requirements.txt` are pinned to the versions the tests ran against. Not verified: a hosted deployment, and Python versions other than 3.13.
@@ -127,9 +151,15 @@ On 2026-12-01 a model from a different vendor than the one that wrote the code r
 | Current documents not tied to the borrower | An operating statement and debt schedule for B-02 that agreed with each other produced a DSCR inside the B-01 review | NOI, debt service and DSCR blocked; the same applies to facility terms for another borrower |
 | Twelve touched months accepted as a year | January 31 to December 1 passed the 12-month check | The period must run from the first day of a month to the last day of the twelfth |
 | Authorization judged on metadata only | A letter reading "Trustee declines to authorize any distribution" qualified $380,000 because account, amount and dates matched | The operative sentence must be wording the policy knows and the signer must be the trustee in the account title; anything else goes to an analyst |
-| "Recurring cash" in the cash-flow question | The policy matches receipts; it does not test recurrence | Question reworded to documented cash available |
+| "Recurring cash" in the cash-flow question | The policy matched receipts; it did not test recurrence | Policy DEMO-CF-2 tests it: only an operating distribution counts, capped at the prior year's amount; return of capital is excluded and unknown wording is held |
 
-Not addressed here, also from that review: no model reads documents, no acquisition underwriting workflow, no Excel model, and fixtures written by the same generator the tests use.
+After those five, two gaps I found while fixing them were closed the same way (`tests/test_loan_and_recurrence.py`, 26 cases): the review is now bound to a loan as well as a borrower, so a debt schedule for another loan or a mix of loans blocks debt service and DSCR.
+
+The same review said the larger gaps were no model reading documents, no acquisition underwriting, no Excel model, and fixtures written by the generator the tests use. The acquisition demo, `studio/lease_ai.py`, `studio/acq_model.py` and `docs/EVALUATION.md` are the response. Still open from that review: no hosted instance, no narrated recording, and no evaluation with other analysts ([protocol](docs/analyst-evaluation/README.md), not yet run).
+
+## For a pilot
+
+[docs/discovery-and-pilot-brief.md](docs/discovery-and-pilot-brief.md) sets out who the acquisition workflow is for, the inputs a customer would supply, acceptance criteria and the assumptions a first discovery call should test. It is a hypothesis; no customer was interviewed.
 
 ## Production readiness
 
@@ -142,10 +172,14 @@ Not ready for real credit work, and not claimed to be. Known gaps:
 - Retention is coarse. Each session adds about 45 KB to one SQLite file; at startup a file over 50 MB is discarded, which drops all demo history at once.
 - One SQLite file and one process. Not tested under many simultaneous browser sessions.
 - Version ids are 12 hex characters scoped by session id in the store API; the store itself is not an access-control boundary.
-- Policies are fictional and simplified. One loan, one guarantor, one partnership, one prior period.
+- Policies are fictional and simplified. One loan, one guarantor, one partnership, one prior period; one property, one prose lease.
+- Analyst decisions on lease terms live in the browser session only. They are not written to the version store.
+- The model step is a replay. Live inference in the app, with rate limits, retries, cost controls and a refusal path, is not built.
 - Not deployed. Behavior on a hosted instance is not verified.
 
 ## Walkthroughs (60 to 90 seconds each)
+
+**Acquisition.** Run review. Read the hold: every document ties, and the underwriting is still refused. Under "What the amendment changes" open the Amendment source for monthly base rent and see the sentence highlighted. Accept the terms. Read the decision summary, then the bridge from $858,000 to $731,704 and the loan table where the binding test changes. Record a correction to monthly rent with a reason and watch the figures move. Download the Excel model and change the purchase price on the Assumptions sheet.
 
 **Liquidity.** Run review. Click "Open the balances behind $830,000". On ACCT-2002 click "Account note" to see the trustee-approval sentence highlighted in the statement. Read the $320,000 documentation gap. Record "Requested proof; no additional documentation provided." Switch to the alternative scenario and see why only $380,000 more qualifies. Export the one-page finding.
 
@@ -162,10 +196,12 @@ Not deployed yet. The repository is ready for it:
 3. Under Advanced settings choose Python 3.13. No secrets are needed.
 4. Deploy, then put the app URL in `PORTFOLIO.md` in place of the live-demo placeholder.
 
-The app writes only `data/studio.db` on the instance's temporary disk. No uploads, credentials or outbound calls.
+The app writes only `data/studio.db` on the instance's temporary disk. No uploads, credentials or outbound calls. The acquisition page replays `recordings/suite_100_lease_abstract.json`; it does not call a model.
 
 ## Limitations
 
+- The acquisition projection renews every lease at the grown rent with no downtime, tenant improvements or commissions, and takes year-1 expenses from the T-12 with no step-up. It is a screen, not a lease-by-lease cash flow.
+- The lease the model reads is two pages. Long leases, chains of amendments and scanned pages are not handled.
 - The parser reads these teaching layouts only. It is not a tax-return parser or a general statement reader. Scanned pages and unfamiliar layouts are reported as unsupported.
 - The policies are simplified and fictional. Nothing here approves, denies or prices credit.
 - Results are from a synthetic demo. No loss avoidance, accuracy rate or production deployment is claimed.
@@ -176,13 +212,16 @@ The app writes only `data/studio.db` on the instance's temporary disk. No upload
 ## Repository layout
 
 ```
-app.py                  Streamlit entry point
-studio/                 pipeline, policies, store, CLI
-generate_packages.py    fixture generator
-packages/               four synthetic ZIPs with manifests
-tests/                  135 tests: acceptance, red team, finance controls, fuzz, app smoke, release checks
-scripts/                browser walkthrough, screenshot capture and soak (dev only)
-docs/screenshots/       real screenshots of the running app
-sample_outputs/         CLI exports from the canonical fixtures
+app.py                    Streamlit entry point
+studio/                   pipeline, policies, lease abstraction checks, Excel model, store, CLI
+generate_packages.py      fixture generator, credit demos
+generate_acquisition.py   fixture generator, acquisition demo
+packages/                 five synthetic ZIPs with manifests
+recordings/               one recorded live model run, tied to document hashes
+eval/                     independently written lease packets, answer keys and scored runs
+tests/                    218 tests
+scripts/                  browser walkthrough, screenshots, walkthrough GIF, soak, model recording and evaluation (dev only)
+docs/                     screenshots, walkthrough.gif, EVALUATION.md, pilot brief, analyst evaluation protocol
+sample_outputs/           CLI exports, including the Excel model and the IC brief
 PORTFOLIO.md            portfolio cards
 ```

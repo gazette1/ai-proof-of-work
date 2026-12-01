@@ -137,7 +137,7 @@ def text_of(at) -> str:
 def test_every_page_and_deep_link_renders_without_exception(app):
     assert "Can the guarantor actually access the reported funds?" in text_of(app())
     assert "Credit Workflow Studio" in text_of(app(demo="no-such-demo"))          # unknown link falls back to home
-    for slug in ("liquidity", "cash-flow", "periodic-review"):
+    for slug in ("liquidity", "cash-flow", "periodic-review", "acquisition"):
         assert "Press Run review" in text_of(app(demo=slug))
     assert "VERIFICATION REQUIRED" in text_of(app(demo="liquidity", run="1"))
     alt = text_of(app(demo="liquidity", run="1", scenario="alternative"))
@@ -146,6 +146,10 @@ def test_every_page_and_deep_link_renders_without_exception(app):
     assert "SUPPRESSED" in text_of(app(demo="cash-flow", run="1", scenario="no-receipt"))
     assert "Deterministic rules-based extraction" in text_of(app(demo="periodic-review", run="1", compare="1"))
     assert "<script>" not in text_of(app(demo="<script>alert(1)</script>", run="1", scenario="'; --"))
+    held = text_of(app(demo="acquisition", run="1"))
+    assert "STATUS: HOLD" in held and "CACHED REPLAY" in held and "REPRICE" not in held
+    done = text_of(app(demo="acquisition", run="1", accept="1"))
+    assert "REPRICE" in done and "Accepted by analyst-1" in done and "TENANT STRESS" in done
 
 
 def test_review_cannot_be_approved_in_the_app_before_follow_ups(app):
@@ -177,13 +181,16 @@ def test_staged_files_hold_no_databases_secrets_or_foreign_archives():
     files = tracked()
     assert files, "nothing is staged"
     bad_ext = (".db", ".sqlite", ".env", ".7z", ".eml", ".docx", ".xlsx", ".log", ".pem", ".key")
-    assert not [f for f in files if f.lower().endswith(bad_ext) or f.startswith(("data/", ".claude/"))]
+    allowed = {"sample_outputs/acquisition_model.xlsx"}          # synthetic, built by studio/acq_model.py
+    assert not [f for f in files if f not in allowed
+                and (f.lower().endswith(bad_ext) or f.startswith(("data/", ".claude/")))]
     zips = [f for f in files if f.endswith(".zip")]
-    assert sorted(zips) == [f"packages/{n}.zip" for n in sorted(gen.BUILDERS)]
+    assert set(zips) <= {f"packages/{n}.zip" for n in [*gen.BUILDERS, "05_acquisition"]}
+    assert {f"packages/{n}.zip" for n in gen.BUILDERS} <= set(zips)
     secret = re.compile(r"(sk-ant-|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|api[_-]?key\s*=\s*['\"])")
     personal = re.compile(r"[A-Za-z0-9._%+-]+@(?!anthropic\.com|example\.)[A-Za-z0-9.-]+\.[a-z]{2,}|C:\\\\Users\\\\|/Users/")
     for f in files:
-        if f.endswith((".png", ".zip")) or f == "tests/test_fuzz_and_app.py":   # this file holds the patterns
+        if f.endswith((".png", ".zip", ".xlsx", ".gif", ".webm")) or f == "tests/test_fuzz_and_app.py":
             continue
         text = (ROOT / f).read_text(encoding="utf-8", errors="replace")
         assert not secret.search(text), f
@@ -205,3 +212,7 @@ def test_application_code_never_imports_the_generator_or_network_clients():
     banned = re.compile(r"^\s*(import|from)\s+(generate_packages|requests|httpx|urllib|socket|anthropic|openai)\b", re.M)
     for f in [ROOT / "app.py", *sorted((ROOT / "studio").glob("*.py"))]:
         assert not banned.search(f.read_text(encoding="utf-8")), f.name
+    # the one live model call lives in a dev script, never in the app
+    callers = [f.name for f in sorted((ROOT / "scripts").glob("*.py"))
+               if re.search(r"^\s*import anthropic\b", f.read_text(encoding="utf-8"), re.M)]
+    assert callers in ([], ["record_lease_abstract.py"], ["eval_lease_abstract.py", "record_lease_abstract.py"])

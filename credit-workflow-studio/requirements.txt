@@ -5,6 +5,9 @@ PyMuPDF==1.27.2.2
 pydantic==2.12.5
 pandas==2.3.3
 reportlab==4.4.10
+openpyxl==3.1.5
 pytest==9.0.2
 # Optional, dev only: scripts/capture_screenshots.py
 # playwright==1.58.0
+# Optional, dev only: scripts/record_lease_abstract.py (live model run)
+# anthropic

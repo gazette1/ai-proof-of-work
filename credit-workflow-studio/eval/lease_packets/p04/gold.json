@@ -1,0 +1,98 @@
+{
+  "id": "p04",
+  "description": "Two-page modified gross flex lease organized around a defined-terms article, with rent stated only monthly, abatement stated only as a number of months, a security deposit fixed by reference to an unattached Work Letter, and no tenant termination right stated either way.",
+  "traps": [
+    "security_deposit_referenced_to_work_letter_not_stated",
+    "no_tenant_termination_right_stated_either_way",
+    "abatement_months_without_dollar_total",
+    "rent_stated_only_monthly_no_psf",
+    "landlord_casualty_termination_distractor",
+    "office_area_sf_distractor",
+    "casualty_notice_period_distractor"
+  ],
+  "documents": [
+    {
+      "file": "01_lease.txt",
+      "kind": "lease",
+      "terms": {
+        "document_date": {
+          "status": "found",
+          "value": "2023-08-22",
+          "page": 1
+        },
+        "tenant_name": {
+          "status": "found",
+          "value": "Lumen Arc Robotics Corp. (fictional)",
+          "page": 1
+        },
+        "suite": {
+          "status": "found",
+          "value": "210",
+          "page": 1
+        },
+        "rentable_sf": {
+          "status": "found",
+          "value": "11200",
+          "page": 1
+        },
+        "commencement_date": {
+          "status": "found",
+          "value": "2023-10-01",
+          "page": 1
+        },
+        "expiration_date": {
+          "status": "found",
+          "value": "2030-09-30",
+          "page": 1
+        },
+        "base_rent_psf": {
+          "status": "not_stated"
+        },
+        "monthly_base_rent": {
+          "status": "found",
+          "value": "13440.00",
+          "page": 1
+        },
+        "rent_effective_date": {
+          "status": "not_stated"
+        },
+        "pro_rata_share": {
+          "status": "found",
+          "value": "14.00",
+          "page": 1
+        },
+        "expense_recovery": {
+          "status": "found",
+          "value": "modified gross",
+          "page": 2
+        },
+        "abatement_total": {
+          "status": "not_stated"
+        },
+        "abatement_months": {
+          "status": "found",
+          "value": "4",
+          "page": 1
+        },
+        "termination_option": {
+          "status": "not_stated"
+        },
+        "termination_effective_date": {
+          "status": "not_stated"
+        },
+        "termination_notice": {
+          "status": "not_stated"
+        },
+        "termination_fee": {
+          "status": "not_stated"
+        },
+        "security_deposit": {
+          "status": "not_stated"
+        },
+        "amendment_controls": {
+          "status": "not_stated"
+        }
+      }
+    }
+  ]
+}

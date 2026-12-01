@@ -1,8 +1,13 @@
-"""Policy DEMO-CF-1: recurring guarantor cash available for personal debt service.
+"""Policy DEMO-CF-2: documented guarantor cash available for personal debt service.
 
 Fictional teaching policy, not a lender standard and not a tax parser.
 Receipts are matched by entity, period and event reference. Two amounts
 are never merged just because they are equal.
+
+A matched receipt proves the cash arrived, not that it will arrive again.
+DEMO-CF-2 adds a recurrence test: a received distribution counts only when
+the partnership extract states a character the policy knows as recurring,
+and only up to the prior-year operating distribution amount.
 """
 from __future__ import annotations
 
@@ -14,7 +19,17 @@ from pydantic import BaseModel, Field
 
 from .evidence import Fact, FactSet, divide, ratio, usd
 
-POLICY_VERSION = "DEMO-CF-1"
+POLICY_VERSION = "DEMO-CF-2"
+
+# Treatment comes from the explicit character line only. Any other wording, or no
+# line, goes to an analyst. The policy does not guess from near-miss language.
+CHARACTER_RULES = {
+    "Operating distribution": "recurring",
+    "Return of capital": "nonrecurring",
+    "Sale or refinancing proceeds": "nonrecurring",
+}
+RECURRENCE_RULE = ("Recurrence test: character must read 'Operating distribution'; included amount is capped "
+                   "at the prior-year operating distributions.")
 
 
 class Override(BaseModel):
@@ -34,6 +49,7 @@ class BridgeLine(BaseModel):
     status: str = "OK"                    # OK | PENDING | CONFLICT | MISSING | EXCLUDED
     note: str = ""
     fact_ids: list[str] = Field(default_factory=list)
+    recurrence_fact_ids: list[str] = Field(default_factory=list)   # character line and prior-year history
     override: Override | None = None
 
 
@@ -50,6 +66,7 @@ class CashFlowResult(BaseModel):
     provisional_subtotal: Decimal | None = None
     status: str = "INCOMPLETE"            # COMPLETE | HOLD | INCOMPLETE | COVERAGE UNDEFINED
     holds: list[str] = Field(default_factory=list)
+    disclosures: list[str] = Field(default_factory=list)   # received amounts the recurrence test leaves out
     next_actions: list[str] = Field(default_factory=list)
     supporting_fact_ids: list[str] = Field(default_factory=list)
     overrides: list[Override] = Field(default_factory=list)
@@ -134,6 +151,86 @@ def run_cash_flow(facts: list[Fact], subject: str = "G-01", period: str = "2025"
     ref_count: dict[str, int] = {}
     for d in dists:
         ref_count[d.attrs["event_ref"]] = ref_count.get(d.attrs["event_ref"], 0) + 1
+
+    # recurrence evidence. A line stated more than once is not interpreted, so neither the first
+    # nor the last (possibly hidden) line can win.
+    characters: dict[str, list[Fact]] = {}
+    for f in (fs.find("distribution_character", "partnership_extract") if k1_ok else []):
+        characters.setdefault(f.attrs.get("event_ref", ""), []).append(f)
+    history = fs.find("prior_year_distributions", "partnership_extract") if k1_ok else []
+    prior_year = history[0] if len(history) == 1 and history[0].amount >= 0 else None
+    cap_left = prior_year.amount if prior_year else None
+    history_hold = ""
+
+    def recurrence(line: BridgeLine, d: Fact, ref: str) -> list[BridgeLine]:
+        """Decide whether a matched, received distribution enters the bridge.
+        Returns any extra disclosed line to place after it."""
+        nonlocal cap_left, history_hold
+        chars = characters.get(ref, [])
+        line.recurrence_fact_ids = list(dict.fromkeys(c.fact_id for c in chars))
+        if len(chars) > 1:
+            line.status, line.treatment = "CONFLICT", "Pending: character stated more than once"
+            line.note = ("The partnership extract states more than one character for this distribution. "
+                         "Contradictory content is not interpreted.")
+            holds.append(f"{ref}: more than one character line on the partnership extract. Analyst review.")
+            return []
+        if not chars:
+            line.status, line.treatment = "PENDING", "Pending: analyst review of character"
+            line.note = ("Received, but the partnership extract does not state the character of this "
+                         "distribution, so recurrence is not shown.")
+            holds.append(f"{ref}: no character line for this distribution. Analyst review; request the "
+                         "partnership's statement of what the distribution was.")
+            return []
+        wording = chars[0].text or ""
+        rule = CHARACTER_RULES.get(wording)
+        if rule is None:
+            line.status, line.treatment = "PENDING", "Pending: analyst review of character"
+            line.note = (f"Received, but the stated character '{wording}' is not wording {POLICY_VERSION} "
+                         "knows. The policy does not interpret unfamiliar language.")
+            holds.append(f"{ref}: distribution character '{wording}' is not wording the policy knows. "
+                         "Analyst review.")
+            return []
+        if rule == "nonrecurring":
+            line.status, line.treatment = "EXCLUDED", "Excluded: nonrecurring character"
+            line.note = (f"Received and matched to a cash receipt, but its stated character is '{wording}', "
+                         f"which {POLICY_VERSION} treats as nonrecurring. Disclosed; not in the bridge.")
+            res.disclosures.append(f"{ref}: {usd(d.amount)} received as '{wording}' is excluded as nonrecurring.")
+            return []
+        if prior_year is None:
+            line.recurrence_fact_ids += list(dict.fromkeys(h.fact_id for h in history))
+            line.status, line.treatment = "PENDING", "Pending: prior-year history not usable"
+            if len(history) > 1:
+                history_hold = ("The partnership extract states more than one prior-year operating "
+                                "distributions line. Contradictory content is not interpreted. Request the "
+                                "prior-year partnership extract.")
+            else:
+                history_hold = ("Prior-year operating distributions are missing, unreadable or negative, so "
+                                "recurrence cannot be tested. Request the prior-year partnership extract.")
+            line.note = ("Operating distribution received, but there is no usable prior-year amount to "
+                         "test it against.")
+            return []
+        line.recurrence_fact_ids.append(prior_year.fact_id)
+        allowed = min(d.amount, cap_left)
+        cap_left -= allowed
+        line.included = allowed
+        line.note = (f"Matched on entity {entity.text}, period {period} and reference {ref}. "
+                     f"The amount appears in {len(line.fact_ids)} records and enters the bridge once. "
+                     f"Recurrence test: character '{wording}'; prior-year operating distributions "
+                     f"{usd(prior_year.amount)}.")
+        if allowed == d.amount:
+            return []
+        excess = d.amount - allowed
+        line.treatment = "Include up to prior-year level"
+        line.note += f" {usd(allowed)} included; {usd(excess)} is above the prior-year level."
+        res.disclosures.append(f"{ref}: {usd(excess)} above the prior-year operating distributions of "
+                               f"{usd(prior_year.amount)} is not yet recurring and is excluded.")
+        return [BridgeLine(
+            key=f"distribution:{ref}:excess", label=f"Cash distribution, {ref}: above prior-year level",
+            observed=excess, treatment="Excluded: not yet recurring", status="EXCLUDED",
+            note=(f"Operating distributions this year exceed the prior-year {usd(prior_year.amount)}. "
+                  f"The {usd(excess)} excess is not yet recurring and is left out of the bridge."),
+            fact_ids=[d.fact_id], recurrence_fact_ids=list(line.recurrence_fact_ids))]
+
     for n, d in enumerate(dists):
         ref = d.attrs["event_ref"]
         if ref_count[ref] > 1:
@@ -162,12 +259,15 @@ def run_cash_flow(facts: list[Fact], subject: str = "G-01", period: str = "2025"
             line.note = f"Extract shows {usd(d.amount)}; cash activity shows {amts} for the same reference."
             holds.append(f"{ref}: receipt conflicts with the partnership extract.")
         else:
-            line.included = d.amount
-            line.note = (f"Matched on entity {entity.text}, period {period} and reference {ref}. "
-                         f"The amount appears in {len(ids)} records and enters the bridge once.")
+            extra = recurrence(line, d, ref)
             if len(hits) > 1:
                 line.note += " The receipt record is duplicated in cash activity; counted once."
+            lines.append(line)
+            lines += extra
+            continue
         lines.append(line)
+    if history_hold:
+        holds.append(history_hold)
     for r in receipts:
         if r.fact_id not in used_receipts:
             lines.append(BridgeLine(
@@ -256,7 +356,8 @@ def run_cash_flow(facts: list[Fact], subject: str = "G-01", period: str = "2025"
         subtotal = sum((ln.included for ln in lines if ln.included is not None), Decimal(0))
     pending = [ln for ln in lines if ln.status in ("PENDING", "CONFLICT")]
     res.debt_service = ds
-    res.supporting_fact_ids = list(dict.fromkeys(i for ln in lines for i in ln.fact_ids))
+    res.supporting_fact_ids = list(dict.fromkeys(
+        i for ln in lines for i in ln.fact_ids + ln.recurrence_fact_ids))
     source_errors = list(blocking or []) + [
         f"Evidence validation failed at {f.locator()} ({f.field}): {f.validation_note}" for f in fs.failed()]
     if source_errors:
@@ -281,7 +382,8 @@ def run_cash_flow(facts: list[Fact], subject: str = "G-01", period: str = "2025"
     if res.status in ("HOLD", "INCOMPLETE"):
         res.next_actions = [f"Resolve: {h}" for h in holds]
     else:
-        res.next_actions = ["No open items under DEMO-CF-1."] if not holds else [f"Note: {h}" for h in holds]
+        notes = [f"Note: {h}" for h in holds] + [f"Disclosed: {x}" for x in res.disclosures]
+        res.next_actions = notes or [f"No open items under {POLICY_VERSION}."]
     return res
 
 
@@ -313,17 +415,20 @@ def export_csv(res: CashFlowResult, facts: list[Fact]) -> str:
     buf = io.StringIO(newline="")
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["line", "period", "observed", "included_in_bridge", "treatment", "status",
-                "rule_version", "override_amount", "override_reason", "override_reviewer", "citations", "note"])
+                "rule_version", "override_amount", "override_reason", "override_reviewer", "citations", "note",
+                "recurrence_test", "recurrence_citations"])
     for ln in res.lines:
         cites = " | ".join(f"{by_id[i].locator()}: {by_id[i].snippet}" for i in ln.fact_ids if i in by_id)
+        rec = " | ".join(f"{by_id[i].locator()}: {by_id[i].snippet}" for i in ln.recurrence_fact_ids if i in by_id)
+        is_dist = ln.key.startswith("distribution:")
         ov = ln.override
         w.writerow([ln.label, res.period, "" if ln.observed is None else ln.observed,
                     "" if ln.included is None else ln.included, ln.treatment, ln.status, res.policy_version,
                     ov.amount if ov else "", ov.reason if ov else "", ov.reviewer_id if ov else "",
-                    cites, ln.note])
+                    cites, ln.note, RECURRENCE_RULE if is_dist else "", rec])
     for label, v in (("Gross cash inflow", res.gross_inflow), ("Available before debt service", res.available),
                      ("Provisional subtotal", res.provisional_subtotal), ("Personal coverage", res.coverage),
                      ("Surplus after debt service", res.surplus)):
         w.writerow([label, res.period, "" if v is None else v, "", "Result", res.status,
-                    res.policy_version, "", "", "", "", ""])
+                    res.policy_version, "", "", "", "", "", "", ""])
     return buf.getvalue()
