@@ -75,7 +75,8 @@ Canonical results: liquidity $830,000 reported, $180,000 documented, $320,000 ev
 
 Observed on 2026-12-01, Windows 11, Python 3.13.14:
 
-- `python -m pytest -q`: **118 passed in 49s** (54 acceptance, 56 red-team, 8 fuzz, app and release checks).
+- `python -m pytest -q`: **119 passed in 49s** (54 acceptance, 56 red-team, 9 fuzz, app and release checks).
+- Clean checkout: fresh clone, new virtual environment, `pip install -r requirements.txt`, then the full suite: **119 passed in 54s**.
 - `python scripts/capture_screenshots.py` against the running app: walkthrough OK. It clicks through each deep link, fixture switch, evidence drawer, the analyst action, the refused and successful approval, version reopen and session reset, asserting on visible text at each step.
 - `python scripts/soak.py 5`: 200 further mutated packets across 5 seeds, 0 crashes, 0 invariant violations. All three workflows together: median 156 ms per cold run.
 - Time from deep link to first result on a warm local server: liquidity 1.6s, cash flow 1.8s, periodic review comparison 2.6s.
@@ -86,7 +87,7 @@ Acceptance coverage by brief:
 - Cash flow: baseline, duplicate receipt, two independent equal distributions, wrong taxpayer, conflicting receipt, missing receipt, unmatched receipt, missing taxes or obligations, zero denominator, other-obligor debt, mutation, overrides, alternate policy version.
 - Periodic review: prior immutability, duplicate import, stale concurrent approval, missing schedule, mismatched period and obligor, open exception surviving approval, idempotent approval, reversal as a new version, narrative and number consistency, newly tested versus zero baseline.
 
-Not verified: installation from a clean checkout into a fresh virtual environment (it needs a network install, which was not run). Dependencies in `requirements.txt` are pinned to the versions the tests ran against.
+Dependencies in `requirements.txt` are pinned to the versions the tests ran against. Not verified: a hosted deployment, and Python versions other than 3.13.
 
 ## Red team
 
@@ -126,7 +127,7 @@ Not ready for real credit work, and not claimed to be. Known gaps:
 - One SQLite file and one process. Not tested under many simultaneous browser sessions.
 - Version ids are 12 hex characters scoped by session id in the store API; the store itself is not an access-control boundary.
 - Policies are fictional and simplified. One loan, one guarantor, one partnership, one prior period.
-- Clean-environment install is not verified.
+- Not deployed. Behavior on a hosted instance is not verified.
 
 ## Walkthroughs (60 to 90 seconds each)
 
@@ -163,7 +164,7 @@ app.py                  Streamlit entry point
 studio/                 pipeline, policies, store, CLI
 generate_packages.py    fixture generator
 packages/               four synthetic ZIPs with manifests
-tests/                  118 tests: acceptance, red team, fuzz, app smoke, release checks
+tests/                  119 tests: acceptance, red team, fuzz, app smoke, release checks
 scripts/                browser walkthrough, screenshot capture and soak (dev only)
 docs/screenshots/       real screenshots of the running app
 sample_outputs/         CLI exports from the canonical fixtures
