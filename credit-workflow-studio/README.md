@@ -1,5 +1,7 @@
 # Credit Workflow Studio
 
+Part of [ai-proof-of-work](../README.md). This folder was moved here from its own repository on 2026-12-01 with its history kept.
+
 Three interactive commercial credit demos with evidence behind every result. One Python repository, one Streamlit app, synthetic data throughout.
 
 | Demo | Question | Deep link |
@@ -16,7 +18,7 @@ Three interactive commercial credit demos with evidence behind every result. One
 
 ## Setup and run
 
-Python 3.13 was used. From the repository root:
+Python 3.13 was used. From this folder (`credit-workflow-studio/` in the ai-proof-of-work repository):
 
 ```
 python -m pip install -r requirements.txt
@@ -142,7 +144,7 @@ Not ready for real credit work, and not claimed to be. Known gaps:
 Not deployed yet. The repository is ready for it:
 
 1. Sign in at share.streamlit.io with GitHub and choose "Create app", then "Deploy a public app from GitHub".
-2. Repository `gazette1/credit-workflow-studio`, branch `main`, main file `app.py`.
+2. Repository `gazette1/ai-proof-of-work`, branch `main`, main file path `credit-workflow-studio/app.py`. Streamlit installs `credit-workflow-studio/requirements.txt` and reads `.streamlit/config.toml` from the repository root.
 3. Under Advanced settings choose Python 3.13. No secrets are needed.
 4. Deploy, then put the app URL in `PORTFOLIO.md` in place of the live-demo placeholder.
 

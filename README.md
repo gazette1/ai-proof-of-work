@@ -8,6 +8,7 @@ This repository holds one small workflow kernel and a template for per-employer 
 - One demonstration is built on the kernel: `demos/cre-loan-tieout`, a CRE loan-file tie-out and surveillance check, REPLAY only, with authored fixtures. The generic template in `demos/_template` remains.
 - Nothing is deployed. No model API has been called by this repository. LIVE adapters were tested only against local fake fetch functions.
 - All data is synthetic, produced by a seeded generator, and every record carries `synthetic: true`.
+- `credit-workflow-studio/` is a separate Python application with its own README, tests and requirements. It does not use the kernel and makes no model calls.
 - The REPLAY fixtures are authored by the generator, not recorded from a model. The evaluation therefore measures reproducible kernel and rule behavior, not model quality.
 
 ## Demo index
@@ -16,6 +17,7 @@ This repository holds one small workflow kernel and a template for per-employer 
 |---|---|---|
 | CRE loan-file tie-out and surveillance check | `demos/cre-loan-tieout` | Built and tested locally. REPLAY only, authored fixtures, LIVE disabled. Not deployed. |
 | Generic document intake (template) | `demos/_template` | Template only. Not an employer demonstration. Not deployed. |
+| Credit Workflow Studio: guarantor liquidity, guarantor cash flow, periodic review | `credit-workflow-studio` | Separate Python and Streamlit app, not built on the kernel. Rules-based extraction, no model calls, synthetic data, 119 tests. See its README. |
 
 ## What the kernel provides
 

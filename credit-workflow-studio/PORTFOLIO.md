@@ -4,7 +4,7 @@
 
 Links marked PLACEHOLDER do not exist yet.
 
-- GitHub: https://github.com/gazette1/credit-workflow-studio
+- GitHub: https://github.com/gazette1/ai-proof-of-work/tree/main/credit-workflow-studio
 - Live demo: PLACEHOLDER (not hosted yet; see "Host the demo" in the README)
 - 90-second narrated walkthrough: PLACEHOLDER (not recorded)
 
