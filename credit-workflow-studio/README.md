@@ -8,7 +8,7 @@ Four interactive commercial real estate workflows with evidence behind every res
 
 Captioned walkthrough, 98 seconds, real screenshots, no narration.
 
-**The acquisition case in three sentences.** A seller markets a small-bay industrial property at $13.2MM on $858,000 of NOI, and the rent roll and T-12 tie to that figure. An amendment signed after the offering memorandum cut the largest tenant's rent, gave it three months free and added a termination right; a one-time fee and a missing management fee do the rest, so underwritten NOI is $731,704. The price that meets a 6.50% target is $11.26MM, the lender's DSCR test cuts proceeds by $1.01MM, and the output is a formula-bearing Excel model and a cited committee brief.
+**The acquisition case in three sentences.** A seller markets a small-bay industrial property at $13.2MM on $858,000 of NOI, and the rent roll and T-12 tie to that figure. An amendment signed after the offering memorandum cut the largest tenant's rent, gave it three months free and added a termination right; a one-time fee and a missing management fee do the rest, so underwritten NOI is $731,704. The price that meets a 6.50% target is $11.26MM, the lender's DSCR test cuts proceeds by $1.01MM (about $1.0MM of extra equity after the smaller fee), and the output is a formula-bearing Excel model and a cited committee brief.
 
 | Demo | Question | Deep link |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Captioned walkthrough, 98 seconds, real screenshots, no narration.
 
 **Design decisions I made, and why.**
 
-- A model may propose; it may not decide. In the acquisition demo a language model reads one prose lease and its amendment. Every term it proposes must quote the page, the number must be in the quote, "not stated" is a valid answer, and an analyst accepts or corrects each term before it reaches a figure. Which document governs is a rule in code.
+- A model may propose; it may not decide. In the acquisition demo a language model reads one prose lease and its amendment. Every term it proposes must quote the page, the value must be in the quote, the quote must read as a statement of that term, and every term must be answered. "Not stated" is a valid answer. A rejected or missing answer is unresolved: an amended term that fails its checks never falls back to the old lease value. An analyst accepts, overrides or confirms each term before it reaches a figure, an override is labelled as not source-validated wherever it appears, and the decisions are kept append-only. Which document governs is a rule in code.
 - Held is a result. With the lease unread, the page shows the seller's case and refuses to underwrite. It does not fall back to the rent roll.
 - Calculations are plain code. Normalization, loan sizing, returns and the covenant test never pass through a model. The Excel model is formulas, and a test evaluates those formulas against the engine.
 - Tests are written against the failure, not the fixture. The red team, the independent review and the lease evaluation below each started from a failure found by someone or something other than the code's author.
@@ -92,19 +92,19 @@ Text-based PDFs and CSVs in the five bundled packages only:
 | `04_liquidity_alternative.zip` | Counterfactual | A synthetic authorization supports $380,000 of the $650,000 trust balance |
 | `05_acquisition.zip` | Acquisition screen | Offering memorandum, rent roll, monthly T-12, four leases with a basic-provisions page, one prose lease and prose amendment, financing term sheet |
 
-Canonical results: liquidity $830,000 reported, $180,000 documented, $320,000 evidence shortfall against $500,000 (alternative: $560,000 documented, $60,000 above threshold, $270,000 unverified). Cash flow: $220,000 inflow, $120,000 available, 1.50x coverage, $40,000 surplus. Periodic review: NOI $780,000 to $720,000, DSCR 1.30x to 1.20x against a 1.25x fictional minimum, personal coverage 1.50x newly tested. Acquisition: seller NOI $858,000, underwritten NOI $731,703.90, supportable price $11,256,983.08, loan $7,565,682.53 limited by DSCR against $8,580,000 on the seller's NOI, levered IRR -0.8% at the ask and 8.0% at the supportable price, stressed year-3 DSCR 0.86x.
+Canonical results: liquidity $830,000 reported, $180,000 documented, $320,000 evidence shortfall against $500,000 (alternative: $560,000 documented, $60,000 above threshold, $270,000 unverified). Cash flow: $220,000 inflow, $120,000 available, 1.50x coverage, $40,000 surplus. Periodic review: NOI $780,000 to $720,000, DSCR 1.30x to 1.20x against a 1.25x fictional minimum, personal coverage 1.50x newly tested. Acquisition: seller NOI $858,000, underwritten NOI $731,703.90, supportable price $11,256,983.08, loan $7,565,682.53 limited by DSCR against $8,580,000 on the seller's NOI, additional equity $1,004,174.30, year-1 cash coverage after free rent 1.16x, levered IRR -1.3% at the ask and 7.5% at the supportable price, stressed year-3 DSCR 0.82x.
 
 ## Test results
 
 Observed on 2026-12-01, Windows 11, Python 3.13.14:
 
-- `python -m pytest -q`: **218 passed in 58s**. By file: acquisition 56, red team 56, liquidity, cash flow and periodic review acceptance 47 between them, loan and recurrence 26, finance controls 16, fuzz, app and release checks 9, ingest and evidence 8. Counts include parametrized cases.
+- `python -m pytest -q`: **242 passed in 64s**. By file: acquisition 56, red team 56, liquidity, cash flow and periodic review acceptance 47 between them, loan and recurrence 26, second-review defects 24, finance controls 16, fuzz, app and release checks 9, ingest and evidence 8. Counts include parametrized cases.
 - Clean install, 2026-12-01: a fresh copy of every file with all of them staged, a new virtual environment, `pip install -r requirements.txt`, then the full suite: **218 passed in 63s**. The `anthropic` package was not installed in that environment, so the app and the tests run without it.
 - `python scripts/capture_screenshots.py` against the running app: walkthrough OK. It clicks through each deep link, fixture switch, evidence drawer, the analyst action, the refused and successful approval, version reopen, session reset, and on the acquisition page the hold, the amendment evidence, acceptance, an attributed correction and the recalculated result, asserting on visible text at each step.
 - `python scripts/soak.py 2`: 80 further mutated packets across 2 seeds, 0 crashes, 0 invariant violations.
 - Time from deep link to first result on a warm local server: liquidity 2.3s, cash flow 2.3s, periodic review comparison 2.3s, acquisition 2.3s.
-- The Excel model's formulas are evaluated in the tests by a small evaluator written for the purpose (`tests/xl_eval.py`) and agree with the engine to the cent. The workbook has not been opened in Excel itself on the build machine, which has no Excel installed.
-- Lease abstraction on independently written documents: see [docs/EVALUATION.md](docs/EVALUATION.md). 311 of 323 terms matched the answer key on the second run; no wrong number or date passed the citation checks in either run.
+- The Excel model's formulas are evaluated in the tests by a small evaluator written for the purpose (`tests/xl_eval.py`) and agree with the engine to the cent, including after an input is changed and when the T-12 already carries a management fee. That evaluator is a test aid, not Excel: the workbook has not been opened in Excel on the build machine, which has none installed.
+- Lease abstraction on independently written documents: see [docs/EVALUATION.md](docs/EVALUATION.md). Under the current checks and a stricter scorer, 113 of 122 stated numbers, dates and percentages were admitted with the exact value, 9 were held back by the checks, and none was admitted wrong. This is a small synthetic set and not an accuracy claim.
 
 Acceptance coverage by brief:
 
@@ -157,6 +157,30 @@ After those five, two gaps I found while fixing them were closed the same way (`
 
 The same review said the larger gaps were no model reading documents, no acquisition underwriting, no Excel model, and fixtures written by the generator the tests use. The acquisition demo, `studio/lease_ai.py`, `studio/acq_model.py` and `docs/EVALUATION.md` are the response. Still open from that review: no hosted instance, no narrated recording, and no evaluation with other analysts ([protocol](docs/analyst-evaluation/README.md), not yet run).
 
+## Second independent review
+
+After the acquisition demo was pushed, the same outside model graded the repository again. It recomputed the canonical bridge, loan sizing and price and found them correct, then found defects that appear when an ordinary input changes or when the model's output is incomplete. Each was reproduced in `tests/test_regrade_defects.py` (all 24 cases failed first) and fixed:
+
+| Finding | Before | Now |
+| --- | --- | --- |
+| Management fee already in the T-12 | Underwriting kept the higher actual fee; the projection and the workbook dropped it, so the loan differed between them | One rule in all three: the higher of the assumption and the T-12 fee |
+| T-12 rent that differs from the rent roll | An assertion failed | A bridge step; a seller NOI that is not the T-12 total is a separate, flagged step |
+| Rejected amended term | Fell back to the old lease value | Unresolved until an analyst supplies it or confirms it is not stated |
+| Real quote, wrong field | A free-rent sentence could be filed as the monthly rent | The quote must read as a statement of its field; names and suites must appear in their quote |
+| Unanswered terms | Treated like "not stated" | Every field of every document must be answered |
+| Suite 100 rent grown 3% a year | Contradicted the amendment | Each suite pays its contract rent until its lease expires |
+| "Additional equity" | Ignored the smaller origination fee ($1,014,317.47) | Net of the fee ($1,004,174.30) |
+| Coverage after free rent | Not shown | 1.16x in year 1, beside 1.25x on normalized net cash flow |
+| Corrections | Kept the old quote with a VALID label; a later one overwrote an earlier one | An override is marked not source-validated; decisions are stored append-only |
+| Workbook inputs | Hold and loan term looked editable but were not honored; rows did not cite their sources | Shown but not offered as inputs; every rent roll, lease and T-12 row names its document and location |
+| Lease summary pages | A repeated rent line let the last one win; a missing line could crash | Held |
+| Facility terms with no borrower, loan or matching guarantor | Covenant test still ran | Blocked |
+| Test evaluator | Handled a minus sign before a power differently from Excel | Follows Excel precedence |
+| Evaluation scoring | Counted three text fields correct on presence and a missing answer as an abstention | Rescored; see docs/EVALUATION.md |
+| Analyst protocol | Package and method were confounded | Crossed design |
+
+Not fixed, and still true: the projection renews every lease with no downtime or leasing cost; the keyword test on quotes cannot tell which of two dates in one sentence is which; a table cell cited without its row is rejected even when correct; the app is not hosted; nobody else has used it.
+
 ## For a pilot
 
 [docs/discovery-and-pilot-brief.md](docs/discovery-and-pilot-brief.md) sets out who the acquisition workflow is for, the inputs a customer would supply, acceptance criteria and the assumptions a first discovery call should test. It is a hypothesis; no customer was interviewed.
@@ -173,13 +197,13 @@ Not ready for real credit work, and not claimed to be. Known gaps:
 - One SQLite file and one process. Not tested under many simultaneous browser sessions.
 - Version ids are 12 hex characters scoped by session id in the store API; the store itself is not an access-control boundary.
 - Policies are fictional and simplified. One loan, one guarantor, one partnership, one prior period; one property, one prose lease.
-- Analyst decisions on lease terms live in the browser session only. They are not written to the version store.
+- Analyst decisions on lease terms are stored append-only per session in the demo database. Reviewer aliases are free text, and the `&accept=1` deep link records an automatic acceptance that is labelled as not analyst reviewed.
 - The model step is a replay. Live inference in the app, with rate limits, retries, cost controls and a refusal path, is not built.
 - Not deployed. Behavior on a hosted instance is not verified.
 
 ## Walkthroughs (60 to 90 seconds each)
 
-**Acquisition.** Run review. Read the hold: every document ties, and the underwriting is still refused. Under "What the amendment changes" open the Amendment source for monthly base rent and see the sentence highlighted. Accept the terms. Read the decision summary, then the bridge from $858,000 to $731,704 and the loan table where the binding test changes. Record a correction to monthly rent with a reason and watch the figures move. Download the Excel model and change the purchase price on the Assumptions sheet.
+**Acquisition.** Run review. Read the hold: every document ties, and the underwriting is still refused. Under "What the amendment changes" open the Amendment source for monthly base rent and see the sentence highlighted. Accept the terms. Read the decision summary, then the bridge from $858,000 to $731,704 and the loan table where the binding test changes. Record an override to monthly rent with a reason, watch the figures move, and open the decision history. Download the Excel model and change the purchase price on the Assumptions sheet.
 
 **Liquidity.** Run review. Click "Open the balances behind $830,000". On ACCT-2002 click "Account note" to see the trustee-approval sentence highlighted in the statement. Read the $320,000 documentation gap. Record "Requested proof; no additional documentation provided." Switch to the alternative scenario and see why only $380,000 more qualifies. Export the one-page finding.
 
@@ -219,7 +243,7 @@ generate_acquisition.py   fixture generator, acquisition demo
 packages/                 five synthetic ZIPs with manifests
 recordings/               one recorded live model run, tied to document hashes
 eval/                     independently written lease packets, answer keys and scored runs
-tests/                    218 tests
+tests/                    242 tests
 scripts/                  browser walkthrough, screenshots, walkthrough GIF, soak, model recording and evaluation (dev only)
 docs/                     screenshots, walkthrough.gif, EVALUATION.md, pilot brief, analyst evaluation protocol
 sample_outputs/           CLI exports, including the Excel model and the IC brief

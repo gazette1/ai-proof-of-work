@@ -4,10 +4,15 @@ A language model reads a prose lease and its amendment and proposes typed terms,
 each with a page number and a verbatim quote. Nothing it proposes is trusted:
 
   1. Every quote must be found on the cited page of the cited document.
-  2. Every number or date must appear in its own quote.
-  3. "Not stated" is a valid answer and produces no fact.
-  4. Which document governs is decided here, by rule, not by the model.
-  5. A term reaches the underwriting only after an analyst accepts or corrects it.
+  2. Every number, date, name or suite must appear in its own quote.
+  3. The quote must read as a statement of that term (a keyword test, see CUES), so a
+     real sentence about free rent cannot be offered as the monthly rent.
+  4. Every term of every document must be answered. "Not stated" is a valid answer and
+     produces no fact. A missing or rejected answer is unresolved, and an unresolved
+     amended term never falls back to the old lease value.
+  5. Which document governs is decided here, by rule, not by the model.
+  6. A term reaches the underwriting only after an analyst accepts it, corrects it or
+     confirms it is not stated. A correction is an override, not a validated citation.
 
 This module makes no network call. `scripts/record_lease_abstract.py` runs the
 live request and saves it; the app replays that recording and says so. A
@@ -54,7 +59,29 @@ FIELDS: dict[str, tuple[str, bool]] = {
     "security_deposit": ("money", True),
     "amendment_controls": ("text", False),
 }
-REQUIRED = ("rentable_sf", "base_rent_psf", "monthly_base_rent", "expiration_date")
+REQUIRED = ("rentable_sf", "base_rent_psf", "monthly_base_rent", "expiration_date", "suite", "tenant_name")
+AUTO = "auto-accept (demo deep link)"       # the reviewer recorded when no person reviewed the terms
+# A quote must read as a statement of its field. These are keyword tests, deliberately
+# simple: they stop a real quote being filed under the wrong term, and they reject a
+# correct term whose quote is a bare table cell. Both failures leave the term unresolved.
+CUES: dict[str, str] = {
+    "document_date": r"made|dated|entered|as of|executed",
+    "rentable_sf": r"square f|sq\.? ?ft|\bSF\b|rentable",
+    "commencement_date": r"commenc|begin|start|runs from",
+    "expiration_date": r"expir|extend|ending|ends on|shall end|through|until",
+    "base_rent_psf": r"square foot|per rentable|\bpsf\b|per sq|per annum|per year|annual",
+    "monthly_base_rent": r"monthly|per month|each month|a month|installments? of",
+    "rent_effective_date": r"rent|commencing|effective",
+    "pro_rata_share": r"share|proportionate|pro[ -]rata|percentage",
+    "expense_recovery": r"net|gross|expense|operating|taxes",
+    "abatement_total": r"abate|free rent|rent credit|concession",
+    "termination_option": r"terminat|cancel",
+    "termination_effective_date": r"terminat|cancel",
+    "termination_notice": r"notice",
+    "termination_fee": r"fee|pay",
+    "security_deposit": r"deposit",
+    "amendment_controls": r"control|govern|prevail",
+}
 UNIT = {"money": "USD", "date": "date", "number": "number", "pct": "pct", "text": "text"}
 LABELS = {
     "document_date": "Document date", "tenant_name": "Tenant", "suite": "Suite", "rentable_sf": "Rentable area",
@@ -162,12 +189,23 @@ def _in_quote(kind: str, value, quote: str) -> bool:
     return True
 
 
+def _text_in_quote(field: str, value: str, quote: str) -> bool:
+    """A tenant name or suite the model reports must be readable in its quote."""
+    q, v = _ws(quote).lower(), _ws(value).lower()
+    if field == "tenant_name":
+        return bool(v) and v in q
+    if field == "suite":
+        ident = re.sub(r"^(suite|unit|space|bay)\s+", "", v)
+        return bool(ident) and re.search(rf"(?<![\w-]){re.escape(ident)}(?![\w-])", q) is not None
+    return True
+
+
 class Proposal(BaseModel):
     """One term the model proposed, after checking. `fact` is None for not_stated."""
     filename: str
     doc_type: str = ""
     field: str
-    status: str                      # found | not_stated | rejected
+    status: str                      # found | not_stated | rejected | omitted
     note: str = ""
     fact: Fact | None = None
     quote: str = ""
@@ -216,15 +254,24 @@ def check_terms(output: dict, packet: Packet, provenance: str) -> list[Proposal]
                 reject(f"The value {t.get('value')!r} is not a readable {kind}.")
             elif must_show and not _in_quote(kind, value, quote):
                 reject("The value does not appear in the quote that is supposed to state it.")
+            elif kind == "text" and not _text_in_quote(field, value, quote):
+                reject("The value does not appear in the quote that is supposed to state it.")
+            elif field in CUES and not re.search(CUES[field], quote, re.I):
+                reject(f"The quote does not read as a statement of {LABELS[field].lower()}.")
             else:
                 typed = ({"day": value} if kind == "date" else {"text": value} if kind == "text"
                          else {"amount": value})
                 p.fact = Fact(fact_id=make_fact_id(doc.digest, field, p.page, None, quote), field=field,
-                              subject="100", unit=UNIT[kind], doc_digest=doc.digest, filename=doc.filename,
+                              subject=doc.filename, unit=UNIT[kind], doc_digest=doc.digest, filename=doc.filename,
                               doc_type=doc.doc_type, page=p.page, snippet=quote, provenance=provenance,
                               validation="valid", **typed)
         seen.add((fn, field))
         out.append(p)
+    for doc in by_name.values():                 # a term the model did not answer is unresolved, not "not stated"
+        for field in FIELDS:
+            if (doc.filename, field) not in seen:
+                out.append(Proposal(filename=doc.filename, doc_type=doc.doc_type, field=field, status="omitted",
+                                    note="The model returned no answer for this term."))
     return out
 
 
@@ -274,21 +321,38 @@ def load_recording(packet: Packet, path: Path = RECORDING) -> Replay:
 class Governing(BaseModel):
     facts: dict[str, Fact] = Field(default_factory=dict)       # field -> governing fact
     changed: list[dict] = Field(default_factory=list)          # terms the amendment changes
+    unresolved: dict[str, dict] = Field(default_factory=dict)  # field -> why there is no governing fact yet
     holds: list[str] = Field(default_factory=list)
 
 
-def resolve(proposals: list[Proposal]) -> Governing:
+def resolve(proposals: list[Proposal], packet: Packet | None = None) -> Governing:
     """Decide the governing value of each term. The amendment governs a term it
     states, provided it is dated after the lease and says it controls. Document
-    type comes from ingest (the title), not from the model."""
+    type comes from ingest (the title), not from the model.
+
+    A rejected or unanswered term is unresolved. It gets no governing value, and in
+    particular an amended term that failed its checks does not fall back to the old
+    lease value. An analyst must supply the value or confirm the term is not stated."""
     g = Governing()
     lease = {p.field: p.fact for p in proposals if p.doc_type == "lease_prose" and p.fact}
     amend = {p.field: p.fact for p in proposals if p.doc_type == "lease_amendment_prose" and p.fact}
-    has_amendment = any(p.doc_type == "lease_amendment_prose" for p in proposals)
+    amend_props = {p.field: p for p in proposals if p.doc_type == "lease_amendment_prose"}
+    lease_props = {p.field: p for p in proposals if p.doc_type == "lease_prose"}
+    in_packet = [d for d in lease_docs(packet)] if packet is not None else []
+    has_amendment = bool(amend_props) or any(d.doc_type == "lease_amendment_prose" for d in in_packet)
+    n_amend = sum(d.doc_type == "lease_amendment_prose" for d in in_packet)
+    if n_amend > 1 or sum(d.doc_type == "lease_prose" for d in in_packet) > 1:
+        g.holds.append("The packet holds more than one prose lease or more than one amendment. A chain of "
+                       "documents is not resolved by this rule.")
+        return g
     if not lease:
         g.holds.append("No validated lease terms. The lease cannot be abstracted from this run.")
         return g
     if has_amendment:
+        if not any(p.status in ("found", "not_stated") for p in amend_props.values()):
+            g.holds.append("The packet holds an amendment and the model run has no usable answers for it. "
+                           "The lease alone is not relied on.")
+            return g
         ld, ad = lease.get("document_date"), amend.get("document_date")
         if not ld or not ad:
             g.holds.append("The lease or amendment date could not be validated, so the order of the documents "
@@ -303,33 +367,79 @@ def resolve(proposals: list[Proposal]) -> Governing:
         if field in ("document_date", "amendment_controls"):
             continue
         a, b = amend.get(field), lease.get(field)
+        ap, lp = amend_props.get(field), lease_props.get(field)
         if a is not None:
             g.facts[field] = a
             if b is not None and b.display() != a.display():
                 g.changed.append({"field": field, "label": LABELS[field], "lease": b.display(),
                                   "amendment": a.display(), "lease_fact": b.fact_id, "amendment_fact": a.fact_id})
+        elif ap is not None and ap.status in ("rejected", "omitted"):
+            g.unresolved[field] = {"filename": ap.filename, "status": ap.status, "note": ap.note,
+                                   "quote": ap.quote, "page": ap.page,
+                                   "why": f"{LABELS[field]}: the amendment's answer was {ap.status} "
+                                          f"({ap.note}) The lease value is not used in its place."}
         elif b is not None:
             g.facts[field] = b
+        elif lp is not None and lp.status in ("rejected", "omitted"):
+            g.unresolved[field] = {"filename": lp.filename, "status": lp.status, "note": lp.note,
+                                   "quote": lp.quote, "page": lp.page,
+                                   "why": f"{LABELS[field]}: the lease's answer was {lp.status} ({lp.note})"}
     return g
 
 
 # ------------------------------------------------------ analyst acceptance
 
 class Decision(BaseModel):
+    """One analyst action on one term. Decisions are events: a later one supersedes an
+    earlier one for the same term, and the earlier one stays on record."""
     field: str
-    action: str                      # accept | correct
+    action: str                      # accept | correct | not_stated
     reviewer: str
     value: str = ""                  # for a correction, in the same normalized form the model uses
     reason: str = ""
+    at: str = ""                     # timestamp, set by the store
 
 
-def apply_decisions(g: Governing, decisions: list[Decision]) -> tuple[AcceptedTerms | None, list[str]]:
+OVERRIDE_NOTE = ("Analyst override. The cited text is the model's source and does not state this value; "
+                 "no document in the packet was checked for it.")
+
+
+def effective(decisions: list[Decision]) -> dict[str, Decision]:
+    return {d.field: d for d in decisions}
+
+
+def _override(field: str, d: Decision, base: Fact | None, info: dict | None, packet_doc: SourceDoc | None,
+              proposed: str) -> Fact | str:
+    kind = FIELDS[field][0]
+    v = _parse(kind, d.value)
+    if v is None or not d.reason.strip():
+        return f"{LABELS[field]}: a correction needs a readable value and a reason."
+    typed = {"day": None, "text": None, "amount": None,
+             **({"day": v} if kind == "date" else {"text": v} if kind == "text" else {"amount": v})}
+    prov = (f"analyst correction by {d.reviewer.strip()}: {d.reason.strip()}; "
+            + (f"the model proposed {proposed}" if proposed else "the model's answer did not pass its checks"))
+    if base is not None:
+        return base.model_copy(update={
+            **typed, "fact_id": make_fact_id(base.doc_digest, field + ":override", base.page, None, d.value),
+            "provenance": prov, "validation": "unvalidated", "validation_note": OVERRIDE_NOTE})
+    doc_name = (info or {}).get("filename", "")
+    return Fact(fact_id=make_fact_id(doc_name, field + ":override", None, None, d.value), field=field,
+                subject=doc_name, unit=UNIT[kind], doc_digest=packet_doc.digest if packet_doc else doc_name,
+                filename=doc_name, doc_type=packet_doc.doc_type if packet_doc else "lease_prose",
+                page=(info or {}).get("page") or 1, snippet=_ws((info or {}).get("quote", "")) or "(no citation)",
+                provenance=prov, validation="unvalidated", validation_note=OVERRIDE_NOTE, **typed)
+
+
+def apply_decisions(g: Governing, decisions: list[Decision],
+                    packet: Packet | None = None) -> tuple[AcceptedTerms | None, list[str]]:
     """Governing terms an analyst has accepted or corrected, ready for underwriting.
-    Every governing term needs a decision, and the four required terms must be present."""
+    Every governing term needs a decision. Every unresolved term needs a correction or a
+    confirmation that the document does not state it. The required terms must be present."""
     notes: list[str] = []
     if g.holds:
         return None, list(g.holds)
-    by_field = {d.field: d for d in decisions}
+    by_field = effective(decisions)
+    docs = {d.filename: d for d in lease_docs(packet)} if packet is not None else {}
     facts: dict[str, Fact] = {}
     for field, f in g.facts.items():
         d = by_field.get(field)
@@ -338,27 +448,57 @@ def apply_decisions(g: Governing, decisions: list[Decision]) -> tuple[AcceptedTe
         elif d.action == "accept":
             facts[field] = f.model_copy(update={"provenance": f"{f.provenance}; accepted by {d.reviewer.strip()}"})
         elif d.action == "correct":
-            kind = FIELDS[field][0]
-            v = _parse(kind, d.value)
-            if v is None or not d.reason.strip():
-                notes.append(f"{LABELS[field]}: a correction needs a readable value and a reason.")
-                continue
-            typed = {"day": None, "text": None, "amount": None,
-                     **({"day": v} if kind == "date" else {"text": v} if kind == "text" else {"amount": v})}
-            facts[field] = f.model_copy(update={
-                **typed, "fact_id": make_fact_id(f.doc_digest, field + ":corrected", f.page, None, d.value),
-                "provenance": f"analyst correction by {d.reviewer.strip()}: {d.reason.strip()}; "
-                              f"the model proposed {f.display()}"})
+            out = _override(field, d, f, None, None, f.display())
+            if isinstance(out, str):
+                notes.append(out)
+            else:
+                facts[field] = out
+        elif d.action == "not_stated":
+            notes.append(f"{LABELS[field]}: the model cited this term; correct it or accept it.")
         else:
             notes.append(f"{LABELS[field]}: unknown decision.")
-    missing = [LABELS[k] for k in REQUIRED if k not in g.facts]
+    for field, info in g.unresolved.items():
+        d = by_field.get(field)
+        if d is None or not d.reviewer.strip() or d.action == "accept":
+            notes.append(info["why"] + " Supply the value or confirm the document does not state it.")
+        elif d.action == "correct":
+            out = _override(field, d, None, info, docs.get(info["filename"]), "")
+            if isinstance(out, str):
+                notes.append(out)
+            else:
+                facts[field] = out
+        elif d.action != "not_stated":
+            notes.append(f"{LABELS[field]}: unknown decision.")
+    missing = [LABELS[k] for k in REQUIRED if k not in facts and not any(LABELS[k] in n for n in notes)]
     if missing:
         notes.append("The abstraction is missing required terms: " + ", ".join(missing) + ".")
     if notes:
         return None, notes
-    reviewers = sorted({d.reviewer.strip() for d in decisions if d.field in facts})
-    return AcceptedTerms(suite="100", source=f"model, analyst reviewed ({', '.join(reviewers)})", facts=facts), []
+    used = [d for d in by_field.values() if d.field in facts or d.field in g.unresolved]
+    reviewers = sorted({d.reviewer.strip() for d in used})
+    n_over = sum(f.validation == "unvalidated" for f in facts.values())
+    if reviewers == [AUTO]:
+        source = "model, auto-accepted by the demo deep link; not analyst reviewed"
+    else:
+        source = f"model, analyst reviewed ({', '.join(reviewers)})" + (
+            f"; {n_over} analyst override{'s' if n_over != 1 else ''}" if n_over else "")
+    return AcceptedTerms(suite="100", source=source, facts=facts), []
 
 
-def accept_all(g: Governing, reviewer: str) -> list[Decision]:
-    return [Decision(field=k, action="accept", reviewer=reviewer) for k in g.facts]
+def history(g: Governing, decisions: list[Decision]) -> list[str]:
+    """Every decision in order, including ones a later decision superseded."""
+    out = []
+    for i, d in enumerate(decisions, 1):
+        f = g.facts.get(d.field)
+        proposed = f.display() if f else "no validated proposal"
+        what = {"accept": f"accepted {proposed}", "not_stated": "confirmed the document does not state it",
+                "correct": f"overrode {proposed} with {d.value} ({d.reason})"}.get(d.action, d.action)
+        out.append(f"{i}. {d.at + ' ' if d.at else ''}{d.reviewer}: {LABELS.get(d.field, d.field)}: {what}")
+    return out
+
+
+def accept_all(g: Governing, reviewer: str, existing: list[Decision] | tuple = ()) -> list[Decision]:
+    """Accept every validated governing term that has no correction on record. An
+    existing correction is never replaced by a bulk accept."""
+    keep = {f for f, d in effective(list(existing)).items() if d.action in ("correct", "not_stated")}
+    return [Decision(field=k, action="accept", reviewer=reviewer) for k in g.facts if k not in keep]

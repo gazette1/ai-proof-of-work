@@ -18,9 +18,9 @@ All examples are synthetic. Extraction is rules-based, with one exception: in th
 A rent roll can be right on its date and wrong for the next twelve months. Follow one lease amendment from the page it is written on to the price and the loan.
 
 - **Business question:** Is the asking price supported by the leases and the operating statement?
-- **Result:** Seller NOI $858,000, underwritten NOI $731,704. At the $13.2MM ask the going-in cap rate is 5.54% against a 6.50% target; the price that meets the target is $11.26MM. The term sheet's DSCR test limits the loan to $7.57MM, $1.01MM less than the seller's NOI would support. If the largest tenant uses its new termination right, year-3 DSCR is 0.86x.
+- **Result:** Seller NOI $858,000, underwritten NOI $731,704. At the $13.2MM ask the going-in cap rate is 5.54% against a 6.50% target; the price that meets the target is $11.26MM. The term sheet's DSCR test limits the loan to $7.57MM, $1.01MM less than the seller's NOI would support. If the largest tenant uses its new termination right, year-3 DSCR is 0.82x.
 - **Deliverables:** an Excel model built from formulas (blue inputs, bridge, debt sizing, five-year cash flow, returns, price and exit-cap grid) and a cited investment committee brief.
-- **Limitation:** One synthetic deal. The lease is two pages. The projection renews every lease with no downtime or leasing cost. The model run is a recording; the app calls no model.
+- **Limitation:** One synthetic deal. The lease is two pages. Each suite pays contract rent until its lease expires, then is assumed to renew with no downtime or leasing cost. The model run is a recording; the app calls no model.
 - **Route:** `?demo=acquisition` | **Source:** `studio/acquisition.py`, `studio/lease_ai.py`, `studio/acq_model.py`, `tests/test_acquisition.py`
 
 ![Acquisition decision](docs/screenshots/14_acquisition_decision.png)

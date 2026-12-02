@@ -20,9 +20,12 @@ def _acquisition(pkg: Path, out: Path | None, accept: bool) -> None:
     replay = lease_ai.load_recording(ld.packet)
     accepted, facts = None, dict(ld.by_id)
     print(f"Lease abstraction: {'replay of ' + replay.model + ', recorded ' + replay.recorded_at if replay.ok else replay.reason}")
+    history: list[str] = []
     if replay.ok and accept:
-        gov = lease_ai.resolve(replay.proposals)
-        accepted, notes = lease_ai.apply_decisions(gov, lease_ai.accept_all(gov, "analyst-1"))
+        gov = lease_ai.resolve(replay.proposals, ld.packet)
+        events = lease_ai.accept_all(gov, lease_ai.AUTO)       # a flag, not an analyst: recorded as such
+        accepted, notes = lease_ai.apply_decisions(gov, events, ld.packet)
+        history = lease_ai.history(gov, events)
         for n in notes:
             print(f"Open: {n}")
     r = acquisition.run_acquisition(ld, {"100": accepted} if accepted else None)
@@ -35,8 +38,7 @@ def _acquisition(pkg: Path, out: Path | None, accept: bool) -> None:
     for line in r.rationale + [f"Hold: {h}" for h in r.holds] + [f"Flag: {f}" for f in r.flags]:
         print(line)
     if out:
-        notes = ["Every governing Suite 100 term: accept by analyst-1"] if accepted else []
-        (out / "acquisition_ic_brief.md").write_text(acquisition.ic_brief(r, facts, notes), encoding="utf-8")
+        (out / "acquisition_ic_brief.md").write_text(acquisition.ic_brief(r, facts, history), encoding="utf-8")
         if r.status == "COMPLETE":
             (out / "acquisition_model.xlsx").write_bytes(acq_model.build_workbook(r, ld))
 

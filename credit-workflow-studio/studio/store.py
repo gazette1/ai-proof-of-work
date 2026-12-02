@@ -60,6 +60,15 @@ BEGIN SELECT RAISE(ABORT, 'actions on an approved version are immutable'); END;
 CREATE TRIGGER IF NOT EXISTS actions_frozen_insert BEFORE INSERT ON exception_actions
 WHEN (SELECT status FROM reviews WHERE version_id = NEW.version_id) = 'approved'
 BEGIN SELECT RAISE(ABORT, 'actions on an approved version are immutable'); END;
+CREATE TABLE IF NOT EXISTS lease_decisions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, session_id TEXT NOT NULL, packet_hash TEXT NOT NULL,
+    field TEXT NOT NULL, action TEXT NOT NULL, reviewer TEXT NOT NULL, value TEXT NOT NULL DEFAULT '',
+    reason TEXT NOT NULL DEFAULT '', proposed TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS lease_decisions_no_update BEFORE UPDATE ON lease_decisions
+BEGIN SELECT RAISE(ABORT, 'lease decisions are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS lease_decisions_no_delete BEFORE DELETE ON lease_decisions
+BEGIN SELECT RAISE(ABORT, 'lease decisions are append-only'); END;
 CREATE TRIGGER IF NOT EXISTS reviews_approved_no_delete BEFORE DELETE ON reviews
 WHEN OLD.status = 'approved'
 BEGIN SELECT RAISE(ABORT, 'approved versions cannot be deleted'); END;
@@ -304,6 +313,24 @@ class Store:
             c.execute("INSERT INTO liquidity_actions (session_id, scenario, action, shortfall, quote, note, "
                       "reviewer, created_at) VALUES (?,?,?,?,?,?,?,?)",
                       (session_id, scenario, action, shortfall, quote, note.strip(), reviewer.strip(), now()))
+
+    # ------------------------------------------------------ lease decisions
+
+    def record_lease_decision(self, session_id: str, packet_hash: str, decision: dict, proposed: str) -> None:
+        """Append one analyst action on a lease term. Rows are never changed or removed:
+        a later decision supersedes an earlier one and both stay on record."""
+        with self._tx() as c:
+            c.execute("INSERT INTO lease_decisions (session_id, packet_hash, field, action, reviewer, value, "
+                      "reason, proposed, created_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                      (session_id, packet_hash, str(decision["field"]), str(decision["action"]),
+                       str(decision["reviewer"]).strip(), str(decision.get("value", "")),
+                       str(decision.get("reason", "")).strip(), proposed, now()))
+
+    def lease_decisions(self, session_id: str, packet_hash: str) -> list[dict]:
+        with self._conn() as c:
+            return [dict(r) for r in c.execute(
+                "SELECT * FROM lease_decisions WHERE session_id=? AND packet_hash=? ORDER BY id",
+                (session_id, packet_hash))]
 
     def liquidity_actions(self, session_id: str, scenario: str) -> list[dict]:
         with self._conn() as c:

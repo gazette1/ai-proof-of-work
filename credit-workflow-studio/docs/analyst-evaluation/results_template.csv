@@ -1,5 +1,5 @@
 analyst,session,package,method,minutes,underwritten_noi,noi_answer_key,loan_amount,loan_answer_key,binding_test_correct,disagreements_found,disagreements_planted,planted_tool_error_caught,corrections_made,terms_accepted_without_opening_source,bid_price,objections_verbatim
 A,1,1,by hand,,,,,,,,,n/a,n/a,n/a,,
 A,2,2,demo,,,,,,,,,,,,,
-B,1,2,demo,,,,,,,,,,,,,
-B,2,1,by hand,,,,,,,,,n/a,n/a,n/a,,
+B,1,1,demo,,,,,,,,,,,,,
+B,2,2,by hand,,,,,,,,,n/a,n/a,n/a,,

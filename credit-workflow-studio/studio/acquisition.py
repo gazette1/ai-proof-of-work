@@ -79,6 +79,7 @@ class Assumptions(BaseModel):
     sale_cost_pct: Decimal = Decimal("0.02")
     closing_cost_pct: Decimal = Decimal("0.015")
     hold_years: int = 5
+    year1_start: date | None = None               # assumed closing date; default is January 1 after the T-12 ends
 
 
 # ------------------------------------------------------------------ extract
@@ -202,6 +203,8 @@ class SuiteRow(BaseModel):
     differences: list[str] = Field(default_factory=list)
     termination: str = ""
     evidence: dict[str, str] = Field(default_factory=dict)     # label -> fact_id
+    sources: dict[str, str] = Field(default_factory=dict)      # label -> "file, page or row: source text"
+    overrides: list[str] = Field(default_factory=list)         # analyst overrides behind this row
 
 
 class BridgeStep(BaseModel):
@@ -267,7 +270,10 @@ class AcqResult(BaseModel):
     as_marketed: LoanSizing | None = None
     underwritten: LoanSizing | None = None
     proceeds_lost: Decimal | None = None
+    incremental_equity: Decimal | None = None                  # proceeds lost, net of the smaller origination fee
     abatement: Decimal = D0
+    mgmt_actual: Decimal = D0                                  # management fee the T-12 already carries
+    year1_start: date | None = None
     returns_at_ask: Returns | None = None
     returns_at_supportable: Returns | None = None
     stress: dict = Field(default_factory=dict)
@@ -322,6 +328,24 @@ def irr(flows: list[float]) -> float | None:
         else:
             lo = mid
     return (lo + hi) / 2
+
+
+def _suite_id(text: str) -> str:
+    return re.sub(r"^(suite|unit|space|bay)\s+", "", (text or "").strip(), flags=re.I)
+
+
+def _same_party(a: str, b: str) -> bool:
+    norm = lambda x: re.sub(r"[^a-z0-9]+", " ", (x or "").lower()).strip()      # noqa: E731
+    return norm(a) == norm(b)
+
+
+def contract_months(lease_end: date | None, year_start: date) -> int:
+    """Whole months of the twelve starting at year_start that fall on or before lease_end."""
+    if lease_end is None:
+        return 0
+    last_day = (lease_end + timedelta(days=1)).day == 1
+    n = (lease_end.year - year_start.year) * 12 + (lease_end.month - year_start.month) + (1 if last_day else 0)
+    return max(0, min(12, n))
 
 
 def _cents(v) -> Decimal:
@@ -408,6 +432,7 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
         res.holds.append("The T-12 has an unknown category or a negative line.")
     else:
         res.t12_months = months
+        res.year1_start = a.year1_start or date(date.fromisoformat(months[-1] + "-01").year + 1, 1, 1)
     by_item: dict[str, list[Fact]] = {}
     for f in lines:
         by_item.setdefault(f.attrs["line_item"], []).append(f)
@@ -421,17 +446,32 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
     rr = sorted(fs.find("rent_roll_row"), key=lambda f: f.subject)
     if not rr:
         res.holds.append("The rent roll is missing.")
-    lease_docs = {}
+    lease_docs: dict[str, list[dict[str, Fact]]] = {}
+    lease_dups: dict[str, list[str]] = {}
     for doc in packet.of_type("lease_provisions"):
-        g = {f.field: f for f in fs.facts if f.doc_digest == doc.digest and f.validation != "failed"}
+        g: dict[str, Fact] = {}
+        dups: set[str] = set()
+        for f in fs.facts:
+            if f.doc_digest != doc.digest or f.validation == "failed":
+                continue
+            if f.field in g:
+                dups.add(f.field)
+            g[f.field] = f
+        for k in dups:
+            del g[k]
         if "suite" in g:
             lease_docs.setdefault(g["suite"].text, []).append(g)
+            if dups:
+                lease_dups[g["suite"].text] = sorted(dups)
+        else:
+            res.holds.append(f"{doc.filename}: the lease summary does not state one suite. It is not used.")
     prose = [d.filename for d in packet.docs if d.doc_type in ("lease_prose", "lease_amendment_prose")]
     seen_suites: set[str] = set()
     for f in rr:
         row = SuiteRow(suite=f.subject, tenant=f.attrs["tenant"], rr_monthly=f.amount,
                        sf=_number(f.attrs["sf"]), rr_psf=parse_money(f.attrs["annual_base_rent_psf"] or "x"),
-                       rr_end=parse_date(f.attrs["lease_end"]), evidence={"Rent roll": f.fact_id})
+                       rr_end=parse_date(f.attrs["lease_end"]), evidence={"Rent roll": f.fact_id},
+                       sources={"Rent roll": f"{f.locator()}: {f.snippet}"})
         used.append(f.fact_id)
         if f.subject in seen_suites:
             res.holds.append(f"Suite {f.subject} appears more than once on the rent roll.")
@@ -447,8 +487,34 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
             g = lease_docs[row.suite][0]
             _fill_from_lease(row, "rules", {k: g.get(k) for k in (
                 "rentable_sf", "base_rent_psf", "monthly_base_rent", "expiration_date", "termination_option")})
+            if row.suite in lease_dups:
+                row.status, row.uw_annual_rent = "NOT ABSTRACTED", None
+                res.holds.append(f"Suite {row.suite}: the lease summary states {', '.join(lease_dups[row.suite])} "
+                                 "more than once. Contradictory lines are not interpreted.")
+            elif row.uw_annual_rent is None:
+                res.holds.append(f"Suite {row.suite}: the lease summary is incomplete. "
+                                 + " ".join(row.differences) + " Request the lease.")
         elif row.suite in accepted:
-            _fill_from_lease(row, accepted[row.suite].source, accepted[row.suite].facts)
+            t = accepted[row.suite]
+            named = t.facts["suite"].text if "suite" in t.facts else ""
+            tenant = t.facts["tenant_name"].text if "tenant_name" in t.facts else ""
+            if _suite_id(named) != row.suite:
+                row.status, row.lease_source = "NOT ABSTRACTED", "abstraction is for another suite"
+                res.holds.append(f"Suite {row.suite}: the abstracted lease names suite {named or 'nothing'!r}. "
+                                 "It is not applied to this rent roll row.")
+            elif not _same_party(tenant, row.tenant):
+                row.status, row.lease_source = "NOT ABSTRACTED", "abstraction is for another tenant"
+                res.holds.append(f"Suite {row.suite}: the abstracted lease names tenant {tenant or 'nothing'!r}; "
+                                 f"the rent roll shows {row.tenant!r}. It is not applied.")
+            else:
+                _fill_from_lease(row, t.source, t.facts)
+                if row.uw_annual_rent is None:
+                    res.holds.append(f"Suite {row.suite}: the abstracted lease terms are incomplete. "
+                                     + " ".join(row.differences))
+                start = t.day("rent_effective_date")
+                if start and res.year1_start and start > res.year1_start:
+                    res.holds.append(f"Suite {row.suite}: the amended rent starts {start}, after year 1 begins on "
+                                     f"{res.year1_start}. A rent change inside year 1 is not modeled.")
         else:
             row.status = "NOT ABSTRACTED" if prose and row.suite == "100" else "NO LEASE IN PACKAGE"
             row.lease_source = ("prose lease in package; the rules parser does not read it" if prose and
@@ -503,6 +569,22 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
     uw_rent = sum((r.uw_annual_rent for r in occupied), D0)
     t12_rent, recov, opex = total("base_rent"), total("recoveries"), total("expense")
     steps: list[BridgeStep] = []
+    if res.t12_noi != res.om_noi:
+        steps.append(BridgeStep(
+            key="om_vs_t12", label="Seller NOI differs from the T-12 total", amount=res.t12_noi - res.om_noi,
+            reason=f"The offering memorandum states {usd(res.om_noi)}; the monthly statement totals "
+                   f"{usd(res.t12_noi)}. The difference is not explained by any document. The bridge continues "
+                   "from the T-12.", fact_ids=[om_noi.fact_id]))
+        res.flags.append(f"Seller NOI of {usd(res.om_noi)} does not equal the T-12 total of {usd(res.t12_noi)}. "
+                         "Ask the seller to reconcile it.")
+    rr_annual_total = sum((r.rr_monthly or D0 for r in res.suites), D0) * 12
+    if rr_annual_total != t12_rent:
+        steps.append(BridgeStep(
+            key="t12_to_rent_roll", label="Move base rent from T-12 collections to the current rent roll",
+            amount=rr_annual_total - t12_rent,
+            reason=f"The T-12 shows {usd(t12_rent)} collected; the rent roll annualizes to {usd(rr_annual_total)}. "
+                   "The T-12 is history. Underwriting starts from rent in place.",
+            fact_ids=[f.fact_id for f in rr]))
     one_time = {k: v for k, v in res.t12.items()
                 if cat[k] == "other_income" and len(by_item[k]) < RECURRING_MIN_MONTHS}
     recurring_other = total("other_income") - sum(one_time.values(), D0)
@@ -544,17 +626,22 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
               **{f"Expense: {k}": -v for k, v in res.t12.items() if cat[k] == "expense" and k not in mgmt_items},
               "Expense: Management fee": -mgmt_uw, "Net operating income": noi,
               "Replacement reserves": -reserve, "Net cash flow": noi - reserve}
-    res.normalized_noi, res.normalized_ncf = noi, noi - reserve
-    assert res.om_noi + sum((s.amount for s in steps), D0) == noi or res.om_noi != res.t12_noi
+    res.normalized_noi, res.normalized_ncf, res.mgmt_actual = noi, noi - reserve, mgmt_actual
+    if res.om_noi + sum((s.amount for s in steps), D0) != noi:      # the bridge must close, or nothing is asserted
+        res.status, res.recommendation = "HOLD", "NO RECOMMENDATION"
+        res.holds.append("The bridge from the seller's NOI does not close to underwritten NOI. No result is asserted.")
+        res.normalized_noi = res.normalized_ncf = None
+        return res
 
     # ---- price and loan
     res.cap_at_ask = noi / ask.amount
     res.supportable_price = _cents(noi / a.target_cap)
     res.underwritten = _size("underwritten", ask.amount, noi, noi - reserve, ts)
     res.proceeds_lost = res.as_marketed.loan - res.underwritten.loan
+    res.incremental_equity = _cents(res.proceeds_lost * (1 - ts["origination_fee"].amount))
 
     # ---- lease risk carried into the cash flow and the flags
-    exit_year = date(date.fromisoformat(res.t12_months[-1] + "-01").year + 1 + a.hold_years, 1, 1)
+    exit_year = date(res.year1_start.year + a.hold_years, res.year1_start.month, 1)
     for r in occupied:
         t = accepted.get(r.suite)
         ab = t.amount("abatement_total") if t else None
@@ -579,6 +666,12 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
     res.returns_at_ask = _returns("At the asking price", float(ask.amount), res, a)
     res.returns_at_supportable = _returns("At the supportable price", float(res.supportable_price), res, a)
     res.sensitivity = sensitivity(res, a)
+    y1 = res.returns_at_ask.years[0]
+    if res.abatement:
+        res.flags.append(
+            f"Year-1 cash coverage after the abated rent is {y1['cash_dscr']:.2f}x, against {y1['dscr']:.2f}x on "
+            "normalized net cash flow. The loan is sized on the normalized figure. The seller credit is a closing "
+            "condition and is not in the modeled sources and uses.")
     _stress(res, accepted, a)
 
     # ---- recommendation
@@ -592,7 +685,8 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
         f"The asking price is at or below the {usd(res.supportable_price)} the target cap rate supports.",
         f"At the ask the loan is limited by {res.underwritten.binding} to {usd(res.underwritten.loan)} "
         f"({pct(res.underwritten.ltv, 1)} of price). The seller's NOI would support "
-        f"{usd(res.as_marketed.loan)}; the difference of {usd(res.proceeds_lost)} is additional equity.",
+        f"{usd(res.as_marketed.loan)}. Proceeds are {usd(res.proceeds_lost)} lower, which after the smaller "
+        f"origination fee is {usd(res.incremental_equity)} of additional equity.",
     ]
     if res.cap_at_ask >= a.target_cap:
         res.recommendation = "PROCEED TO COMMITTEE AT THE ASKING PRICE"
@@ -617,6 +711,9 @@ def _fill_from_lease(row: SuiteRow, source: str, g: dict[str, Fact | None]) -> N
                      ("Termination right", "termination_option"), ("Rent abatement", "abatement_total")):
         if g.get(k):
             row.evidence[label] = g[k].fact_id
+            row.sources[label] = f"{g[k].locator()}: {g[k].snippet}"
+            if g[k].validation == "unvalidated":
+                row.overrides.append(f"{label}: {g[k].provenance}")
     if any(not g.get(k) for k in need):
         row.status = "NOT ABSTRACTED"
         row.differences.append("The lease terms are incomplete: area, rent or expiration is missing.")
@@ -651,25 +748,32 @@ def _size(basis: str, price: Decimal, noi: Decimal, ncf: Decimal, ts: dict[str, 
 
 
 def project(res: AcqResult, a: Assumptions, years: int) -> list[dict]:
-    """Year-by-year lines. Year 1 equals the normalized underwriting. The workbook
-    rebuilds the same lines as formulas."""
+    """Year-by-year lines. Year 1 equals the normalized underwriting. Each suite pays its
+    governing contract rent until its lease expires, then that rent grown from year 1.
+    The workbook rebuilds the same lines as formulas."""
     u = res.uw
-    rent0, rec0 = float(u["Base rent (governing leases)"]), float(u["Expense recoveries"])
-    oth0 = float(u["Other recurring income"])
+    rec0, oth0 = float(u["Expense recoveries"]), float(u["Other recurring income"])
     exp0 = {k: -float(v) for k, v in u.items() if k.startswith("Expense: ") and k != "Expense: Management fee"}
-    res0 = -float(u["Replacement reserves"])
+    res0, mgmt0 = -float(u["Replacement reserves"]), float(res.mgmt_actual)
     g, e, v, m = (float(x) for x in (a.rent_growth, a.expense_growth, a.vacancy_pct, a.mgmt_fee_pct))
+    occupied = [r for r in res.suites if r.status != "VACANT"]
     out = []
     for t in range(1, years + 1):
-        rent, rec, oth = rent0 * (1 + g) ** (t - 1), rec0 * (1 + e) ** (t - 1), oth0 * (1 + e) ** (t - 1)
+        start = date(res.year1_start.year + t - 1, res.year1_start.month, 1)
+        months = {r.suite: contract_months(r.lease_end, start) for r in occupied}
+        suite_rent = {r.suite: float(r.uw_annual_rent) * (months[r.suite] + (12 - months[r.suite])
+                                                          * (1 + g) ** (t - 1)) / 12 for r in occupied}
+        rent = sum(suite_rent.values())
+        rec, oth = rec0 * (1 + e) ** (t - 1), oth0 * (1 + e) ** (t - 1)
         vac = v * (rent + rec)
         egi = rent + rec + oth - vac
         opex = sum(exp0.values()) * (1 + e) ** (t - 1)
-        mgmt = m * egi
+        mgmt = max(m * egi, mgmt0 * (1 + e) ** (t - 1))
         noi = egi - opex - mgmt
         reserves = res0 * (1 + e) ** (t - 1)
-        out.append({"year": t, "base_rent": rent, "recoveries": rec, "other": oth, "vacancy": vac, "egi": egi,
-                    "opex": opex, "mgmt": mgmt, "noi": noi, "reserves": reserves, "ncf": noi - reserves,
+        out.append({"year": t, "base_rent": rent, "suite_rent": suite_rent, "contract_months": months,
+                    "recoveries": rec, "other": oth, "vacancy": vac, "egi": egi, "opex": opex, "mgmt": mgmt,
+                    "noi": noi, "reserves": reserves, "ncf": noi - reserves,
                     "abatement": float(res.abatement) if t == 1 else 0.0})
     return out
 
@@ -695,7 +799,7 @@ def _returns(label: str, price: float, res: AcqResult, a: Assumptions, exit_cap:
         unlev.append(cf_u)
         lev.append(cf_l)
         lines.append({**y, "debt_service": ds, "cash_flow_after_debt": y["ncf"] - y["abatement"] - ds,
-                      "dscr": y["ncf"] / ds})
+                      "dscr": y["ncf"] / ds, "cash_dscr": (y["ncf"] - y["abatement"]) / ds})
     ops = [x["cash_flow_after_debt"] for x in lines]
     return Returns(label=label, price=price, loan=loan, equity=equity, going_in_cap=noi1 / price,
                    year1_cash_on_cash=ops[0] / equity, avg_cash_on_cash=sum(ops) / n / equity,
@@ -722,7 +826,7 @@ def _stress(res: AcqResult, accepted: dict[str, AcceptedTerms], a: Assumptions) 
     income is that suite's rent and its share of recoveries, net of the vacancy
     allowance and management fee already taken on it."""
     lines = res.returns_at_ask.years
-    start_year = date.fromisoformat(res.t12_months[-1] + "-01").year + 1       # year 1 of the projection
+    start_year = res.year1_start.year                                         # year 1 of the projection
     occupied_sf = sum((r.sf for r in res.suites if r.status != "VACANT"), D0)
     for r in res.suites:
         t = accepted.get(r.suite)
@@ -733,8 +837,7 @@ def _stress(res: AcqResult, accepted: dict[str, AcceptedTerms], a: Assumptions) 
         if not (1 <= t_idx <= len(lines)):
             continue
         y = lines[t_idx - 1]
-        g = float(a.rent_growth)
-        lost = (float(r.uw_annual_rent) * (1 + g) ** (t_idx - 1) + y["recoveries"] * float(r.sf / occupied_sf)) \
+        lost = (y["suite_rent"][r.suite] + y["recoveries"] * float(r.sf / occupied_sf)) \
             * (1 - float(a.vacancy_pct)) * (1 - float(a.mgmt_fee_pct))
         res.stress = {"suite": r.suite, "termination_date": when.isoformat(), "year": t_idx,
                       "share_of_area": float(r.sf / res.rentable_sf),
@@ -806,8 +909,13 @@ def ic_brief(res: AcqResult, facts: dict[str, Fact], reviewer_notes: list[str] |
             f"vacancy and credit loss {pct(a.vacancy_pct)}, management fee {pct(a.mgmt_fee_pct)} of effective "
             f"gross income, exit cap rate {pct(a.exit_cap)} on year-{a.hold_years + 1} NOI, sale costs "
             f"{pct(a.sale_cost_pct)}, closing costs {pct(a.closing_cost_pct)}, {a.hold_years}-year hold. "
-            "Year-1 expenses are the T-12 amounts with no step-up.", "", "## Risks and flags", ""]
+            f"Year 1 starts {res.year1_start} (assumed closing). Year-1 expenses are the T-12 amounts with no "
+            "step-up. Each suite pays its contract rent until its lease expires and is then assumed to renew at "
+            "that rent grown from year 1, with no downtime or leasing cost.", "", "## Risks and flags", ""]
     out += [f"- {f}" for f in res.flags] or ["- None recorded."]
+    overrides = [f"Suite {r.suite}: {o}" for r in res.suites for o in r.overrides]
+    if overrides:
+        out += ["", "## Analyst overrides (not source-validated)", ""] + [f"- {o}" for o in overrides]
     if reviewer_notes:
         out += ["", "## Analyst actions on record", ""] + [f"- {n}" for n in reviewer_notes]
     out += ["", "This brief frames a decision for committee. It is not an approval to buy or to lend."]

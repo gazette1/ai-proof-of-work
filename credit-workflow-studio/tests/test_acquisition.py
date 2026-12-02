@@ -130,13 +130,13 @@ def test_rent_roll_reconciliation(res):
 
 def test_returns_and_flags(res):
     x, y = res.returns_at_ask, res.returns_at_supportable
-    assert round(x.levered_irr, 4) == -0.0082 and round(y.levered_irr, 4) == 0.0802
-    assert round(x.unlevered_irr, 4) == 0.0347 and round(x.equity_multiple, 2) == 0.96
+    assert round(x.levered_irr, 4) == -0.0128 and round(y.levered_irr, 4) == 0.0750
+    assert round(x.unlevered_irr, 4) == 0.0328 and round(x.equity_multiple, 2) == 0.94
     assert x.years[0]["noi"] == pytest.approx(float(res.normalized_noi))
     assert x.years[0]["abatement"] == 49500.0 and x.years[1]["abatement"] == 0.0
     z = res.stress
     assert (z["suite"], z["year"], z["termination_date"]) == ("100", 3, "2027-12-31")
-    assert round(z["stressed_dscr"], 2) == 0.86 and z["stressed_dscr"] < 1 < z["base_dscr"]
+    assert round(z["stressed_dscr"], 2) == 0.82 and z["stressed_dscr"] < 1 < z["base_dscr"]
     flags = " ".join(res.flags)
     assert "abated after closing" in flags and "termination right" in flags and "rollover" in flags
     assert any("estoppel" in c for c in res.conditions) and any("Seller credit" in c for c in res.conditions)
@@ -289,7 +289,8 @@ def test_a_date_must_be_written_out_whole_in_its_quote(quote, ok):
 def test_a_term_reported_twice_is_used_neither_time(ld):
     q = "payable in equal monthly installments of $16,500.00"
     out = lease_ai.check_terms({"terms": [term("monthly_base_rent", "16500.00", q)] * 2}, ld.packet, "test")
-    assert [p.status for p in out] == ["rejected", "rejected"] and not any(p.fact for p in out)
+    twice = [p for p in out if p.field == "monthly_base_rent" and p.filename == AMEND]
+    assert [p.status for p in twice] == ["rejected", "rejected"] and not any(p.fact for p in out)
 
 
 def test_malformed_model_output_never_raises(ld):
@@ -352,6 +353,7 @@ def test_a_correction_is_attributed_keeps_the_proposal_and_recalculates(ld, repl
     acc, notes = lease_ai.apply_decisions(gov, ds + [fix])
     assert not notes
     f = acc.facts["monthly_base_rent"]
+    assert f.validation == "unvalidated"                  # an override is not a validated citation
     assert f.amount == D("17000.00") and "analyst correction by analyst-2" in f.provenance
     assert "the model proposed $16,500" in f.provenance
     r = acquisition.run_acquisition(ld, {"100": acc})
@@ -405,7 +407,8 @@ def test_workbook_is_formulas_with_labelled_inputs_not_pasted_numbers(xl):
         assert all(c.value == 0 for c in numeric), f"{name} holds a pasted number at {numeric[0].coordinate}"
         assert sum(isinstance(c.value, str) and c.value.startswith("=") for row in wb[name].iter_rows() for c in row) >= 7
     inputs = [c for row in wb["Assumptions"].iter_rows(min_row=2, min_col=2, max_col=2) for c in row]
-    assert len(inputs) == 21 and all(c.font.color is not None and c.font.color.rgb.endswith("0000FF") for c in inputs)
+    blue = [c for c in inputs if c.font.color is not None and str(c.font.color.rgb).endswith("0000FF")]
+    assert len(inputs) == 21 and len(blue) == 19          # the hold and the loan term are shown, not offered
     assert all(wb["Assumptions"][f"C{c.row}"].value for c in inputs)          # every input names its source
 
 
@@ -437,19 +440,26 @@ def test_ic_brief_cites_sources_and_says_what_it_is(res, ld, replay):
     md = acquisition.ic_brief(res, facts)
     for needle in ("Recommendation: REPRICE", "$731,703.90", "$11,256,983.08", "lease_suite_100_first_amendment.pdf",
                    "payable in equal monthly installments of $16,500.00", "accepted by analyst-1",
+                   "Year 1 starts 2026-01-01", "Year-1 cash coverage after the abated rent is 1.16x", "$1,004,174.30",
                    "financing_term_sheet.pdf, page 1", "not an approval to buy or to lend"):
         assert needle in md, needle
     held = acquisition.ic_brief(acquisition.run_acquisition(ld), ld.by_id)
     assert "NO RECOMMENDATION" in held and "Open items" in held and "$731,703.90" not in held
 
 
-def test_committed_sample_outputs_match_the_engine(res, ld, replay):
-    acc, _ = accepted_terms(replay)
+def test_committed_sample_outputs_match_the_engine(ld, replay):
+    # the CLI's --accept flag is recorded as an automatic acceptance, not as an analyst
+    gov = lease_ai.resolve(replay.proposals, ld.packet)
+    events = lease_ai.accept_all(gov, lease_ai.AUTO)
+    acc, notes = lease_ai.apply_decisions(gov, events, ld.packet)
+    assert not notes and "not analyst reviewed" in acc.source
+    r = acquisition.run_acquisition(ld, {"100": acc})
     facts = {**ld.by_id, **{f.fact_id: f for f in acc.facts.values()}}
     assert (ROOT / "sample_outputs" / "acquisition_ic_brief.md").read_text(encoding="utf-8") == \
-        acquisition.ic_brief(res, facts, ["Every governing Suite 100 term: accept by analyst-1"])
+        acquisition.ic_brief(r, facts, lease_ai.history(gov, events))
     w = Workbook((ROOT / "sample_outputs" / "acquisition_model.xlsx").read_bytes())
-    assert w.find("Returns", "Levered IRR") == pytest.approx(res.returns_at_ask.levered_irr, abs=1e-9)
+    assert w.find("Returns", "Levered IRR") == pytest.approx(r.returns_at_ask.levered_irr, abs=1e-9)
+    assert w.find("Bridge", "Check") == pytest.approx(0.0, abs=1e-6)
 
 
 def test_mutating_a_lease_changes_dependent_outputs(tmp_path):

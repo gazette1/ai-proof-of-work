@@ -8,12 +8,14 @@ Does the acquisition demo help a second analyst reach a correct first-pass scree
 
 ## Design
 
-Two consenting analysts with commercial real estate underwriting experience. Each does one review by hand and one with the demo, on two synthetic packages of matched difficulty, in opposite order so that learning the task does not favor one method.
+Two consenting analysts with commercial real estate underwriting experience. Each does one review by hand and one with the demo. Packages are crossed with methods, so each package is reviewed once by hand and once with the demo, and each analyst uses each method once. Neither package difficulty nor session order lines up with one method.
 
 | | Session 1 | Session 2 |
 | --- | --- | --- |
 | Analyst A | Package 1 by hand | Package 2 with the demo |
-| Analyst B | Package 2 with the demo | Package 1 by hand |
+| Analyst B | Package 1 with the demo | Package 2 by hand |
+
+With two analysts this design still cannot separate a method effect from a person effect: analyst A is the only one who does package 1 by hand. Four analysts (the table above, plus the same table with the methods swapped) would. Report it as four observations, not as a comparison of means.
 
 - Package 1 is `packages/05_acquisition.zip`.
 - Package 2 is a variant built with `generate_acquisition.py` (different tenant, a different amendment and a different one-time item), so neither analyst sees the same planted problem twice. Build it before the session and do not show it to the analysts beforehand.

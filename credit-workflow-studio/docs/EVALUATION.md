@@ -47,15 +47,39 @@ Run 1 is the first run, with nothing changed after seeing the set. Run 2 follows
 - Renewal option that is not an extension (p09): the amendment's expiration reported as not stated.
 - Second amendment superseding the first (p06): each document's own rent reported under that document.
 
+## Rescored after a second review
+
+A second outside review pointed out that the table above overstates what was measured. Three text fields (tenant name, termination notice, termination fee) were counted correct whenever the model reported anything, a termination right was compared only as "none" or "not none", and a term the model never answered would have counted as an abstention. The same review found that a real quote could be filed under the wrong field.
+
+Both were fixed, and the saved model outputs of run 2 were replayed through the new checks and the new scorer with no new model call (`python scripts/eval_lease_abstract.py --rescore`, results in `eval/results/lease_abstract_eval_rescored.json`). Same answers; only the checks and the scoring changed.
+
+| Outcome, run 2 outputs rescored | Numbers, dates, percentages | Text terms |
+| --- | ---: | ---: |
+| Admitted with the exact value | 113 | 52 |
+| Same value in a different form (suite prefix, longer phrase) | 0 | 6 |
+| Reported; free text not scored for meaning (termination fee, wording of a termination right) | 0 | 4 |
+| Not stated, model abstained | 82 | 54 |
+| Admitted with a wrong value | **0** | 1 |
+| Held back by the checks | 9 | 0 |
+| Stated in the document, model abstained | 0 | 2 |
+| Not answered by the model | 0 | 0 |
+| Total | 204 | 119 |
+
+Reading it:
+
+- Of 122 numbers, dates and percentages the key says are stated, 113 were admitted exactly and 9 were held back. Seven of the nine were correct values the checks refused: four rent figures cited as a bare table row, two document dates cited as a bare date line, and one rate cited as a single cell. Two were unsupported assertions the checks were right to stop.
+- The one wrong text term is an expense recovery description that does not contain the key's phrase.
+- The new requirement that a quote read as a statement of its field first rejected 16 correct values on this set. Its keyword list was then widened ("begins", "ends on", "through", "percentage"), which brought that to 9. That widening was done after seeing this set, so 9 is not a held-out figure. The check is a keyword test: it stops a free-rent sentence being filed as monthly rent, and it cannot tell which of two dates in one sentence is the commencement and which the expiration.
+
 ## What the first run found in the checks
 
 Nine of run 1's twelve stopped terms were correct dates written as "the 1st day of March, 2022". The check that a date must appear in its own quote recognised "March 1, 2022" and "03/01/2022" only. Nothing in the generator's fixtures writes a date that way, so no fixture-based test could have found it. The check now accepts the ways leases write a whole date and still refuses month, day and year scattered across a quote that holds two dates (`tests/test_acquisition.py`). The failure was on the safe side: a correct term was withheld, not a wrong one admitted.
 
 ## What this does and does not support
 
-Supports: on short, varied, synthetic leases, the prompt and checks together admitted no wrong number or date in either run, abstained where the document was silent, and were not moved by text addressed to the model.
+Supports: on short, varied, synthetic leases, the prompt and checks together admitted no wrong number or date in either run or in the rescoring, abstained where the document was silent, and were not moved by text addressed to the model. These are observed outcomes on 17 documents. They do not show that the checks establish that a quote means what the field says.
 
-Does not support: any accuracy claim on real leases, on long leases, on scanned documents, or on chains of several amendments. Two runs of ten packets is a small sample, and an error rate of zero in it does not bound the true rate tightly. Known gaps to fix before a pilot: return the suite identifier alone, treat a fee formula as a stated term, and let a short table cell be cited together with its row.
+Does not support: any accuracy claim on real leases, on long leases, on scanned documents, or on chains of several amendments. Two runs of ten packets is a small sample, and an error rate of zero in it does not bound the true rate tightly. Known gaps to fix before a pilot: return the suite identifier alone, treat a fee formula as a stated term, cite a table cell together with its row and header, and replace the keyword test with a check that can tell two dates in one sentence apart.
 
 ## Reproduce
 

@@ -191,10 +191,22 @@ def build_draft(packet: Packet, facts: list[Fact], evidence_issues: list[Issue],
     if borrower == "UNKNOWN":
         blocking.append("The approved review does not identify its borrower, so current documents cannot be "
                         "tied to it.")
-    wrong_terms = bool(term_borrowers) and term_borrowers != {borrower}
+    # Terms that name no borrower are not this borrower's terms either: silence does not pass.
+    has_terms = bool(packet.of_type("facility_terms"))
+    wrong_terms = has_terms and term_borrowers != {borrower}
     if wrong_terms:
-        blocking.append(f"The facility terms name borrower {', '.join(sorted(term_borrowers))}; the approved "
-                        f"review is for {borrower}. Request the terms for this facility.")
+        blocking.append(
+            (f"The facility terms name borrower {', '.join(sorted(term_borrowers))}; the approved review is for "
+             f"{borrower}." if term_borrowers else
+             f"The facility terms do not identify one borrower; the approved review is for {borrower}.")
+            + " Request the terms for this facility.")
+    base_guarantors = {f.text for f in bfacts.values() if f.field == "guarantor_id"}
+    term_guarantors = {f.text for f in fs.find("guarantor_id", "facility_terms")}
+    wrong_terms_guarantor = has_terms and len(base_guarantors) == 1 and term_guarantors != base_guarantors
+    if wrong_terms_guarantor:
+        blocking.append(
+            f"The facility terms name guarantor {', '.join(sorted(term_guarantors)) or '(none)'}; the approved "
+            f"review is for guarantor {', '.join(sorted(base_guarantors))}. Request the terms for this facility.")
     wrong_ops = bool(ops) and op_obligors != {borrower}
     pay_obligors = {f.subject for f in pays}
     wrong_pays = bool(pays) and pay_obligors != {borrower}
@@ -211,10 +223,13 @@ def build_draft(packet: Packet, facts: list[Fact], evidence_issues: list[Issue],
                         "the debt schedule and facility terms cannot be tied to it. Debt service and DSCR are "
                         "blocked.")
     wrong_loan = bool(pays) and pay_loans != {loan}
-    wrong_terms_loan = bool(loan) and bool(term_loans) and term_loans != {loan}
+    wrong_terms_loan = bool(loan) and has_terms and term_loans != {loan}
     if wrong_terms_loan:
-        blocking.append(f"The facility terms name loan {ids(term_loans)}; the approved review is for loan "
-                        f"{loan}. Request the terms for this loan.")
+        blocking.append(
+            (f"The facility terms name loan {ids(term_loans)}; the approved review is for loan {loan}."
+             if term_loans else
+             f"The facility terms do not identify one loan; the approved review is for loan {loan}.")
+            + " Request the terms for this loan.")
 
     # --- NOI
     p_amt, p_txt, p_ids = _prior(baseline, "noi")
@@ -288,11 +303,14 @@ def build_draft(packet: Packet, facts: list[Fact], evidence_issues: list[Issue],
     if noi is None or ds is None:
         row.status, row.draft_text = "BLOCKED", "Blocked: an input is missing"
     elif wrong_terms:
-        row.status, row.draft_text = "BLOCKED", "Blocked: facility terms are for another borrower"
-        row.reason = "The covenant minimum comes from the facility terms, which name a different borrower."
+        row.status, row.draft_text = "BLOCKED", "Blocked: facility terms are not this borrower's"
+        row.reason = "The covenant minimum comes from the facility terms, which do not name this borrower."
     elif wrong_terms_loan:
         row.status, row.draft_text = "BLOCKED", "Blocked: facility terms are for another loan"
         row.reason = "The covenant minimum comes from the facility terms, which name a different loan."
+    elif wrong_terms_guarantor:
+        row.status, row.draft_text = "BLOCKED", "Blocked: facility terms are for another guarantor"
+        row.reason = "The covenant minimum comes from the facility terms, which name a different guarantor."
     elif not t12_months:
         row.status, row.draft_text = "BLOCKED", "Blocked: no valid 12-month period"
         row.reason = "The operating statement period is not a valid 12 months, so no annual ratio is stated."

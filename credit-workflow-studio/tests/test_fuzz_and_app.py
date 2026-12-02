@@ -149,7 +149,8 @@ def test_every_page_and_deep_link_renders_without_exception(app):
     held = text_of(app(demo="acquisition", run="1"))
     assert "STATUS: HOLD" in held and "CACHED REPLAY" in held and "REPRICE" not in held
     done = text_of(app(demo="acquisition", run="1", accept="1"))
-    assert "REPRICE" in done and "Accepted by analyst-1" in done and "TENANT STRESS" in done
+    assert "REPRICE" in done and "TENANT STRESS" in done
+    assert "auto-accepted by the demo deep link; not analyst reviewed" in done
 
 
 def test_review_cannot_be_approved_in_the_app_before_follow_ups(app):

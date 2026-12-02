@@ -1,0 +1,391 @@
+{
+  "rescored_at": "2026-12-02 00:25 UTC",
+  "model_outputs_from": "2026-12-01 23:34 UTC",
+  "model": "claude-opus-5-5",
+  "prompt_version": "lease-abstract/1",
+  "tally": {
+    "exact": 165,
+    "same_after_normalizing": 6,
+    "reported_not_scored_for_meaning": 4,
+    "correct_abstention": 136,
+    "wrong_value_passed_checks": 1,
+    "asserted_not_in_key": 0,
+    "rejected_by_checks": 9,
+    "missed": 2,
+    "omitted_by_model": 0
+  },
+  "by_kind": {
+    "numbers_dates_percentages": {
+      "exact": 113,
+      "same_after_normalizing": 0,
+      "reported_not_scored_for_meaning": 0,
+      "correct_abstention": 82,
+      "wrong_value_passed_checks": 0,
+      "asserted_not_in_key": 0,
+      "rejected_by_checks": 9,
+      "missed": 0,
+      "omitted_by_model": 0
+    },
+    "text_terms": {
+      "exact": 52,
+      "same_after_normalizing": 6,
+      "reported_not_scored_for_meaning": 4,
+      "correct_abstention": 54,
+      "wrong_value_passed_checks": 1,
+      "asserted_not_in_key": 0,
+      "rejected_by_checks": 0,
+      "missed": 2,
+      "omitted_by_model": 0
+    }
+  },
+  "terms": [
+    {
+      "packet": "p02",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "full service gross",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "Full service gross lease; tenant pays share of Operating Costs over 2022 Base Year",
+      "model_page": 2,
+      "model_quote": "This Lease is a full service gross lease.",
+      "check_note": "",
+      "outcome": "same_after_normalizing"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "32.00",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "32.00",
+      "model_page": 1,
+      "model_quote": "$32.00",
+      "check_note": "The quote is missing, too short or too long to be a citation.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "6400.00",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "6400.00",
+      "model_page": 1,
+      "model_quote": "$6,400.00",
+      "check_note": "The quote does not read as a statement of monthly base rent.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "rejected",
+      "model_value": "2023-09-01",
+      "model_page": 1,
+      "model_quote": "Lease Years 1-2 (09/01/2023 to",
+      "check_note": "The quote does not read as a statement of rent effective date.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "found",
+        "value": "Tenant may terminate if Gross Sales during the third Lease Year are less than $600,000.00, provided Tenant is not in default, has operated continuously through the third Lease Year, and pays the unamortized portion of the Tenant Allowance.",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "If Tenant's Gross Sales during the third Lease Year are less than $600,000.00, Tenant may terminate the Lease by written notice, provided it is not in default, operated continuously during the third Lease Year, and pays the unamortized portion of the Tenant Allowance.",
+      "model_page": 3,
+      "model_quote": "If Tenant's Gross Sales during the third (3rd) Lease Year are less than $600,000.00, then Tenant shall have the right to terminate this Lease by written notice",
+      "check_note": "",
+      "outcome": "reported_not_scored_for_meaning"
+    },
+    {
+      "packet": "p03",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "found",
+        "value": "unamortized portion of the Tenant Allowance, amortized straight-line over the Term",
+        "page": 3
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 3,
+      "model_quote": "an amount equal to the unamortized portion of the Tenant Allowance, amortized on a straight-line basis over the Term",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "missed"
+    },
+    {
+      "packet": "p04",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "modified gross",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "Modified gross; Tenant pays its Pro Rata Share of Operating Expenses over a 2024 Base Year",
+      "model_page": 2,
+      "model_quote": "This Lease is a modified gross lease.",
+      "check_note": "",
+      "outcome": "same_after_normalizing"
+    },
+    {
+      "packet": "p05",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "7",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Unit 7",
+      "model_page": 1,
+      "model_quote": "Landlord leases to Tenant Unit 7 of the building located at 900 Ironbridge Way",
+      "check_note": "",
+      "outcome": "same_after_normalizing"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2023-02-10",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "2023-02-10",
+      "model_page": 1,
+      "model_quote": "February 10, 2023",
+      "check_note": "The quote does not read as a statement of document date.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p05",
+      "file": "02_amendment.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "7A",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Unit 7A",
+      "model_page": 1,
+      "model_quote": "From and after the Expansion Date the Premises will be designated Unit 7A",
+      "check_note": "",
+      "outcome": "same_after_normalizing"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "not_stated"
+      },
+      "model_status": "rejected",
+      "model_value": "2022-09-01",
+      "model_page": 1,
+      "model_quote": "During the first Lease Year, Tenant shall pay Base Rent at the rate of $28.50 per rentable square foot per annum",
+      "check_note": "The value does not appear in the quote that is supposed to state it.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "expense_recovery",
+      "gold": {
+        "status": "found",
+        "value": "full service gross with expense stop",
+        "page": 2
+      },
+      "model_status": "found",
+      "model_value": "Full service gross subject to an Expense Stop of $11.50 per rentable square foot; Tenant pays Tenant's Percentage of Operating Expenses over the Expense Stop",
+      "model_page": 2,
+      "model_quote": "The Premises are leased on a full service gross basis, subject to the Expense Stop.",
+      "check_note": "",
+      "outcome": "wrong_value_passed_checks"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "found",
+        "value": "Tenant has a one-time right to terminate effective August 31, 2029, conditioned on 12 months prior written notice, no Event of Default, no assignment or sublease of more than 25% of the Premises other than to an affiliate, and payment of the Termination Fee.",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "Tenant has a one-time right to terminate the Lease effective August 31, 2029, subject to timely notice, no Event of Default, assignment/sublease limits, and payment of the Termination Fee.",
+      "model_page": 3,
+      "model_quote": "Tenant shall have a one-time right to terminate this Lease effective as of August 31, 2029 (the \"Early Termination Date\")",
+      "check_note": "",
+      "outcome": "reported_not_scored_for_meaning"
+    },
+    {
+      "packet": "p07",
+      "file": "01_lease.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "found",
+        "value": "unamortized Leasing Costs (amortized over the initial Term at 8% interest) plus four months of Base Rent at the rate in effect on the Early Termination Date",
+        "page": 3
+      },
+      "model_status": "not_stated",
+      "model_value": "",
+      "model_page": 3,
+      "model_quote": "a termination fee (the \"Termination Fee\") equal to the sum of (A) the unamortized portion, as of the Early Termination Date, of the Leasing Costs, amortized over the initial Term with interest at eight percent (8%) per annum, and (B) four (4) months of Base Rent at the rate in effect on the Early Termination Date.",
+      "check_note": "The model reports the document does not state this term.",
+      "outcome": "missed"
+    },
+    {
+      "packet": "p08",
+      "file": "01_lease.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "300",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Suite 300",
+      "model_page": 1,
+      "model_quote": "the space in the Building known as Suite 300",
+      "check_note": "",
+      "outcome": "same_after_normalizing"
+    },
+    {
+      "packet": "p08",
+      "file": "02_amendment.txt",
+      "field": "suite",
+      "gold": {
+        "status": "found",
+        "value": "300",
+        "page": 1
+      },
+      "model_status": "found",
+      "model_value": "Suite 300",
+      "model_page": 1,
+      "model_quote": "Suite 300 in the Building at Sable Creek Commerce Center",
+      "check_note": "",
+      "outcome": "same_after_normalizing"
+    },
+    {
+      "packet": "p09",
+      "file": "02_amendment.txt",
+      "field": "document_date",
+      "gold": {
+        "status": "found",
+        "value": "2025-08-14",
+        "page": 1
+      },
+      "model_status": "rejected",
+      "model_value": "2025-08-14",
+      "model_page": 1,
+      "model_quote": "August 14, 2025",
+      "check_note": "The quote does not read as a statement of document date.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "base_rent_psf",
+      "gold": {
+        "status": "found",
+        "value": "26.00",
+        "page": 2
+      },
+      "model_status": "rejected",
+      "model_value": "26.00",
+      "model_page": 2,
+      "model_quote": "June 1, 2024 - May 31, 2027         $26.00          $158,600.00      $13,216.67",
+      "check_note": "The quote does not read as a statement of base rent per sf.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "monthly_base_rent",
+      "gold": {
+        "status": "found",
+        "value": "13216.67",
+        "page": 2
+      },
+      "model_status": "rejected",
+      "model_value": "13216.67",
+      "model_page": 2,
+      "model_quote": "June 1, 2024 - May 31, 2027         $26.00          $158,600.00      $13,216.67",
+      "check_note": "The quote does not read as a statement of monthly base rent.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "rent_effective_date",
+      "gold": {
+        "status": "found",
+        "value": "2024-06-01",
+        "page": 2
+      },
+      "model_status": "rejected",
+      "model_value": "2024-06-01",
+      "model_page": 2,
+      "model_quote": "June 1, 2024 - May 31, 2027         $26.00          $158,600.00      $13,216.67",
+      "check_note": "The quote does not read as a statement of rent effective date.",
+      "outcome": "rejected_by_checks"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "termination_option",
+      "gold": {
+        "status": "found",
+        "value": "Tenant may terminate effective July 31, 2030 on not less than nine months prior written notice, provided no Event of Default exists, neither Tenant nor an affiliate opens or operates a veterinary practice within five miles during the following twelve months, and Tenant pays a termination fee of $85,000.00.",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "Tenant may terminate the Restated Lease effective July 31, 2030 on not less than nine months' prior written notice, provided no Event of Default exists, Tenant and its affiliates do not operate a veterinary practice within five miles for twelve months after the Termination Date, and Tenant pays an $85,000.00 termination fee with its notice.",
+      "model_page": 3,
+      "model_quote": "Tenant may terminate this Restated Lease effective July 31, 2030",
+      "check_note": "",
+      "outcome": "reported_not_scored_for_meaning"
+    },
+    {
+      "packet": "p10",
+      "file": "02_amendment.txt",
+      "field": "termination_fee",
+      "gold": {
+        "status": "found",
+        "value": "85000.00 termination fee, paid with the notice",
+        "page": 3
+      },
+      "model_status": "found",
+      "model_value": "85000.00",
+      "model_page": 3,
+      "model_quote": "a termination fee of $85,000.00",
+      "check_note": "",
+      "outcome": "reported_not_scored_for_meaning"
+    }
+  ]
+}

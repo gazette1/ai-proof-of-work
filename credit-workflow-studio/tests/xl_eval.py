@@ -4,8 +4,10 @@ openpyxl writes formulas but does not calculate them. To prove the workbook and
 the Python engine agree, the tests evaluate the workbook's own formula text
 with this evaluator. It supports exactly what studio/acq_model.py writes:
 + - * / ^, unary minus, parentheses, cell and range references with an optional
-sheet name, and SUM, MIN, PMT and IRR. Anything else raises, so a new formula
-shape cannot pass unchecked.
+sheet name, and SUM, MIN, MAX, PMT and IRR. Anything else raises, so a new formula
+shape cannot pass unchecked. Precedence follows Excel: negation binds tighter than ^
+(so =-1^2 is 1) and ^ is evaluated left to right (so =2^3^2 is 64). It is a test
+aid. It is not a substitute for opening the workbook in Excel.
 """
 from __future__ import annotations
 
@@ -116,28 +118,28 @@ class _Parser:
         return v
 
     def term(self):
-        v = self.unary()
+        v = self.power()
         while self.peek()[1] in ("*", "/"):
             op = self.take()[1]
-            r = self.unary()
+            r = self.power()
             v = v * r if op == "*" else v / r
         return v
 
-    def unary(self):
-        if self.peek()[1] == "-":            # Excel binds unary minus tighter than ^
+    def power(self):
+        v = self.signed()
+        while self.peek()[1] == "^":         # left to right, as Excel does
             self.take()
-            return -self.unary()
+            v = v ** self.signed()
+        return v
+
+    def signed(self):
+        if self.peek()[1] == "-":            # Excel applies negation before ^
+            self.take()
+            return -self.signed()
         if self.peek()[1] == "+":
             self.take()
-            return self.unary()
-        return self.power()
-
-    def power(self):
-        v = self.atom()
-        if self.peek()[1] == "^":
-            self.take()
-            return v ** self.unary()
-        return v
+            return self.signed()
+        return self.atom()
 
     def split(self, ref: str) -> tuple[str, str]:
         return tuple(ref.split("!")) if "!" in ref else (self.sheet, ref)
@@ -182,6 +184,8 @@ class _Parser:
             return sum(flat)
         if name == "MIN":
             return min(flat)
+        if name == "MAX":
+            return max(flat)
         if name == "PMT":
             rate, nper, pv = a
             return -(pv * rate) / (1 - (1 + rate) ** -nper)

@@ -26,11 +26,11 @@ FRAMES = [   # screenshot, seconds, caption
                                     "seller's, and the price that meets the 6.50% target is $11.26MM against a "
                                     "$13.2MM ask."),
     ("16_acquisition_loan", 10, "The term sheet's DSCR test now binds. Loan proceeds fall by $1.01MM, which the "
-                                "buyer funds with equity."),
+                                "buyer funds with about $1.0MM more equity."),
     ("17_acquisition_returns", 11, "Returns at the ask and at the supportable price, a price and exit-cap grid, "
-                                   "and the DSCR if the tenant uses its new termination right: 0.86x."),
-    ("15_acquisition_after_correction", 9, "An analyst correction is attributed, keeps the model's proposal on "
-                                           "record and reruns every figure."),
+                                   "and the DSCR if the tenant uses its new termination right: 0.82x."),
+    ("15_acquisition_after_correction", 9, "An analyst override is attributed, marked as not source-validated, kept in an append-only "
+                                           "history and reruns every figure."),
     ("07_periodic_compare", 10, "Periodic review. Every figure is recomputed from the new period. DSCR is 1.20x "
                                 "against a 1.25x minimum, and the exception stays open after approval."),
     ("02_liquidity_trustee_note_evidence", 10, "Guarantor liquidity. A $650K trust balance is not counted until "

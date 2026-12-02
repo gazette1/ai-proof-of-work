@@ -84,10 +84,12 @@ def evidence_dialog(facts: list[Fact], ld: pipeline.Loaded, title: str) -> None:
     with left:
         st.markdown("**Extracted value**")
         st.markdown(f"### {f.display()}")
-        st.markdown("**Exact source text**")
+        st.markdown("**Exact source text**" if f.validation != "unvalidated" else
+                    "**Text the model cited (it does not state the override)**")
         st.code(f.snippet, language=None, wrap_lines=True)
-        state = "VALID: snippet found at the cited location" if f.validation == "valid" else \
-            f"FAILED: {f.validation_note}"
+        state = ("VALID: snippet found at the cited location" if f.validation == "valid" else
+                 f"ANALYST OVERRIDE, NOT SOURCE-VALIDATED: {f.validation_note}" if f.validation == "unvalidated"
+                 else f"FAILED: {f.validation_note}")
         st.dataframe(pd.DataFrame({"": {
             "Field": f.field, "Subject": f.subject, "Period": f.period or "", "Unit": f.unit,
             "Document": f.filename, "Location": f"page {f.page}" if f.page else f"record {f.row}",
@@ -516,12 +518,26 @@ def page_acquisition() -> None:
     ld = cached_acquisition()
     show_issues(ld)
     replay = lease_ai.load_recording(ld.packet)
-    gov = lease_ai.resolve(replay.proposals) if replay.ok else lease_ai.Governing(holds=[replay.reason])
+    gov = lease_ai.resolve(replay.proposals, ld.packet) if replay.ok else lease_ai.Governing(holds=[replay.reason])
     model_facts = {p.fact.fact_id: p.fact for p in replay.proposals if p.fact}
-    decisions: dict[str, lease_ai.Decision] = ss.setdefault("acq_decisions", {})
-    if qp.get("accept") == "1" and not decisions and not gov.holds:
-        decisions.update({d.field: d for d in lease_ai.accept_all(gov, "analyst-1")})
-    accepted, open_notes = lease_ai.apply_decisions(gov, list(decisions.values()))
+    store, phash = get_store(), ld.packet.packet_hash
+
+    def record(new: list[lease_ai.Decision]) -> None:
+        for d in new:
+            f = gov.facts.get(d.field)
+            store.record_lease_decision(ss.sid, phash, d.model_dump(), f.display() if f else "")
+
+    def load_events() -> list[lease_ai.Decision]:
+        return [lease_ai.Decision(field=r["field"], action=r["action"], reviewer=r["reviewer"], value=r["value"],
+                                  reason=r["reason"], at=r["created_at"])
+                for r in store.lease_decisions(ss.sid, phash)]
+
+    events = load_events()
+    if qp.get("accept") == "1" and not events and not gov.holds:
+        record(lease_ai.accept_all(gov, lease_ai.AUTO))       # labelled as not analyst reviewed
+        events = load_events()
+    decisions = lease_ai.effective(events)
+    accepted, open_notes = lease_ai.apply_decisions(gov, events, ld.packet)
     a = acquisition.Assumptions(**ss.get("acq_assumptions", {}))
     res = acquisition.run_acquisition(ld, {"100": accepted} if accepted else None, a)
     facts = {**ld.by_id, **model_facts, **({f.fact_id: f for f in accepted.facts.values()} if accepted else {})}
@@ -584,8 +600,8 @@ def page_acquisition() -> None:
         with st.expander("Review each governing term: accept or correct", expanded=accepted is None):
             reviewer = st.text_input("Reviewer alias", value="analyst-1", key="acq-reviewer", max_chars=40)
             if st.button("Accept every term that passed the citation checks", key="acq-accept-all",
-                         disabled=bool(gov.holds)):
-                decisions.update({d.field: d for d in lease_ai.accept_all(gov, reviewer.strip() or "analyst-1")})
+                         disabled=bool(gov.holds) or not reviewer.strip()):
+                record(lease_ai.accept_all(gov, reviewer.strip(), events))      # never replaces a correction
                 st.rerun()
             for field, f in gov.facts.items():
                 d = decisions.get(field)
@@ -594,28 +610,46 @@ def page_acquisition() -> None:
                 shown = accepted.facts[field].display() if accepted and field in accepted.facts else f.display()
                 c2.markdown(T(shown))
                 c3.caption(T("No decision" if d is None else f"Accepted by {d.reviewer}" if d.action == "accept"
-                             else f"Corrected by {d.reviewer} to {d.value}: {d.reason}"))
+                             else f"OVERRIDE by {d.reviewer} to {d.value}: {d.reason}. Not source-validated."))
                 with c4:
                     src("Source", [f.fact_id], ld, f"acq-term-{field}", extra=model_facts)
-            st.markdown("**Correct a term.** A correction is attributed, keeps the model's proposal on record "
-                        "and reruns every figure on this page.")
+            for field, info in gov.unresolved.items():
+                d = decisions.get(field)
+                st.warning(T(f"UNRESOLVED. {info['why']} "
+                             + ("No decision yet. Supply the value below or confirm it is not stated."
+                                if d is None or d.action == "accept" else
+                                f"Confirmed not stated by {d.reviewer}." if d.action == "not_stated" else
+                                f"Supplied by {d.reviewer}: {d.value} ({d.reason}). Not source-validated.")))
+            st.markdown("**Correct or supply a term.** The entry is an attributed override. It keeps the model's "
+                        "proposal on record, is marked as not source-validated wherever it appears, and reruns "
+                        "every figure on this page.")
             k1, k2, k3 = st.columns([2, 2, 3])
-            field = k1.selectbox("Term", list(gov.facts), format_func=lambda k: lease_ai.LABELS[k],
-                                 key="acq-fix-field") if gov.facts else None
+            choices = list(gov.unresolved) + list(gov.facts)
+            field = k1.selectbox("Term", choices, format_func=lambda k: lease_ai.LABELS[k],
+                                 key="acq-fix-field") if choices else None
             value = k2.text_input("Corrected value (dates YYYY-MM-DD, amounts as plain numbers)",
                                   key="acq-fix-value", max_chars=80)
             reason = k3.text_input("Reason", key="acq-fix-reason", max_chars=200)
             if st.button("Record correction", key="acq-fix", disabled=field is None):
                 d = lease_ai.Decision(field=field, action="correct", reviewer=reviewer.strip(), value=value,
                                       reason=reason)
-                _, notes = lease_ai.apply_decisions(lease_ai.Governing(facts={field: gov.facts[field]}), [d])
-                if any("correction needs" in n or "no analyst decision" in n for n in notes):
+                readable = lease_ai._parse(lease_ai.FIELDS[field][0], value) is not None
+                if not (reviewer.strip() and reason.strip() and readable):
                     st.error("A correction needs a reviewer alias, a readable value and a reason.")
                 else:
-                    decisions[field] = d
+                    record([d])
                     st.rerun()
+            if field in gov.unresolved and st.button("Confirm the document does not state this term",
+                                                     key="acq-not-stated", disabled=not reviewer.strip()):
+                record([lease_ai.Decision(field=field, action="not_stated", reviewer=reviewer.strip())])
+                st.rerun()
             if open_notes and not gov.holds:
                 st.caption(T("Open: " + " ".join(open_notes[:4]) + (" ..." if len(open_notes) > 4 else "")))
+        with st.expander(f"Decision history ({len(events)} recorded; append-only)"):
+            for line in lease_ai.history(gov, events) or ["No decisions recorded in this session."]:
+                st.markdown(T(line))
+            st.caption("Stored per session in the demo database. A later decision supersedes an earlier one; "
+                       "nothing is edited or removed.")
         with st.expander("Terms the model reported as not stated, and rejected proposals"):
             rows = [{"Document": p.filename, "Term": lease_ai.LABELS.get(p.field, p.field), "Result": p.status,
                      "Note": p.note} for p in replay.proposals if p.status != "found"]
@@ -729,8 +763,7 @@ def page_acquisition() -> None:
 
     # ---- deliverables
     st.subheader("7. Deliverables")
-    notes = [f"{lease_ai.LABELS[d.field]}: {d.action} by {d.reviewer}"
-             + (f" (value {d.value}; {d.reason})" if d.action == "correct" else "") for d in decisions.values()]
+    notes = lease_ai.history(gov, events)
     d1, d2 = st.columns(2)
     d1.download_button("Download the Excel model (formulas, blue inputs)", acq_model.build_workbook(res, ld),
                        file_name="calder_park_acquisition_model.xlsx",
