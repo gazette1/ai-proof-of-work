@@ -1,6 +1,6 @@
 # Analyst evaluation: protocol
 
-Status: **not yet run.** This folder holds the protocol and the blank results sheet. No timing or error figure from it is claimed anywhere in this repository.
+Status: **not run, and not planned.** No analysts are available for it. This folder keeps the protocol and the blank results sheet as a design for a pilot. No timing or error figure from it is claimed anywhere in this repository.
 
 ## Question
 

@@ -60,6 +60,9 @@ FIELDS: dict[str, tuple[str, bool]] = {
     "amendment_controls": ("text", False),
 }
 REQUIRED = ("rentable_sf", "base_rent_psf", "monthly_base_rent", "expiration_date", "suite", "tenant_name")
+# If no document is reported to state one of these, the analyst must confirm that or supply the term.
+# A missed concession or termination right changes the cash flow and the risk.
+CONFIRM_IF_ABSENT = ("abatement_total", "termination_option")
 AUTO = "auto-accept (demo deep link)"       # the reviewer recorded when no person reviewed the terms
 # A quote must read as a statement of its field. These are keyword tests, deliberately
 # simple: they stop a real quote being filed under the wrong term, and they reject a
@@ -216,13 +219,24 @@ def check_terms(output: dict, packet: Packet, provenance: str) -> list[Proposal]
     by_name = {d.filename: d for d in lease_docs(packet)}
     out: list[Proposal] = []
     seen: set[tuple[str, str]] = set()
-    for t in output.get("terms", []):
-        if not isinstance(t, dict):
-            continue
+    answers = [t for t in output.get("terms", []) if isinstance(t, dict)]
+    count: dict[tuple[str, str], int] = {}
+    for t in answers:
+        key = (str(t.get("filename", "")), str(t.get("field", "")))
+        count[key] = count.get(key, 0) + 1
+    for t in answers:
         fn, field = str(t.get("filename", "")), str(t.get("field", ""))
         p = Proposal(filename=fn, field=field, status=str(t.get("status", "")), quote=str(t.get("quote", "")),
                      page=t.get("page") if isinstance(t.get("page"), int) else None)
         doc = by_name.get(fn)
+        if doc is not None:
+            p.doc_type = doc.doc_type            # set before any check, so a rejected answer keeps its document
+        if doc is not None and field in FIELDS and count[(fn, field)] > 1:
+            p.status, p.note = "rejected", ("The same term was answered more than once for this document. "
+                                            "None of the answers is used.")
+            seen.add((fn, field))
+            out.append(p)
+            continue
 
         def reject(why: str) -> None:
             p.status, p.note = "rejected", why
@@ -230,17 +244,11 @@ def check_terms(output: dict, packet: Packet, provenance: str) -> list[Proposal]
             reject("The cited document is not a lease document in this packet.")
         elif field not in FIELDS:
             reject("Unknown field.")
-        elif (fn, field) in seen:
-            reject("The same term was reported twice for this document. Neither is used.")
-            for prev in out:
-                if (prev.filename, prev.field) == (fn, field) and prev.status == "found":
-                    prev.status, prev.note, prev.fact = "rejected", "Reported twice. Neither is used.", None
         elif p.status == "not_stated":
-            p.doc_type, p.note = doc.doc_type, "The model reports the document does not state this term."
+            p.note = "The model reports the document does not state this term."
         elif p.status != "found":
             reject("Unknown status.")
         else:
-            p.doc_type = doc.doc_type
             kind, must_show = FIELDS[field]
             value = _parse(kind, str(t.get("value", "")))
             quote = _ws(p.quote)
@@ -384,6 +392,12 @@ def resolve(proposals: list[Proposal], packet: Packet | None = None) -> Governin
             g.unresolved[field] = {"filename": lp.filename, "status": lp.status, "note": lp.note,
                                    "quote": lp.quote, "page": lp.page,
                                    "why": f"{LABELS[field]}: the lease's answer was {lp.status} ({lp.note})"}
+        elif field in CONFIRM_IF_ABSENT:
+            src = ap or lp
+            g.unresolved[field] = {"filename": src.filename if src else "", "status": "not_stated", "note": "",
+                                   "quote": "", "page": None,
+                                   "why": f"{LABELS[field]}: no document was reported to state it. Confirm that "
+                                          "the documents do not state it, or supply it."}
     return g
 
 
@@ -460,7 +474,8 @@ def apply_decisions(g: Governing, decisions: list[Decision],
     for field, info in g.unresolved.items():
         d = by_field.get(field)
         if d is None or not d.reviewer.strip() or d.action == "accept":
-            notes.append(info["why"] + " Supply the value or confirm the document does not state it.")
+            notes.append(info["why"] + ("" if info["status"] == "not_stated" else
+                                        " Supply the value or confirm the document does not state it."))
         elif d.action == "correct":
             out = _override(field, d, None, info, docs.get(info["filename"]), "")
             if isinstance(out, str):

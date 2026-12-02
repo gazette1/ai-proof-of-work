@@ -369,7 +369,10 @@ def build_draft(packet: Packet, facts: list[Fact], evidence_issues: list[Issue],
     d.rows.append(row)
 
     # --- guarantor personal coverage: separate measure, separate row
-    cf = cashflow.run_cash_flow(facts, period=end_year or "")
+    reviewed = {f.text for f in bfacts.values() if f.field == "guarantor_id"}
+    # personal coverage is the reviewed guarantor's. Another person's documents do not stand in for it.
+    cf = cashflow.run_cash_flow(facts, subject=next(iter(reviewed)) if len(reviewed) == 1 else "G-01",
+                                period=end_year or "")
     p_amt, p_txt, p_ids = _prior(baseline, "personal_coverage")
     row = DiffRow(key="personal_coverage", label="Guarantor personal coverage", unit="ratio",
                   prior=p_amt, prior_text=p_txt, prior_fact_ids=p_ids,

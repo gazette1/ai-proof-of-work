@@ -17,7 +17,7 @@ This repository holds one small workflow kernel and a template for per-employer 
 |---|---|---|
 | CRE loan-file tie-out and surveillance check | `demos/cre-loan-tieout` | Built and tested locally. REPLAY only, authored fixtures, LIVE disabled. Not deployed. |
 | Generic document intake (template) | `demos/_template` | Template only. Not an employer demonstration. Not deployed. |
-| Credit Workflow Studio: acquisition screen, guarantor liquidity, guarantor cash flow, periodic review | `credit-workflow-studio` | Separate Python and Streamlit app, not built on the kernel. Rules-based extraction plus one recorded, citation-checked model run on a lease; formula-bearing Excel model; synthetic data, 242 tests. See its README. |
+| Credit Workflow Studio: acquisition screen, guarantor liquidity, guarantor cash flow, periodic review | `credit-workflow-studio` | Separate Python and Streamlit app, not built on the kernel. Rules-based extraction plus one recorded, citation-checked model run on a lease; formula-bearing Excel model; synthetic data, 256 tests. See its README. |
 
 ## What the kernel provides
 

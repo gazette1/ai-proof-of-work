@@ -4,6 +4,8 @@ Part of [ai-proof-of-work](../README.md). This folder was moved here from its ow
 
 Four interactive commercial real estate workflows with evidence behind every result: one acquisition screen and three credit reviews. One Python repository, one Streamlit app, synthetic data throughout.
 
+**Live demo:** https://credit-workflow-studio.streamlit.app . Straight to the acquisition result: [https://credit-workflow-studio.streamlit.app/?demo=acquisition&run=1&accept=1](https://credit-workflow-studio.streamlit.app/?demo=acquisition&run=1&accept=1)
+
 ![Captioned walkthrough](docs/walkthrough.gif)
 
 Captioned walkthrough, 98 seconds, real screenshots, no narration.
@@ -98,13 +100,13 @@ Canonical results: liquidity $830,000 reported, $180,000 documented, $320,000 ev
 
 Observed on 2026-12-01, Windows 11, Python 3.13.14:
 
-- `python -m pytest -q`: **242 passed in 64s**. By file: acquisition 56, red team 56, liquidity, cash flow and periodic review acceptance 47 between them, loan and recurrence 26, second-review defects 24, finance controls 16, fuzz, app and release checks 9, ingest and evidence 8. Counts include parametrized cases.
-- Clean install, 2026-12-01: a fresh copy of every file with all of them staged, a new virtual environment, `pip install -r requirements.txt`, then the full suite: **218 passed in 63s**. The `anthropic` package was not installed in that environment, so the app and the tests run without it.
+- `python -m pytest -q`: **256 passed in 72s**. By file: acquisition 56, red team 56, liquidity, cash flow and periodic review acceptance 47 between them, loan and recurrence 26, second-review defects 24, finance controls 16, third-review defects 14, fuzz, app and release checks 9, ingest and evidence 8. Counts include parametrized cases.
+- Clean install, 2026-12-01, on the current code: a fresh copy of every tracked file, a new virtual environment, `pip install -r requirements.txt`, then the full suite: **256 passed in 72s**. The `anthropic` package was not installed in that environment, so the app and the tests run without it.
 - `python scripts/capture_screenshots.py` against the running app: walkthrough OK. It clicks through each deep link, fixture switch, evidence drawer, the analyst action, the refused and successful approval, version reopen, session reset, and on the acquisition page the hold, the amendment evidence, acceptance, an attributed correction and the recalculated result, asserting on visible text at each step.
 - `python scripts/soak.py 2`: 80 further mutated packets across 2 seeds, 0 crashes, 0 invariant violations.
 - Time from deep link to first result on a warm local server: liquidity 2.3s, cash flow 2.3s, periodic review comparison 2.3s, acquisition 2.3s.
-- The Excel model's formulas are evaluated in the tests by a small evaluator written for the purpose (`tests/xl_eval.py`) and agree with the engine to the cent, including after an input is changed and when the T-12 already carries a management fee. That evaluator is a test aid, not Excel: the workbook has not been opened in Excel on the build machine, which has none installed.
-- Lease abstraction on independently written documents: see [docs/EVALUATION.md](docs/EVALUATION.md). Under the current checks and a stricter scorer, 113 of 122 stated numbers, dates and percentages were admitted with the exact value, 9 were held back by the checks, and none was admitted wrong. This is a small synthetic set and not an accuracy claim.
+- The Excel model's formulas are evaluated in the tests by a small evaluator written for the purpose (`tests/xl_eval.py`) and agree with the engine to the cent, including after an input is changed and when the T-12 already carries a management fee. That evaluator is a test aid, not a spreadsheet. As an independent check the workbook was uploaded to Google Sheets on 2026-12-01: every sheet calculated with no error value, and the loan ($7,565,683), supportable price ($11,256,983), equity ($5,907,974), yearly base rent and the 25-cell sensitivity grid matched the engine. It has not been opened in Microsoft Excel.
+- Lease abstraction on independently written documents: see [docs/EVALUATION.md](docs/EVALUATION.md). Under the current checks and a stricter scorer, 113 of the 120 numbers, dates and percentages the answer key says are stated were admitted with the exact value, 7 correct values were held back by the checks, and none was admitted wrong. Two further assertions the key says are not stated were stopped. This is a small synthetic set and not an accuracy claim.
 
 Acceptance coverage by brief:
 
@@ -113,7 +115,7 @@ Acceptance coverage by brief:
 - Acquisition: held without accepted lease terms, canonical bridge and loan sizing, T-12 with missing months, one-time and recurring other income, management fee already in the T-12, tampered document, rejected citations (wrong quote, page, document or value), duplicate term, amendment without a date or control clause, recording for other document bytes, partial acceptance, attributed correction, workbook formulas against the engine, a changed workbook input against the engine.
 - Periodic review: prior immutability, duplicate import, stale concurrent approval, missing schedule, mismatched period and obligor, open exception surviving approval, idempotent approval, reversal as a new version, narrative and number consistency, newly tested versus zero baseline.
 
-Dependencies in `requirements.txt` are pinned to the versions the tests ran against. Not verified: a hosted deployment, and Python versions other than 3.13.
+Dependencies in `requirements.txt` are pinned to the versions the tests ran against. The hosted instance runs Python 3.13. Not verified: other Python versions.
 
 ## Red team
 
@@ -155,7 +157,7 @@ On 2026-12-01 a model from a different vendor than the one that wrote the code r
 
 After those five, two gaps I found while fixing them were closed the same way (`tests/test_loan_and_recurrence.py`, 26 cases): the review is now bound to a loan as well as a borrower, so a debt schedule for another loan or a mix of loans blocks debt service and DSCR.
 
-The same review said the larger gaps were no model reading documents, no acquisition underwriting, no Excel model, and fixtures written by the generator the tests use. The acquisition demo, `studio/lease_ai.py`, `studio/acq_model.py` and `docs/EVALUATION.md` are the response. Still open from that review: no hosted instance, no narrated recording, and no evaluation with other analysts ([protocol](docs/analyst-evaluation/README.md), not yet run).
+The same review said the larger gaps were no model reading documents, no acquisition underwriting, no Excel model, and fixtures written by the generator the tests use. The acquisition demo, `studio/lease_ai.py`, `studio/acq_model.py` and `docs/EVALUATION.md` are the response. Still open from that review: no narrated recording. The app has been hosted since 2026-12-01. No evaluation with other analysts has been run and none is planned; the [protocol](docs/analyst-evaluation/README.md) is kept as a design only.
 
 ## Second independent review
 
@@ -179,7 +181,9 @@ After the acquisition demo was pushed, the same outside model graded the reposit
 | Evaluation scoring | Counted three text fields correct on presence and a missing answer as an abstention | Rescored; see docs/EVALUATION.md |
 | Analyst protocol | Package and method were confounded | Crossed design |
 
-Not fixed, and still true: the projection renews every lease with no downtime or leasing cost; the keyword test on quotes cannot tell which of two dates in one sentence is which; a table cell cited without its row is rejected even when correct; the app is not hosted; nobody else has used it.
+A third review followed and found a further set, reproduced in `tests/test_third_review.py` (14 cases, all failing first) and fixed: a term answered twice for one document is now invalid in every occurrence; a concession or termination right that no document is reported to state must be confirmed by the analyst; a lease summary for another tenant is not applied; personal coverage is computed for the guarantor under review; one-time income is judged by distinct months in the engine and the workbook alike; a loan that matures inside the hold, or a term sheet value of zero, holds the result; the tenant stress keeps the T-12 management fee as a floor; only free rent that falls after closing is deducted; and rent entered for a vacant suite in the workbook reaches the cash flow.
+
+Not fixed, and still true: the projection renews every lease with no downtime or leasing cost; the keyword test on quotes cannot tell which of two dates in one sentence is which; a table cell cited without its row is rejected even when correct; nobody else has used it.
 
 ## For a pilot
 
@@ -199,7 +203,7 @@ Not ready for real credit work, and not claimed to be. Known gaps:
 - Policies are fictional and simplified. One loan, one guarantor, one partnership, one prior period; one property, one prose lease.
 - Analyst decisions on lease terms are stored append-only per session in the demo database. Reviewer aliases are free text, and the `&accept=1` deep link records an automatic acceptance that is labelled as not analyst reviewed.
 - The model step is a replay. Live inference in the app, with rate limits, retries, cost controls and a refusal path, is not built.
-- Not deployed. Behavior on a hosted instance is not verified.
+- Hosted on Streamlit Community Cloud's free tier: one small instance that sleeps when idle and takes up to a minute to wake. Checked there on 2026-12-01 by loading the home page and the acquisition deep link. Not tested under several simultaneous visitors.
 
 ## Walkthroughs (60 to 90 seconds each)
 
@@ -211,14 +215,14 @@ Not ready for real credit work, and not claimed to be. Known gaps:
 
 **Periodic review.** Run review, then Compare with prior. Open the prior source behind 1.30x and the draft sources behind 1.20x. Personal coverage sits on its own row, marked newly tested. Record a follow-up on each exception, approve the review, then reopen both versions in the tabs. Export the Markdown review and the JSON diff.
 
-## Host the demo (Streamlit Community Cloud)
+## Hosting (Streamlit Community Cloud)
 
-Not deployed yet. The repository is ready for it:
+Deployed at https://credit-workflow-studio.streamlit.app on 2026-12-01 from `main`. Streamlit redeploys on each push to `main`. To deploy a copy:
 
 1. Sign in at share.streamlit.io with GitHub and choose "Create app", then "Deploy a public app from GitHub".
 2. Repository `gazette1/ai-proof-of-work`, branch `main`, main file path `credit-workflow-studio/app.py`. Streamlit installs `credit-workflow-studio/requirements.txt` and reads `.streamlit/config.toml` from the repository root.
 3. Under Advanced settings choose Python 3.13. No secrets are needed.
-4. Deploy, then put the app URL in `PORTFOLIO.md` in place of the live-demo placeholder.
+4. Deploy.
 
 The app writes only `data/studio.db` on the instance's temporary disk. No uploads, credentials or outbound calls. The acquisition page replays `recordings/suite_100_lease_abstract.json`; it does not call a model.
 
@@ -243,7 +247,7 @@ generate_acquisition.py   fixture generator, acquisition demo
 packages/                 five synthetic ZIPs with manifests
 recordings/               one recorded live model run, tied to document hashes
 eval/                     independently written lease packets, answer keys and scored runs
-tests/                    242 tests
+tests/                    256 tests
 scripts/                  browser walkthrough, screenshots, walkthrough GIF, soak, model recording and evaluation (dev only)
 docs/                     screenshots, walkthrough.gif, EVALUATION.md, pilot brief, analyst evaluation protocol
 sample_outputs/           CLI exports, including the Excel model and the IC brief

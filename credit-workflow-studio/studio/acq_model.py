@@ -61,7 +61,7 @@ def build_workbook(res: AcqResult, ld: Loaded) -> bytes:
             c.font, c.fill = BOLD, HEAD
             c.alignment = Alignment(wrap_text=True, vertical="top")
 
-    occupied = [s for s in res.suites if s.status != "VACANT"]
+    occupied = list(res.suites)       # every suite has a rent row, so rent entered for a vacant suite flows through
     overrides = [f"Suite {s.suite}: {o}" for s in occupied for o in s.overrides]
 
     # ------------------------------------------------------------ Notes
@@ -195,7 +195,7 @@ def build_workbook(res: AcqResult, ld: Loaded) -> bytes:
             if m in grid[item]:
                 put(T, f"{col(3 + j)}{i}", grid[item][m], USD2, inp=True)
         put(T, f"O{i}", f"=SUM(C{i}:N{i})", USD)
-        seen = len(grid[item])
+        seen = len(grid[item])          # distinct months, the same rule the engine uses
         put(T, f"P{i}", seen, INT)
         one_time = cat[item] == "other_income" and seen < RECURRING_MIN_MONTHS
         put(T, f"Q{i}", f"Excluded as nonrecurring: seen in fewer than {RECURRING_MIN_MONTHS} months" if one_time
@@ -226,8 +226,8 @@ def build_workbook(res: AcqResult, ld: Loaded) -> bytes:
               r_t12mgmt: "Memo: management fee in the T-12, grown (not summed)", r_mgmt: "Management fee",
               r_noi: "Net operating income", r_res: "Replacement reserves", r_ncf: "Net cash flow",
               r_free: "Free rent after closing", r_ds: "Debt service",
-              r_cfad: "Cash flow after debt service", r_dscr: "DSCR on normalized net cash flow",
-              r_cash: "Cash coverage after free rent"}
+              r_cfad: "Cash flow after debt service", r_dscr: "DSCR on normalized net cash flow (rounded down)",
+              r_cash: "Cash coverage after free rent (rounded down)"}
     for k, s in enumerate(occupied):
         labels[r_suite0 + k] = f"Rent: Suite {s.suite}"
     for k, e in enumerate(expenses):
@@ -260,8 +260,8 @@ def build_workbook(res: AcqResult, ld: Loaded) -> bytes:
             put(C, f"{c_}{r_free}", f"=-{FREE}" if first_year else 0, USD)
             put(C, f"{c_}{r_ds}", "=-Debt!$B$7", USD)
             put(C, f"{c_}{r_cfad}", f"={c_}{r_ncf}+{c_}{r_free}+{c_}{r_ds}", USD, bold=True)
-            put(C, f"{c_}{r_dscr}", f"=-{c_}{r_ncf}/{c_}{r_ds}", MULT)
-            put(C, f"{c_}{r_cash}", f"=-({c_}{r_ncf}+{c_}{r_free})/{c_}{r_ds}", MULT)
+            put(C, f"{c_}{r_dscr}", f"=ROUNDDOWN(-{c_}{r_ncf}/{c_}{r_ds},2)", MULT)
+            put(C, f"{c_}{r_cash}", f"=ROUNDDOWN(-({c_}{r_ncf}+{c_}{r_free})/{c_}{r_ds},2)", MULT)
     put(C, f"A{r_cash + 2}", f"Year {YEARS} NOI prices the sale at the end of year {YEARS - 1}. It has no debt lines.")
     NOI1, NCF1, NOI6 = f"CashFlow!$B${r_noi}", f"CashFlow!$B${r_ncf}", f"CashFlow!${col(1 + YEARS)}${r_noi}"
 
@@ -277,7 +277,8 @@ def build_workbook(res: AcqResult, ld: Loaded) -> bytes:
         ("Loan (the lowest of the three)", "=MIN(B2,B4,B5)", "=MIN(C2,C4,C5)", USD),
         ("Annual debt service", "=B6*B3", "=C6*C3", USD),
         ("Loan to price", f"=B6/{PRICE}", f"=C6/{PRICE}", PCT),
-        ("DSCR on net cash flow", f"={NCF1}/B7", f"=({OMNOI}-{RES}*{NRA})/C7", MULT),
+        ("DSCR on net cash flow (rounded down)", f"=ROUNDDOWN({NCF1}/B7,2)",
+         f"=ROUNDDOWN(({OMNOI}-{RES}*{NRA})/C7,2)", MULT),
         ("Loan balance at exit", f"=B6*(1+{rm})^{HOLD_MONTHS}-(B7/12)*((1+{rm})^{HOLD_MONTHS}-1)/{rm}", None, USD),
         ("Loan proceeds lost to the normalization", "=C6-B6", None, USD),
         ("Additional equity (proceeds lost, less the smaller origination fee)", f"=B11*(1-{FEE})", None, USD),

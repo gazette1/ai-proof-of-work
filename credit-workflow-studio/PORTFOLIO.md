@@ -2,10 +2,10 @@
 
 **Headline:** Commercial real estate credit and acquisition workflows with evidence behind every decision.
 
-Links marked PLACEHOLDER do not exist yet.
+The link marked PLACEHOLDER does not exist yet.
 
 - GitHub: https://github.com/gazette1/ai-proof-of-work/tree/main/credit-workflow-studio
-- Live demo: PLACEHOLDER (not hosted yet; see "Host the demo" in the README)
+- Live demo: https://credit-workflow-studio.streamlit.app (acquisition result in one click: https://credit-workflow-studio.streamlit.app/?demo=acquisition&run=1&accept=1)
 - Captioned walkthrough, 98 seconds, no narration: [docs/walkthrough.gif](docs/walkthrough.gif)
 - Narrated walkthrough: PLACEHOLDER (not recorded)
 

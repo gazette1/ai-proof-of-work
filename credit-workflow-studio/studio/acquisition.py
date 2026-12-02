@@ -487,7 +487,12 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
             g = lease_docs[row.suite][0]
             _fill_from_lease(row, "rules", {k: g.get(k) for k in (
                 "rentable_sf", "base_rent_psf", "monthly_base_rent", "expiration_date", "termination_option")})
-            if row.suite in lease_dups:
+            lease_tenant = g["tenant"].text if g.get("tenant") else ""
+            if not _same_party(lease_tenant, row.tenant):
+                row.status, row.uw_annual_rent, row.lease_source = "NOT ABSTRACTED", None, "lease is for another tenant"
+                res.holds.append(f"Suite {row.suite}: the lease summary names tenant {lease_tenant or 'nothing'!r}; "
+                                 f"the rent roll shows {row.tenant!r}. It is not applied.")
+            elif row.suite in lease_dups:
                 row.status, row.uw_annual_rent = "NOT ABSTRACTED", None
                 res.holds.append(f"Suite {row.suite}: the lease summary states {', '.join(lease_dups[row.suite])} "
                                  "more than once. Contradictory lines are not interpreted.")
@@ -550,6 +555,21 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
 
     # ---- as-marketed loan sizing: what the seller's NOI would support
     have_terms = all(ts.values()) and ask is not None and nra is not None
+    if have_terms:
+        bad = [lbl for k, lbl in (("rate", "interest rate"), ("min_dscr", "minimum DSCR"),
+                                  ("min_debt_yield", "minimum debt yield"), ("max_ltv", "maximum loan to price"),
+                                  ("amort_months", "amortization")) if ts[k].amount <= 0]
+        if ask.amount <= 0 or nra.amount <= 0:
+            bad.append("asking price or rentable area")
+        if bad:
+            res.holds.append("The term sheet or offering values are not usable (zero or negative): "
+                             + ", ".join(bad) + ". No loan is sized.")
+            have_terms = False
+        elif ts["term_months"].amount < a.hold_years * 12:
+            res.holds.append(f"The loan matures after {ts['term_months'].amount:,.0f} months, inside the "
+                             f"{a.hold_years}-year hold. A refinance or payoff is not modeled, so no loan or return "
+                             "is asserted.")
+            have_terms = False
     reserve = (ts["reserve_psf"].amount * nra.amount) if have_terms else None
     if have_terms:
         res.terms = {k: float(f.amount) for k, f in ts.items()}
@@ -585,12 +605,13 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
             reason=f"The T-12 shows {usd(t12_rent)} collected; the rent roll annualizes to {usd(rr_annual_total)}. "
                    "The T-12 is history. Underwriting starts from rent in place.",
             fact_ids=[f.fact_id for f in rr]))
+    months_seen = {k: len({f.period for f in fl}) for k, fl in by_item.items()}
     one_time = {k: v for k, v in res.t12.items()
-                if cat[k] == "other_income" and len(by_item[k]) < RECURRING_MIN_MONTHS}
+                if cat[k] == "other_income" and months_seen[k] < RECURRING_MIN_MONTHS}
     recurring_other = total("other_income") - sum(one_time.values(), D0)
     for k, v in one_time.items():
         steps.append(BridgeStep(key="one_time", label=f"Remove one-time income: {k}", amount=-v,
-                                reason=f"Seen in {len(by_item[k])} of 12 months. Fewer than "
+                                reason=f"Seen in {months_seen[k]} of 12 months. Fewer than "
                                        f"{RECURRING_MIN_MONTHS} months is treated as nonrecurring.",
                                 fact_ids=[f.fact_id for f in by_item[k]]))
     for r in occupied:
@@ -644,7 +665,24 @@ def run_acquisition(ld: Loaded, accepted: dict[str, AcceptedTerms] | None = None
     exit_year = date(res.year1_start.year + a.hold_years, res.year1_start.month, 1)
     for r in occupied:
         t = accepted.get(r.suite)
-        ab = t.amount("abatement_total") if t else None
+        total_ab = t.amount("abatement_total") if t else None
+        ab = total_ab
+        if total_ab:
+            n, first = t.amount("abatement_months"), t.day("rent_effective_date")
+            if n and first and n == n.to_integral_value() and n > 0:
+                # the abated months run from the date the amended rent starts
+                per, after = total_ab / n, 0
+                for i in range(int(n)):
+                    m = date(first.year + (first.month - 1 + i) // 12, (first.month - 1 + i) % 12 + 1, 1)
+                    after += m >= res.year1_start
+                ab = _cents(per * after)
+                if after < n:
+                    res.flags.append(f"Suite {r.suite}: {int(n) - after} of the {int(n)} abated months fall before "
+                                     f"closing on {res.year1_start}; only {usd(ab)} of the {usd(total_ab)} "
+                                     "abatement is deducted after it.")
+            else:
+                res.flags.append(f"Suite {r.suite}: the abated months are not dated in the accepted terms. The full "
+                                 f"{usd(total_ab)} is assumed to fall after closing.")
         if ab:
             res.abatement += ab
             res.flags.append(f"Suite {r.suite}: {usd(ab)} of base rent is abated after closing. It is deducted "
@@ -837,8 +875,11 @@ def _stress(res: AcqResult, accepted: dict[str, AcceptedTerms], a: Assumptions) 
         if not (1 <= t_idx <= len(lines)):
             continue
         y = lines[t_idx - 1]
-        lost = (y["suite_rent"][r.suite] + y["recoveries"] * float(r.sf / occupied_sf)) \
-            * (1 - float(a.vacancy_pct)) * (1 - float(a.mgmt_fee_pct))
+        egi_lost = (y["suite_rent"][r.suite] + y["recoveries"] * float(r.sf / occupied_sf)) \
+            * (1 - float(a.vacancy_pct))
+        floor = float(res.mgmt_actual) * (1 + float(a.expense_growth)) ** (t_idx - 1)
+        mgmt_after = max(float(a.mgmt_fee_pct) * (y["egi"] - egi_lost), floor)
+        lost = egi_lost - (y["mgmt"] - mgmt_after)          # the fee falls only as far as the T-12 floor allows
         res.stress = {"suite": r.suite, "termination_date": when.isoformat(), "year": t_idx,
                       "share_of_area": float(r.sf / res.rentable_sf),
                       "share_of_base_rent": float(r.uw_annual_rent / res.uw["Base rent (governing leases)"]),

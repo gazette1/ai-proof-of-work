@@ -67,8 +67,8 @@ Both were fixed, and the saved model outputs of run 2 were replayed through the 
 
 Reading it:
 
-- Of 122 numbers, dates and percentages the key says are stated, 113 were admitted exactly and 9 were held back. Seven of the nine were correct values the checks refused: four rent figures cited as a bare table row, two document dates cited as a bare date line, and one rate cited as a single cell. Two were unsupported assertions the checks were right to stop.
-- The one wrong text term is an expense recovery description that does not contain the key's phrase.
+- The key says 120 numbers, dates and percentages are stated. 113 were admitted exactly (94.2%) and 7 correct values were held back by the checks: four rent figures cited as a bare table row, two document dates cited as a bare date line, and one rate cited as a single cell. The other 84 are terms the key says are not stated: the model abstained on 82, and asserted 2 that the checks stopped.
+- The one text term scored as wrong is an expense recovery description ("full service gross subject to an expense stop" against the key's "full service gross with expense stop"). It says the same thing in other words. The scorer compares text by containment, which can neither confirm that nor rule out a longer phrase that adds something wrong, so text results here are weaker evidence than the numeric ones.
 - The new requirement that a quote read as a statement of its field first rejected 16 correct values on this set. Its keyword list was then widened ("begins", "ends on", "through", "percentage"), which brought that to 9. That widening was done after seeing this set, so 9 is not a held-out figure. The check is a keyword test: it stops a free-rent sentence being filed as monthly rent, and it cannot tell which of two dates in one sentence is the commencement and which the expiration.
 
 ## What the first run found in the checks

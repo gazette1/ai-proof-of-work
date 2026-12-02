@@ -4,7 +4,7 @@ openpyxl writes formulas but does not calculate them. To prove the workbook and
 the Python engine agree, the tests evaluate the workbook's own formula text
 with this evaluator. It supports exactly what studio/acq_model.py writes:
 + - * / ^, unary minus, parentheses, cell and range references with an optional
-sheet name, and SUM, MIN, MAX, PMT and IRR. Anything else raises, so a new formula
+sheet name, and SUM, MIN, MAX, ROUNDDOWN, PMT and IRR. Anything else raises, so a new formula
 shape cannot pass unchecked. Precedence follows Excel: negation binds tighter than ^
 (so =-1^2 is 1) and ^ is evaluated left to right (so =2^3^2 is 64). It is a test
 aid. It is not a substitute for opening the workbook in Excel.
@@ -186,6 +186,10 @@ class _Parser:
             return min(flat)
         if name == "MAX":
             return max(flat)
+        if name == "ROUNDDOWN":
+            import math
+            x, places = a
+            return math.trunc(x * 10 ** places) / 10 ** places
         if name == "PMT":
             rate, nper, pv = a
             return -(pv * rate) / (1 - (1 + rate) ** -nper)
